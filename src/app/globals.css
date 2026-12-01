@@ -104,6 +104,43 @@ body {
   animation: nav-menu-enter var(--motion-fast) ease-out;
 }
 
+.aceternity-spotlight {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  filter: blur(28px);
+  opacity: 0;
+  transform: translate(-72%, -62%) scale(0.5);
+  animation: aceternity-spotlight 1.8s ease-out 0.2s 1 forwards;
+}
+
+.aceternity-card-spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.aceternity-card-spotlight::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
+    color-mix(in srgb, var(--brand-soft-mint) 18%, transparent),
+    transparent 72%
+  );
+  content: "";
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity var(--motion-standard) ease;
+}
+
+.aceternity-card-spotlight:hover::before,
+.aceternity-card-spotlight:focus-within::before {
+  opacity: 1;
+}
+
 @keyframes nav-menu-enter {
   from {
     opacity: 0;
@@ -112,6 +149,25 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes aceternity-spotlight {
+  to {
+    opacity: 0.6;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aceternity-spotlight {
+    animation: none;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  .aceternity-card-spotlight::before {
+    transition: none;
   }
 }
 

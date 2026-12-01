@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { MapPin, Calendar } from "lucide-react";
 import { RegisterButton } from "./RegisterButton";
+import { Spotlight } from "./ui/Spotlight";
 import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
@@ -33,6 +34,8 @@ export function HeroSection() {
           }}
         />
       </div>
+
+      <Spotlight className="right-[-5rem] top-[-7rem] z-[1] size-80 sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
         <div className="max-w-3xl">

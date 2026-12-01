@@ -1,6 +1,7 @@
 import { eventConfig } from "@/data/eventConfig";
 import { CategoryPills } from "./CategoryPills";
 import { RegisterButton } from "./RegisterButton";
+import { CardSpotlight } from "./ui/CardSpotlight";
 
 export function MissionSection() {
   const { routes } = eventConfig;
@@ -36,10 +37,7 @@ export function MissionSection() {
           {/* Right column */}
           <div className="flex min-w-0 flex-col gap-5">
             {/* Anti-Drug Pledge card */}
-            <div
-              className="rounded-2xl p-7 md:p-9"
-              style={{ backgroundColor: "var(--brand-deep-green)" }}
-            >
+            <CardSpotlight className="rounded-2xl bg-deep-green p-7 md:p-9">
               <h3 className="text-white text-xl md:text-2xl font-light mb-2 leading-snug">
                 Take a{" "}
                 <span className="text-soft-mint">stand against drugs</span>
@@ -53,7 +51,7 @@ export function MissionSection() {
                 size="md"
                 className="w-full sm:w-auto"
               />
-            </div>
+            </CardSpotlight>
 
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-4">
