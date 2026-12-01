@@ -20,6 +20,7 @@ export function HeroSection() {
           src="/images/tce.webp"
           alt=""
           fill
+          loading="eager"
           sizes="(min-width: 768px) calc(100vw - 2rem), calc(100vw - 1.5rem)"
           fetchPriority="high"
           className="object-cover object-[center_45%]"
