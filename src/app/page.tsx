@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { ScrollBuilding } from "@/components/ScrollBuilding";
 import { MissionSection } from "@/components/MissionSection";
 import { RouteShowcaseSection } from "@/components/RouteShowcaseSection";
 import { TelemetryBanner } from "@/components/TelemetryBanner";
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <ScrollBuilding />
         <MissionSection />
         <RouteShowcaseSection />
         <TelemetryBanner />
