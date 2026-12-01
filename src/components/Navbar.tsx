@@ -48,17 +48,11 @@ export function Navbar({
 }: NavbarProps = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const updateScrollState = () => {
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(window.scrollY > 12);
-      setScrollProgress(
-        scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
-      );
     };
 
     updateScrollState();
@@ -180,12 +174,6 @@ export function Navbar({
           : "border-border bg-white"
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[3px] origin-left bg-primary transition-transform duration-100 motion-reduce:transition-none"
-        style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }}
-      />
-
       <div
         className={cn(
           "mx-auto flex max-w-[1440px] items-center justify-between px-4 transition-[height] duration-300 sm:px-8 lg:px-16",

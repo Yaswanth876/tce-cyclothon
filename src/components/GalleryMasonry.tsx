@@ -3,9 +3,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  Calendar,
-  MapPin,
-  Users,
   Maximize2,
   Camera,
   ChevronDown,
@@ -288,53 +285,13 @@ export function GalleryMasonry() {
                   />
 
                   {/* Subtle vignette scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-green/95 via-deep-green/30 to-deep-green/10 opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-green/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                  {/* Photo year */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-white drop-shadow-sm">
-                      <Calendar size={10} className="text-soft-mint" />
-                      {photo.year}
-                    </span>
-
-                    {/* Expand Icon Button (Revealed on hover) */}
+                  {/* Expand Icon Button (Revealed on hover) */}
+                  <div className="absolute top-3 right-3 pointer-events-none z-10">
                     <span className="flex items-center justify-center w-7 h-7 rounded-full bg-deep-green/80 backdrop-blur-md border border-white/20 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
                       <Maximize2 size={12} />
                     </span>
-                  </div>
-
-                  {/* Default persistent minimal bottom info */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white/80 pointer-events-none group-hover:opacity-0 group-focus-visible:opacity-0 transition-opacity duration-200">
-                    <span className="truncate max-w-[70%] font-semibold text-white/90">
-                      {photo.title}
-                    </span>
-                    <span className="text-[10px] text-white/70">
-                      {photo.edition}
-                    </span>
-                  </div>
-
-                  {/* Hover Caption Overlay: Slides up smoothly on hover */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-deep-green via-deep-green/95 to-transparent translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 transition-all duration-300 pointer-events-none flex flex-col justify-end">
-                    <div className="inline-flex items-center gap-1 text-[11px] text-soft-mint font-light mb-1">
-                      <MapPin size={11} />
-                      <span className="truncate">{photo.location}</span>
-                    </div>
-
-                    <h3 className="text-sm font-light text-white tracking-tight leading-snug">
-                      {photo.title}
-                    </h3>
-
-                    <p className="mt-1 text-xs text-white/80 line-clamp-2 leading-relaxed">
-                      {photo.caption}
-                    </p>
-
-                    <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-white/70">
-                      <span className="inline-flex items-center gap-1">
-                        <Users size={10} className="text-soft-mint" />
-                        {photo.turnout}
-                      </span>
-                      <span>{photo.routeDistance}</span>
-                    </div>
                   </div>
                 </div>
               </button>
