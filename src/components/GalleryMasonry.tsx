@@ -197,8 +197,8 @@ export function GalleryMasonry() {
             The Cyclothon, in photos
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Browse 52 photos from 2020 and 2024. Filter by year to revisit each
-            ride.
+            Browse {GALLERY_PHOTOS.length} photos from 2020 and 2024. Filter by
+            year to revisit each ride.
           </p>
         </header>
 
@@ -280,6 +280,7 @@ export function GalleryMasonry() {
                     fill
                     sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 2.125rem), (max-width: 1279px) calc(33.333vw - 2.167rem), 289px"
                     loading="lazy"
+                    quality={65}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     style={{ objectPosition: photo.objectPosition }}
                   />

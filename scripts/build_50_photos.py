@@ -281,12 +281,21 @@ for i, (title, sub) in enumerate(titles_pool):
     }
     photos.append(p)
 
+unique_photos = []
+seen_image_urls = set()
+for photo in photos:
+    if photo["imageUrl"] in seen_image_urls:
+        continue
+    seen_image_urls.add(photo["imageUrl"])
+    unique_photos.append(photo)
+photos = unique_photos
+
 print(f"Generated {len(photos)} gallery photos!")
 
 ts_content = f'''// src/data/galleryData.ts
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // Curated photography & archival records of previous TCE Cyclothon events.
-// Contains 52 verified historical photographs and media records.
+// Contains {len(photos)} verified historical photographs and media records.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export interface GalleryPhoto {{
@@ -313,7 +322,7 @@ export interface GalleryPhoto {{
 export const GALLERY_PHOTOS: GalleryPhoto[] = {json.dumps(photos, indent=2)};
 
 export const GALLERY_STATS = [
-  {{ value: "52", label: "Archival Photographs" }},
+  {{ value: "{len(photos)}", label: "Archival Photographs" }},
   {{ value: "450+", label: "Riders in 2024 Edition" }},
   {{ value: "21 KM", label: "Longest Madurai Route" }},
   {{ value: "2", label: "Historic Editions" }},

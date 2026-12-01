@@ -93,7 +93,7 @@ async function verify() {
     await new Promise(r => setTimeout(r, 400));
   }
 
-  // Test "Show All" button to expand all 52 photos
+  // Test "Show All" button to expand all unique photos
   console.log('Testing "Show All" button...');
   const showAllBtn = await page.evaluateHandle(() => {
     return Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Show All'));

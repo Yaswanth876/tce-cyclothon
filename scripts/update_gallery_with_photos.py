@@ -33,9 +33,9 @@ titles = [
 
 all_photos = []
 
-# Include 18 curated archival items (2024 & 2020)
-for idx in range(18):
-    base = build_50_photos.base_items[idx % len(build_50_photos.base_items)]
+# Include each curated archival item once (2024 & 2020)
+for idx in range(len(build_50_photos.base_items)):
+    base = build_50_photos.base_items[idx]
     item = dict(base)
     item.pop("key", None)
     item["id"] = f"photo-{len(all_photos) + 1:02d}"
