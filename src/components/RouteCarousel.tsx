@@ -43,7 +43,7 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
             key={i}
             className={cn(
               "shrink-0 w-72 md:w-80 snap-center rounded-2xl overflow-hidden border",
-              "motion-safe:transition-all motion-safe:duration-200 bg-white",
+              "motion-safe:transition-all motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 bg-white",
               activeIndex === i
               ? "border-forest-green shadow-card ring-1 ring-forest-green"
                 : "border-border shadow-sm"

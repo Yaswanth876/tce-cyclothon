@@ -186,7 +186,7 @@ export function GalleryMasonry() {
       className="relative w-full border-t border-white/10 bg-deep-green py-section text-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-9 max-w-2xl">
+        <header data-motion-reveal="fade" className="mb-9 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-soft-mint">
             TCE Cyclothon archive
           </p>
@@ -203,7 +203,10 @@ export function GalleryMasonry() {
         </header>
 
       {/* Filters and count bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
+      <div
+        data-motion-reveal="fade"
+        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10"
+      >
         <div className="flex items-center gap-6 overflow-x-auto border-b border-white/15 pb-2 sm:pb-0 scrollbar-hide">
           {FILTER_OPTIONS.map((filter) => {
             const isSelected = activeFilter === filter.id;

@@ -32,7 +32,7 @@ export function CyclothonHistorySection() {
       className="border-t border-border bg-background px-gutter py-section"
     >
       <div className="mx-auto max-w-7xl">
-        <header className="mb-12 max-w-2xl">
+        <header data-motion-reveal="fade" className="mb-12 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-forest-green">
             Three editions in Madurai
           </p>
@@ -44,9 +44,16 @@ export function CyclothonHistorySection() {
           </h2>
         </header>
 
-        <ol className="grid gap-9 md:grid-cols-3 md:gap-8">
+        <ol
+          data-motion-reveal="stagger"
+          className="grid gap-9 md:grid-cols-3 md:gap-8"
+        >
           {EDITIONS.map((edition) => (
-            <li key={edition.title} className="relative border-t border-border pt-5">
+            <li
+              key={edition.title}
+              data-motion-surface
+              className="relative border-t border-border pt-5"
+            >
               <span
                 aria-hidden="true"
                 className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-forest-green ring-4 ring-background"

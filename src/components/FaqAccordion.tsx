@@ -13,7 +13,11 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <ul className="divide-y divide-border" role="list">
+    <ul
+      data-motion-reveal="stagger"
+      className="divide-y divide-border"
+      role="list"
+    >
       {items.map((item) => {
         const isOpen = openId === item.id;
         const questionId = `faq-question-${item.id}`;

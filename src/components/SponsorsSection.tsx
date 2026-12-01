@@ -12,7 +12,7 @@ export function SponsorsSection() {
     >
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div data-motion-reveal="fade" className="text-center mb-14">
           <h2
             id="sponsors-heading"
             className="text-3xl sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight mb-3"
@@ -32,7 +32,11 @@ export function SponsorsSection() {
               Organizing institution
             </h3>
           </div>
-          <div className="rounded-card bg-primary-tint border border-deep-green/15 p-8 md:p-10 flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left">
+          <div
+            data-motion-reveal="fade"
+            data-motion-surface
+            className="rounded-card bg-primary-tint border border-deep-green/15 p-8 md:p-10 flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left"
+          >
             <div className="w-20 h-20 rounded-panel bg-white border border-deep-green/15 flex items-center justify-center shrink-0">
               <Building2 size={36} className="text-deep-green" aria-hidden="true" />
             </div>
@@ -55,11 +59,14 @@ export function SponsorsSection() {
               Title sponsors
             </h3>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div
+            data-motion-reveal="stagger"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
             {sponsors.titleSponsors.map((s, i) => (
               <div
                 key={i}
-                className="rounded-card bg-surface border border-border p-8 flex items-center justify-center min-h-[120px] hover:border-forest-green/30 hover:shadow-card motion-safe:transition-all motion-safe:duration-200"
+                className="rounded-card bg-surface border border-border p-8 flex items-center justify-center min-h-[120px] hover:-translate-y-0.5 hover:border-forest-green/30 hover:shadow-card motion-safe:transition-all motion-safe:duration-200"
               >
                 <div className="text-center">
                   <div className="w-12 h-12 rounded-control bg-primary-tint flex items-center justify-center mx-auto mb-2">
@@ -81,11 +88,14 @@ export function SponsorsSection() {
               Event partners
             </h3>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div
+            data-motion-reveal="stagger"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3"
+          >
             {sponsors.eventPartners.map((s, i) => (
               <div
                 key={i}
-                className="rounded-panel bg-surface border border-border p-6 flex items-center justify-center min-h-[88px] hover:border-forest-green/30 hover:shadow-sm motion-safe:transition-all motion-safe:duration-200"
+                className="rounded-panel bg-surface border border-border p-6 flex items-center justify-center min-h-[88px] hover:-translate-y-0.5 hover:border-forest-green/30 hover:shadow-sm motion-safe:transition-all motion-safe:duration-200"
               >
                 <div className="text-center">
                   <p className="text-xs font-semibold text-muted">{s.name}</p>

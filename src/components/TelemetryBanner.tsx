@@ -77,7 +77,10 @@ export function TelemetryBanner() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div
+        data-motion-reveal="fade"
+        className="relative z-10 max-w-7xl mx-auto"
+      >
         <h2
           id="telemetry-heading"
           className="text-3xl sm:text-4xl md:text-5xl font-light text-white leading-[1.1] tracking-tight mb-3"
@@ -91,10 +94,14 @@ export function TelemetryBanner() {
         </p>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div
+          data-motion-reveal="stagger"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+        >
           {stats.map(({ icon: Icon, label, value, sub }) => (
             <div
               key={label}
+              data-motion-surface
               className="rounded-2xl bg-white/8 backdrop-blur-md px-5 py-5"
             >
               <Icon size={16} className="text-soft-mint mb-2" aria-hidden="true" />

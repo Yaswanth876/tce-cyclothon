@@ -18,7 +18,10 @@ export function FooterSection() {
     <footer className="bg-background px-3 pb-3 sm:px-4 sm:pb-4">
       <div className="mx-auto w-full overflow-hidden rounded-[2rem] bg-deep-green text-white">
 
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-7 sm:gap-10 sm:px-10 sm:py-10 md:gap-12 md:px-16 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-16 lg:px-24">
+        <div
+          data-motion-reveal="stagger"
+          className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-7 sm:gap-10 sm:px-10 sm:py-10 md:gap-12 md:px-16 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-16 lg:px-24"
+        >
           <div className="min-w-0">
             <h2 className="text-[clamp(2rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.06em]">
               Pedal for change.
@@ -60,7 +63,10 @@ export function FooterSection() {
 
         <div className="mx-6 border-t border-white/15 sm:mx-10 lg:mx-16" />
 
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-10 sm:py-5 md:px-16 lg:px-24">
+        <div
+          data-motion-reveal="fade"
+          className="mx-auto max-w-7xl px-4 py-3 sm:px-10 sm:py-5 md:px-16 lg:px-24"
+        >
           <nav aria-label="Footer navigation">
             <ul className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-sm text-white/75 sm:gap-x-4">
               {FOOTER_LINKS.map(({ label, href }) => (

@@ -12,7 +12,7 @@ export function RiderKitSection() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-12 md:mb-16">
+        <div data-motion-reveal="fade" className="mb-12 md:mb-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2
@@ -28,7 +28,10 @@ export function RiderKitSection() {
               </p>
             </div>
             <div className="shrink-0">
-              <div className="rounded-panel bg-background border border-border px-6 py-4 text-center">
+              <div
+                data-motion-surface
+                className="rounded-panel bg-background border border-border px-6 py-4 text-center"
+              >
                 <p className="text-3xl font-black text-primary">5</p>
                 <p className="text-xs text-muted font-light">Kit Items</p>
               </div>
@@ -36,7 +39,9 @@ export function RiderKitSection() {
           </div>
         </div>
 
-        <KitItemViewer items={riderKit} />
+        <div data-motion-reveal="fade">
+          <KitItemViewer items={riderKit} />
+        </div>
       </div>
     </section>
   );

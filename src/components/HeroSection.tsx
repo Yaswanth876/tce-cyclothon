@@ -37,7 +37,10 @@ export function HeroSection() {
 
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] size-80 sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
+      <div
+        data-motion-reveal="fade"
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16"
+      >
         <div className="max-w-3xl">
           <h1
             id="hero-heading"

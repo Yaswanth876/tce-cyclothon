@@ -13,7 +13,10 @@ export function MissionSection() {
       className="py-section px-gutter"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid min-w-0 md:grid-cols-2 gap-12 md:gap-16 items-start">
+        <div
+          data-motion-reveal="stagger"
+          className="grid min-w-0 md:grid-cols-2 gap-12 md:gap-16 items-start"
+        >
           {/* Left column */}
           <div className="min-w-0">
             <h2
@@ -63,6 +66,7 @@ export function MissionSection() {
               ].map(({ label, value }) => (
                 <div
                   key={label}
+                  data-motion-surface
                   className="rounded-panel bg-background border border-border p-5 text-center"
                 >
                   <p className="text-3xl font-black text-primary mb-1">{value}</p>

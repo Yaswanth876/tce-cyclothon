@@ -26,7 +26,10 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
     <div className="grid md:grid-cols-[1fr_auto] gap-8 items-start">
       {/* Large preview */}
       <div>
-        <div className="rounded-card bg-background border border-border h-72 md:h-96 flex flex-col items-center justify-center gap-4 relative overflow-hidden">
+        <div
+          data-motion-surface
+          className="rounded-card bg-background border border-border h-72 md:h-96 flex items-center justify-center relative overflow-hidden"
+        >
           {/* Subtle pattern */}
           <div
             className="absolute inset-0 opacity-[0.03]"
@@ -37,14 +40,24 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
             }}
             aria-hidden="true"
           />
-          <SelectedIcon size={64} className="text-muted relative z-10" aria-hidden="true" />
-          <p className="text-muted text-base font-semibold relative z-10">{selected?.name}</p>
-          <span className="text-xs text-muted relative z-10">Image coming soon</span>
+          <div
+            key={selected?.id}
+            data-motion-reveal="fade"
+            className="relative z-10 flex flex-col items-center justify-center gap-4"
+          >
+            <SelectedIcon size={64} className="text-muted" aria-hidden="true" />
+            <p className="text-muted text-base font-semibold">{selected?.name}</p>
+            <span className="text-xs text-muted">Image coming soon</span>
+          </div>
         </div>
 
         {/* Detail */}
         {selected && (
-          <div className="mt-6">
+          <div
+            key={selected.id}
+            data-motion-reveal="fade"
+            className="mt-6"
+          >
             <h3 className="text-xl font-light text-foreground mb-2">{selected.name}</h3>
             <p className="text-muted text-sm leading-relaxed mb-4">{selected.description}</p>
             <p className="text-xs text-muted">

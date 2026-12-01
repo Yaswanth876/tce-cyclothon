@@ -46,9 +46,12 @@ export function CategoryPills({ routes }: CategoryPillsProps) {
       {/* Active route detail card */}
       {activeRoute && (
         <div
+          key={activeRoute.id}
           id={`tab-panel-${activeRoute.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${activeRoute.id}`}
+          data-motion-reveal="fade"
+          data-motion-surface
           className="rounded-card border border-border bg-surface p-6 shadow-card"
         >
           <div className="flex flex-wrap gap-4 mb-5">

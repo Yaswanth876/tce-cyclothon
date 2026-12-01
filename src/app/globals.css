@@ -87,6 +87,61 @@ body {
   outline-offset: 2px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:not(:disabled), a[href], [role="button"], [role="tab"], [role="option"]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(button:not(:disabled), a[href], [role="button"], [role="tab"], [role="option"]):hover {
+    animation: micro-hover-feedback 140ms ease-out both;
+  }
+
+  :where(button:not(:disabled), a[href], [role="button"], [role="tab"], [role="option"]):active {
+    animation: micro-press-feedback 110ms ease-out both;
+  }
+
+  /* Keep content visible until the client observer can reveal it. */
+  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="fade"],
+  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="text"] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="stagger"] > * {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  [data-motion-surface] {
+    transition:
+      translate var(--motion-standard) cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow var(--motion-standard) ease;
+  }
+
+  [data-motion-surface]:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--brand-deep-green) 10%, transparent);
+  }
+}
+
+@keyframes micro-hover-feedback {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.025);
+  }
+}
+
+@keyframes micro-press-feedback {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 0.985;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
