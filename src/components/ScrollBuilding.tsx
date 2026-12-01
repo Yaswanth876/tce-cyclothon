@@ -96,15 +96,7 @@ export function ScrollBuilding() {
           0
         );
 
-        // 2. Smooth backdrop transition
-        tl.fromTo(
-          backdrop,
-          { opacity: 0 },
-          { opacity: 0.85, ease: "power1.inOut", duration: 1 },
-          0
-        );
-
-        // 3. Layered architectural parallax
+        // 2. Layered architectural parallax
         if (treesBack) {
           tl.to(treesBack, { y: 18, scale: 0.98, transformOrigin: "center bottom", force3D: true, duration: 1 }, 0);
         }
@@ -130,19 +122,8 @@ export function ScrollBuilding() {
           tl.to(bushes, { y: -20, scale: 1.04, transformOrigin: "center bottom", force3D: true, duration: 1 }, 0);
         }
         if (treesFront) {
-          tl.to(treesFront, { y: -32, scale: 1.08, opacity: 0.25, transformOrigin: "center bottom", force3D: true, duration: 1 }, 0);
+          tl.to(treesFront, { y: -32, scale: 1.08, transformOrigin: "center bottom", force3D: true, duration: 1 }, 0);
         }
-
-        // 4. Gentle release fade at the end
-        tl.to(
-          stage,
-          {
-            opacity: 0.2,
-            ease: "power1.in",
-            duration: 0.3,
-          },
-          0.7
-        );
       }
     );
 
@@ -182,7 +163,7 @@ export function ScrollBuilding() {
       <div
         ref={backdropRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-deep-green/40 to-deep-green opacity-0"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-white/60 to-white opacity-0"
       />
 
       <div ref={stageRef} className="relative w-full will-change-transform">
