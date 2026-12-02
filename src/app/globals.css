@@ -64,6 +64,11 @@ html {
   scroll-padding-top: 6rem;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ── Global scrollbar removal across all elements and browsers ── */
 html,
 body,
@@ -83,6 +88,16 @@ body::-webkit-scrollbar {
   height: 0 !important;
   background: transparent !important;
   -webkit-appearance: none !important;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  display: none !important;
+  background: transparent !important;
 }
 
 body {

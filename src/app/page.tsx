@@ -22,16 +22,20 @@ export default function Home() {
       <ScrollCyclistProgress />
       <Navbar />
       <main>
-        <HeroSection />
+        <div className="sticky top-0 z-0">
+          <HeroSection />
+        </div>
         <ScrollBuilding />
-        <MissionSection />
-        <RouteShowcaseSection />
-        <TelemetryBanner />
-        <RiderKitSection />
-        <GalleryMasonry />
-        <CyclothonHistorySection />
-        <SponsorsSection />
-        <FaqSection />
+        <div className="relative z-10 bg-white">
+          <MissionSection />
+          <RouteShowcaseSection />
+          <TelemetryBanner />
+          <RiderKitSection />
+          <GalleryMasonry />
+          <CyclothonHistorySection />
+          <SponsorsSection />
+          <FaqSection />
+        </div>
       </main>
       <FooterSection />
     </>
