@@ -168,21 +168,25 @@ export function CinematicPreloader({
       });
 
       gsap.set(textContainerEl, {
-        opacity: 0,
-        y: 12,
-        scale: 0.98,
+        opacity: 1,
+        y: 0,
+        scale: 1,
+      });
+
+      // Start with all characters hidden until the cyclist rides across
+      charElementsRef.current.forEach((el) => {
+        if (!el) return;
+        el.style.clipPath = "inset(0 100% 0 0)";
+        el.style.opacity = "0";
       });
 
       // -------------------------------------------------------------
       // STAGE 1: Initial Appearance & Putting on the Helmet (0s - 2.4s)
-      // 0.0 - 1.2s: sits on bike, helmet in hand
-      // 1.2 - 3.0s: lifts helmet above head, lowers it onto head
-      // 3.0 - 3.9s: fastens chin strap
-      // 4.1 - 5.3s: hands to bars, leans into racing posture
+      // Cyclist alone appears first (no intro text yet)
       // -------------------------------------------------------------
       masterTL.addLabel("stage1");
 
-      // Reveal stationary cyclist & centered text
+      // Reveal stationary cyclist alone
       masterTL.to(
         cyclistEl,
         {
@@ -192,18 +196,6 @@ export function CinematicPreloader({
           ease: "power2.out",
         },
         0
-      );
-
-      masterTL.to(
-        textContainerEl,
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.6,
-          ease: "power3.out",
-        },
-        0.15
       );
 
       // Interpolate silhouette time t: 0 -> 4.8 (putting on helmet, chin strap, hands to hoods)
@@ -246,35 +238,29 @@ export function CinematicPreloader({
             // The leading edge of the bicycle (front tire contact point at ~88.5% of SVG width)
             const bikeLeadX = bikeRect.left + bikeRect.width * 0.885;
 
-            // Character-level disappearance synchronization:
-            // - Before cyclist reaches letter -> 100% visible
-            // - When cyclist crosses letter -> wipes away from left to right
-            // - Behind cyclist -> 100% invisible
+            // Character-level REVEAL synchronization (Pass 1):
+            // - Before cyclist reaches letter -> 100% hidden
+            // - When cyclist crosses letter -> reveals progressively from left to right
+            // - Behind cyclist -> 100% visible
             charElementsRef.current.forEach((el, idx) => {
               if (!el) return;
               const r = charRectsRef.current[idx];
               if (!r || r.width === 0) return;
 
-              // Before cyclist reaches this character -> 100% visible
               if (bikeLeadX < r.left) {
-                el.style.clipPath = "inset(0 0 0 0%)";
-                el.style.opacity = "1";
-                el.style.transform = "translateY(0) scale(1)";
-              }
-              // Cyclist has passed this character -> 100% invisible!
-              else if (bikeLeadX >= r.right) {
-                if (el.style.opacity !== "0") {
-                  el.style.clipPath = "inset(0 0 0 100%)";
-                  el.style.opacity = "0";
-                  el.style.transform = "translateY(-4px) scale(0.92)";
+                el.style.clipPath = "inset(0 100% 0 0)";
+                el.style.opacity = "0";
+              } else if (bikeLeadX >= r.right) {
+                if (el.style.opacity !== "1") {
+                  el.style.clipPath = "inset(0 0% 0 0)";
+                  el.style.opacity = "1";
+                  el.style.transform = "translateY(0) scale(1)";
                 }
-              }
-              // Cyclist is actively crossing this character -> progressive left-to-right wipe!
-              else {
+              } else {
                 const fraction = Math.max(0, Math.min(1, (bikeLeadX - r.left) / r.width));
-                el.style.clipPath = `inset(0 0 0 ${fraction * 100}%)`;
-                el.style.opacity = `${1 - fraction * 0.7}`;
-                el.style.transform = `translateY(-${fraction * 4}px)`;
+                el.style.clipPath = `inset(0 ${(1 - fraction) * 100}% 0 0)`;
+                el.style.opacity = `${0.3 + fraction * 0.7}`;
+                el.style.transform = `translateY(${(1 - fraction) * 4}px)`;
               }
             });
           },
@@ -339,12 +325,41 @@ export function CinematicPreloader({
       );
 
       // Cyclist re-enters rapidly performing the wheelie across the viewport
+      // and wipes/disappears the text as the rider passes
       masterTL.to(
         cyclistEl,
         {
           x: "120vw",
           duration: 2.0,
           ease: "power1.inOut",
+          onUpdate: () => {
+            if (!cyclistEl) return;
+            const bikeRect = cyclistEl.getBoundingClientRect();
+            const bikeLeadX = bikeRect.left + bikeRect.width * 0.885;
+
+            charElementsRef.current.forEach((el, idx) => {
+              if (!el) return;
+              const r = charRectsRef.current[idx];
+              if (!r || r.width === 0) return;
+
+              if (bikeLeadX < r.left) {
+                el.style.clipPath = "inset(0 0 0 0%)";
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0) scale(1)";
+              } else if (bikeLeadX >= r.right) {
+                if (el.style.opacity !== "0") {
+                  el.style.clipPath = "inset(0 0 0 100%)";
+                  el.style.opacity = "0";
+                  el.style.transform = "translateY(-4px) scale(0.92)";
+                }
+              } else {
+                const fraction = Math.max(0, Math.min(1, (bikeLeadX - r.left) / r.width));
+                el.style.clipPath = `inset(0 0 0 ${fraction * 100}%)`;
+                el.style.opacity = `${1 - fraction * 0.7}`;
+                el.style.transform = `translateY(-${fraction * 4}px)`;
+              }
+            });
+          },
         },
         4.5
       );

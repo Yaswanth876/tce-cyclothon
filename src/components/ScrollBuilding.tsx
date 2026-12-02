@@ -58,7 +58,7 @@ export function ScrollBuilding() {
       },
       (context) => {
         const { isDesktop } = context.conditions as { isDesktop: boolean; isTablet: boolean };
-        const scrollDistance = isDesktop ? "+=135%" : "+=95%";
+        const scrollDistance = isDesktop ? "+=65%" : "+=50%";
 
         const treesBack = svgHost.querySelector("#trees-back");
         const ground = svgHost.querySelector("#ground");
@@ -73,11 +73,11 @@ export function ScrollBuilding() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: "top 22%",
+            start: "top 35%",
             end: scrollDistance,
             pin: true,
             pinSpacing: true,
-            scrub: 1,
+            scrub: 0.45,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
