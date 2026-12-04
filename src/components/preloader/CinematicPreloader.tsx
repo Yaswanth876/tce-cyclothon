@@ -482,10 +482,12 @@ export function CinematicPreloader({
               ref={(el) => {
                 charElementsRef.current[c.index] = el;
               }}
-              className={`inline-block transition-transform duration-75 text-deep-green ${
+              className={`inline-block text-deep-green ${
                 c.isSpace ? "w-2 sm:w-3 md:w-4" : ""
               }`}
               style={{
+                opacity: 0,
+                clipPath: "inset(0 100% 0 0)",
                 willChange: "clip-path, opacity, transform",
               }}
             >
@@ -509,7 +511,7 @@ export function CinematicPreloader({
       {/* ============================================================== */}
       <div
         ref={cyclistWrapperRef}
-        className={`absolute z-20 pointer-events-none ${
+        className={`absolute z-20 pointer-events-none opacity-0 ${
           position === "overlap"
             ? "w-[160px] sm:w-[200px] md:w-[240px] lg:w-[270px]"
             : "w-[110px] sm:w-[140px] md:w-[175px] lg:w-[200px]"
