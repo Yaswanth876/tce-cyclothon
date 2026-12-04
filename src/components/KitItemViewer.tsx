@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import type { KitItem } from "@/data/eventConfig";
-import { Shirt, Hash, Medal, Droplets, FileCheck } from "lucide-react";
+import { Shirt, Medal, FileCheck } from "lucide-react";
+import TceCyclothonTshirt3D from "./TceCyclothonTshirt3D";
+import { TceMedal3D } from "./TceMedal3D";
+import { CertificatePreview } from "./CertificatePreview";
 
 const KIT_ICONS: Record<string, React.ElementType> = {
   jersey: Shirt,
-  bib: Hash,
   medal: Medal,
-  hydration: Droplets,
   ecert: FileCheck,
 };
 
@@ -30,25 +31,28 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
           data-motion-surface
           className="rounded-card bg-background border border-border h-72 md:h-96 flex items-center justify-center relative overflow-hidden"
         >
-          {/* Subtle pattern */}
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg, color-mix(in srgb, var(--brand-deep-green) 10%, transparent) 0, color-mix(in srgb, var(--brand-deep-green) 10%, transparent) 1px, transparent 0, transparent 50%)",
-              backgroundSize: "20px 20px",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            key={selected?.id}
-            data-motion-reveal="fade"
-            className="relative z-10 flex flex-col items-center justify-center gap-4"
-          >
-            <SelectedIcon size={64} className="text-muted" aria-hidden="true" />
-            <p className="text-muted text-base font-semibold">{selected?.name}</p>
-            <span className="text-xs text-muted">Image coming soon</span>
-          </div>
+          {selected?.id === "jersey" ? (
+            <div key="jersey" className="w-full h-full relative z-10">
+              <TceCyclothonTshirt3D />
+            </div>
+          ) : selected?.id === "medal" ? (
+            <div key="medal" className="w-full h-full relative z-10">
+              <TceMedal3D />
+            </div>
+          ) : selected?.id === "ecert" ? (
+            <div key="ecert" className="w-full h-full relative z-10">
+              <CertificatePreview />
+            </div>
+          ) : (
+            <div
+              key={selected?.id}
+              data-motion-reveal="fade"
+              className="relative z-10 flex flex-col items-center justify-center gap-4"
+            >
+              <SelectedIcon size={64} className="text-muted" aria-hidden="true" />
+              <p className="text-muted text-base font-semibold">{selected?.name}</p>
+            </div>
+          )}
         </div>
 
         {/* Detail */}

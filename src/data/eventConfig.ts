@@ -226,28 +226,12 @@ export const eventConfig: EventConfig = {
       includedInCategories: ["5 KM", "15 KM", "25 KM"],
     },
     {
-      id: "bib",
-      name: "Race Bib Number",
-      description:
-        "Personalized with your rider number, name, and blood group. Scan the QR code for live tracking.",
-      imageUrl: "/images/kit/bib.png",
-      includedInCategories: ["5 KM", "15 KM", "25 KM"],
-    },
-    {
       id: "medal",
       name: "Finisher Medal",
       description:
         "Custom die-cast medal with an anti-drug emblem and a category-color ribbon.",
       imageUrl: "/images/kit/medal.png",
       includedInCategories: ["5 KM", "15 KM", "25 KM"],
-    },
-    {
-      id: "hydration",
-      name: "Hydration Pack",
-      description:
-        "Water bottle and energy bar for the 15 KM and 25 KM rides.",
-      imageUrl: "/images/kit/hydration.png",
-      includedInCategories: ["15 KM", "25 KM"],
     },
     {
       id: "ecert",
