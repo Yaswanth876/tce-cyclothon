@@ -195,8 +195,8 @@ export function InteractiveBmxCyclist({
         if (!n.textContent || !n.textContent.trim()) return NodeFilter.FILTER_REJECT;
         const p = n.parentElement;
         if (!p || !p.offsetParent) return NodeFilter.FILTER_REJECT;
-        // Exclude headers, nav, preloader, footers, scripts, and invisible tags
-        if (p.closest("nav, aside, footer, script, style, [aria-label*='Preloader'], canvas")) {
+        // Exclude headers, nav, footers, scripts, and invisible tags
+        if (p.closest("nav, aside, footer, script, style, canvas")) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -487,21 +487,6 @@ export function InteractiveBmxCyclist({
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
-    // Preloader complete listener
-    const onPreloaderComplete = () => {
-      platformsRef.current = scanTypographyPlatforms();
-      const plats = platformsRef.current;
-      if (plats.length > 0) {
-        const topPlat = plats[0];
-        posRef.current = { x: topPlat.x + 8, y: topPlat.y };
-        velRef.current = { vx: BASE_SPEED, vy: 0 };
-        facingRightRef.current = true;
-        onPlatformRef.current = topPlat;
-        setSimState("RIDING");
-      }
-    };
-    window.addEventListener("cyclothon-preloader-complete", onPreloaderComplete);
-
     // Spawn directly on the primary text heading
     const enterTimer = setTimeout(() => {
       platformsRef.current = scanTypographyPlatforms();
@@ -521,7 +506,6 @@ export function InteractiveBmxCyclist({
       clearTimeout(scrollDebounce);
       clearTimeout(enterTimer);
       clearInterval(intervalId);
-      window.removeEventListener("cyclothon-preloader-complete", onPreloaderComplete);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("pointermove", handlePointerMove);

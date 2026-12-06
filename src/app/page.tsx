@@ -11,7 +11,6 @@ import { SponsorsSection } from "@/components/SponsorsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
-import { PreloaderManager } from "@/components/preloader/PreloaderManager";
 import { ScrollCyclistProgress } from "@/components/ScrollCyclistProgress";
 import { MotionEnhancements } from "@/components/MotionEnhancements";
 
@@ -19,7 +18,6 @@ export default function Home() {
   return (
     <>
       <MotionEnhancements />
-      <PreloaderManager />
       <ScrollCyclistProgress />
       <Navbar />
       <main>

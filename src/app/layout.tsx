@@ -12,7 +12,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "TCE Cyclothon 2027 | Pedal No to Drug",
   description:
-    "Join TCE Cyclothon on 7 February 2027 in Madurai. Choose a 5, 15, or 25 KM ride and support drug awareness under United Nations Sustainable Development Goal 3, Target 3.5.",
+    "Join TCE Cyclothon in Madurai on 7 February 2027. Choose the 21 KM Men’s ride or the 10 KM Women & Kids ride for drug awareness under UN SDG 3, Target 3.5. Every rider receives a finisher medal and E-Certificate.",
   keywords: [
     "TCE Cyclothon",
     "Pedal No to Drug",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TCE Cyclothon 2027 | Pedal No to Drug",
     description:
-      "TCE Cyclothon 2027 in Madurai. Ride 5, 15, or 25 KM to support drug awareness.",
+      "TCE Cyclothon returns to Madurai in 2027. Ride 21 KM in the Men’s category or 10 KM in the Women & Kids category. Every rider receives a finisher medal and E-Certificate.",
     type: "website",
     locale: "en_IN",
   },

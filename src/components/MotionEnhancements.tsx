@@ -3,8 +3,29 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 
-const TEXT_TAG_SELECTOR = ":is(h1, h2, h3, h4, p)";
+type MotionStyle = "fade" | "rise" | "left" | "right" | "scale";
+
+const TEXT_TAG_SELECTOR =
+  ":is(h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, dt, dd)";
 const TEXT_SELECTOR = `main ${TEXT_TAG_SELECTOR}, footer ${TEXT_TAG_SELECTOR}`;
+const SECTION_SELECTOR = "main section, footer";
+
+const SECTION_MOTION_STYLES: Record<string, MotionStyle> = {
+  hero: "rise",
+  mission: "left",
+  route: "right",
+  telemetry: "fade",
+  kit: "scale",
+  gallery: "rise",
+  history: "left",
+  sponsors: "right",
+  faq: "rise",
+  "contact-maps": "left",
+  "organizing-institution": "left",
+  "title-sponsors": "rise",
+  "event-partners": "right",
+  footer: "fade",
+};
 
 export function MotionEnhancements() {
   useEffect(() => {
@@ -26,10 +47,24 @@ export function MotionEnhancements() {
         .forEach((element) => element.removeAttribute("data-motion-queued"));
     };
 
+    const resolveMotionStyle = (style: string | undefined): MotionStyle => {
+      switch (style) {
+        case "fade":
+        case "left":
+        case "right":
+        case "scale":
+          return style;
+        default:
+          return "rise";
+      }
+    };
+
     const animate = (
       elements: HTMLElement[],
       onComplete: () => void,
-      stagger = 0
+      stagger = 0,
+      style: MotionStyle = "rise",
+      duration = 0.44
     ) => {
       if (elements.length === 0) {
         onComplete();
@@ -37,13 +72,23 @@ export function MotionEnhancements() {
       }
 
       elements.forEach((element) => animatedElements.add(element));
+      const offset = window.innerWidth < 640 ? 10 : 14;
+      const initialState = {
+        autoAlpha: 0,
+        x: style === "left" ? -18 : style === "right" ? 18 : 0,
+        y: style === "rise" ? offset : style === "scale" ? 8 : 0,
+        scale: style === "scale" ? 0.985 : 1,
+      };
+
       gsap.fromTo(
         elements,
-        { autoAlpha: 0, y: window.innerWidth < 640 ? 10 : 14 },
+        initialState,
         {
           autoAlpha: 1,
+          x: 0,
           y: 0,
-          duration: 0.44,
+          scale: 1,
+          duration,
           ease: "power2.out",
           stagger,
           overwrite: "auto",
@@ -57,37 +102,6 @@ export function MotionEnhancements() {
       );
     };
 
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const element = entry.target as HTMLElement;
-          currentObserver.unobserve(element);
-          element.removeAttribute("data-motion-queued");
-
-          if (element.dataset.motionReveal === "stagger") {
-            const children = Array.from(element.children).filter(
-              (child): child is HTMLElement => child instanceof HTMLElement
-            );
-            animate(
-              children,
-              () => {
-                element.dataset.motionVisible = "true";
-              },
-              0.045
-            );
-            return;
-          }
-
-          animate([element], () => {
-            element.dataset.motionVisible = "true";
-          });
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
     const observeRevealElement = (
       element: HTMLElement,
       allowNested = false
@@ -99,8 +113,9 @@ export function MotionEnhancements() {
         return;
       }
 
-      const revealParent =
-        element.parentElement?.closest<HTMLElement>("[data-motion-reveal]");
+      const revealParent = element.parentElement?.closest<HTMLElement>(
+        "[data-motion-reveal], [data-motion-section]"
+      );
       if (
         revealParent &&
         (!allowNested || revealParent.dataset.motionVisible !== "true")
@@ -127,7 +142,7 @@ export function MotionEnhancements() {
 
       elements.forEach((element) => {
         if (
-          element.closest("[data-motion-reveal]") ||
+          element.parentElement?.closest("[data-motion-reveal]") ||
           element.closest('[aria-hidden="true"]') ||
           element.classList.contains("sr-only")
         ) {
@@ -139,6 +154,95 @@ export function MotionEnhancements() {
       });
     };
 
+    const observeNestedRevealElements = (root: HTMLElement) => {
+      root
+        .querySelectorAll<HTMLElement>(
+          '[data-motion-section], [data-motion-reveal]:not([data-motion-reveal="text"])'
+        )
+        .forEach((element) => observeRevealElement(element, true));
+      observeTextElements(root);
+    };
+
+    const markVisible = (element: HTMLElement) => {
+      element.dataset.motionVisible = "true";
+      observeNestedRevealElements(element);
+    };
+
+    const observeSectionContents = (section: HTMLElement) => {
+      observeNestedRevealElements(section);
+    };
+
+    const sectionMotionStyle = (section: HTMLElement): MotionStyle => {
+      const label = section
+        .getAttribute("aria-labelledby")
+        ?.split(/\s+/)[0]
+        ?.replace(/-heading$/, "");
+      const sectionKey =
+        section.id ||
+        label ||
+        (section.tagName === "FOOTER" ? "footer" : "");
+
+      return SECTION_MOTION_STYLES[sectionKey] ?? "fade";
+    };
+
+    const observeSections = (root: ParentNode) => {
+      const sections = Array.from(
+        root.querySelectorAll<HTMLElement>(SECTION_SELECTOR)
+      );
+
+      if (root instanceof HTMLElement && root.matches(SECTION_SELECTOR)) {
+        sections.unshift(root);
+      }
+
+      sections.forEach((section) => {
+        if (section.dataset.motionSection) return;
+        section.dataset.motionSection = sectionMotionStyle(section);
+        observeRevealElement(section);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const element = entry.target as HTMLElement;
+          currentObserver.unobserve(element);
+          element.removeAttribute("data-motion-queued");
+
+          if (element.dataset.motionSection) {
+            animate(
+              [element],
+              () => {
+                element.dataset.motionVisible = "true";
+                observeSectionContents(element);
+              },
+              0,
+              resolveMotionStyle(element.dataset.motionSection),
+              0.52
+            );
+            return;
+          }
+
+          if (element.dataset.motionReveal === "stagger") {
+            const children = Array.from(element.children).filter(
+              (child): child is HTMLElement => child instanceof HTMLElement
+            );
+            animate(
+              children,
+              () => markVisible(element),
+              0.045
+            );
+            return;
+          }
+
+          animate([element], () => markVisible(element));
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    observeSections(document);
     document
       .querySelectorAll<HTMLElement>("[data-motion-reveal]")
       .forEach((element) => observeRevealElement(element));
@@ -151,10 +255,19 @@ export function MotionEnhancements() {
         record.addedNodes.forEach((node) => {
           if (!(node instanceof HTMLElement)) return;
 
+          observeSections(node);
+
+          if (node.dataset.motionSection) {
+            observeRevealElement(node, true);
+          }
+
           if (node.matches("[data-motion-reveal]")) {
             observeRevealElement(node, true);
           }
 
+          node
+            .querySelectorAll<HTMLElement>("[data-motion-section]")
+            .forEach((element) => observeRevealElement(element, true));
           node
             .querySelectorAll<HTMLElement>("[data-motion-reveal]")
             .forEach((element) => observeRevealElement(element, true));
@@ -167,9 +280,7 @@ export function MotionEnhancements() {
             staggerParent?.dataset.motionVisible === "true" &&
             node.parentElement === staggerParent
           ) {
-            animate([node], () => {
-              node.dataset.motionVisible = "true";
-            });
+            animate([node], () => markVisible(node));
           }
 
           observeTextElements(node);

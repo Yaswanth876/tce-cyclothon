@@ -1,10 +1,24 @@
 "use client";
 
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+  useSyncExternalStore,
+} from "react";
 import { CyclistSilhouette, THETA0 } from "@/components/preloader/CyclistSilhouette";
 
+const subscribeToMount = () => () => {};
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
+
 export function ScrollCyclistProgress() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeToMount,
+    getMountedSnapshot,
+    getServerMountedSnapshot
+  );
   const [scrollProgress, setScrollProgress] = useState(0);
   const [crankAngle, setCrankAngle] = useState(THETA0);
   const [wheelAngle, setWheelAngle] = useState(0);
@@ -13,12 +27,13 @@ export function ScrollCyclistProgress() {
   const [direction, setDirection] = useState<1 | -1>(1);
 
   const rafIdRef = useRef<number | null>(null);
+  const animationFrameRef = useRef<FrameRequestCallback | null>(null);
   const targetRef = useRef({ progress: 0, scrollY: 0 });
   const currentRef = useRef({ progress: 0, scrollY: 0 });
+  const reducedMotionRef = useRef(false);
 
   // Update layout bounds on mount and resize
   useEffect(() => {
-    setMounted(true);
     const handleResize = () => {
       const vw = window.innerWidth;
       setViewportWidth(vw);
@@ -47,10 +62,30 @@ export function ScrollCyclistProgress() {
     }
 
     targetRef.current = { progress, scrollY };
+    if (reducedMotionRef.current) {
+      currentRef.current = targetRef.current;
+      setScrollProgress(progress);
+      return;
+    }
+
+    if (rafIdRef.current === null && animationFrameRef.current) {
+      rafIdRef.current = requestAnimationFrame(animationFrameRef.current);
+    }
   }, []);
 
   useEffect(() => {
-    const animate = () => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    reducedMotionRef.current = motionPreference.matches;
+
+    const animate: FrameRequestCallback = () => {
+      if (reducedMotionRef.current) {
+        rafIdRef.current = null;
+        return;
+      }
+
+      rafIdRef.current = null;
       const target = targetRef.current;
       const current = currentRef.current;
 
@@ -64,35 +99,96 @@ export function ScrollCyclistProgress() {
         setScrollProgress(current.progress);
         setCrankAngle(THETA0 + (current.scrollY / 160) * Math.PI * 2);
         setWheelAngle((current.scrollY / 55) * Math.PI * 2);
+        rafIdRef.current = requestAnimationFrame(animate);
+      }
+    };
+    animationFrameRef.current = animate;
+
+    const handleMotionPreferenceChange = () => {
+      reducedMotionRef.current = motionPreference.matches;
+      if (motionPreference.matches) {
+        if (rafIdRef.current !== null) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
+        currentRef.current = { ...targetRef.current };
+        setScrollProgress(currentRef.current.progress);
+        return;
       }
 
-      rafIdRef.current = requestAnimationFrame(animate);
+      if (rafIdRef.current === null) {
+        rafIdRef.current = requestAnimationFrame(animate);
+      }
     };
 
     window.addEventListener("scroll", updateTarget, { passive: true });
+    window.addEventListener("resize", updateTarget, { passive: true });
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
     updateTarget();
     currentRef.current = { ...targetRef.current };
     setScrollProgress(currentRef.current.progress);
-    rafIdRef.current = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("scroll", updateTarget);
-      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      window.removeEventListener("resize", updateTarget);
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange
+      );
+      if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
+      animationFrameRef.current = null;
     };
   }, [updateTarget]);
 
-  // Click on the progress track to smoothly jump/scrub to that position on the page
-  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const clickRatio = Math.max(0, Math.min(1, clickX / rect.width));
+  const scrollToProgress = (progress: number) => {
     const maxScroll =
       document.documentElement.scrollHeight - window.innerHeight;
 
     window.scrollTo({
-      top: clickRatio * maxScroll,
-      behavior: "smooth",
+      top: Math.max(0, Math.min(1, progress)) * maxScroll,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
+  };
+
+  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickRatio = (e.clientX - rect.left) / rect.width;
+    scrollToProgress(clickRatio);
+  };
+
+  const handleTrackKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 0.1 : 0.02;
+    let nextProgress: number;
+
+    switch (event.key) {
+      case "ArrowLeft":
+      case "ArrowDown":
+        nextProgress = scrollProgress - step;
+        break;
+      case "ArrowRight":
+      case "ArrowUp":
+        nextProgress = scrollProgress + step;
+        break;
+      case "PageDown":
+        nextProgress = scrollProgress + 0.1;
+        break;
+      case "PageUp":
+        nextProgress = scrollProgress - 0.1;
+        break;
+      case "Home":
+        nextProgress = 0;
+        break;
+      case "End":
+        nextProgress = 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    scrollToProgress(nextProgress);
   };
 
   // Horizontal translation calculation:
@@ -116,7 +212,7 @@ export function ScrollCyclistProgress() {
       {/* 1. CYCLIST SILHOUETTE (RIDES DIRECTLY ON TOP OF THE LINE)       */}
       {/* ============================================================== */}
       <div
-        className="pointer-events-none absolute bottom-[3px] left-0 transition-transform duration-75 ease-out will-change-transform"
+        className="pointer-events-none absolute bottom-[3px] left-0 transition-transform duration-75 ease-out will-change-transform motion-reduce:hidden"
         style={{
           transform: `translate3d(${bikeX}px, 0, 0)`,
         }}
@@ -145,14 +241,18 @@ export function ScrollCyclistProgress() {
       {/* 2. THE PROGRESS LINE AT THE BOTTOM OF THE SCREEN               */}
       {/* ============================================================== */}
       <div
-        role="progressbar"
+        role="slider"
+        tabIndex={0}
         aria-valuenow={pct}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Scroll percentage through page"
+        aria-valuetext={`${pct}% through the page`}
+        aria-orientation="horizontal"
+        aria-label="Page scroll position. Use arrow keys to navigate."
         onClick={handleTrackClick}
-        title="Scroll progress. Click anywhere to jump."
-        className="relative h-[3.5px] w-full bg-deep-green/15 backdrop-blur-sm cursor-pointer transition-all hover:h-[5px]"
+        onKeyDown={handleTrackKeyDown}
+        title="Scroll progress. Click or use arrow keys to navigate."
+        className="relative h-[3.5px] w-full cursor-pointer bg-deep-green/15 backdrop-blur-sm transition-all hover:h-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-green"
       >
         {/* Filled Progress Bar */}
         <div
