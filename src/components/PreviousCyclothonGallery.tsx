@@ -1,14 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Calendar,
   MapPin,
-  Users,
   ArrowUpRight,
-  Sparkles,
   Maximize2,
   ChevronRight,
   Eye,
@@ -66,49 +63,33 @@ export function PreviousCyclothonGallery({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-soft-mint/30 bg-soft-mint/10 px-3.5 py-1 text-xs font-semibold text-soft-mint mb-4 backdrop-blur-md">
-              <Sparkles size={13} className="text-soft-mint animate-pulse" />
-              <span>Historical Moments & Legacy</span>
-            </div>
-
             <h2
               id="gallery-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white leading-[1.1]"
             >
-              Previous Cyclothon <span className="text-soft-mint">Gallery</span>
+              TCE Cyclothon <span className="text-soft-mint">archive</span>
             </h2>
 
             <p className="mt-3.5 text-base sm:text-lg text-white/75 font-normal leading-relaxed">
-              Real photographs and archival memories from previous TCE Cyclothon
-              editions. Over 450+ riders united across Madurai to pedal for a
-              greener, healthier tomorrow.
+              Browse photos from past TCE Cyclothon editions. More than 450
+              riders took part in the 2024 ride.
             </p>
           </div>
 
-          {/* Action Button & Filter Pills */}
+          {/* Action Button */}
           <div className="flex flex-wrap items-center gap-3">
             {!isStandalonePage && (
               <Link
                 href="#gallery"
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold",
-                  "bg-white/10 hover:bg-white/20 text-white border border-white/15",
-                  "backdrop-blur-md transition-all duration-200 hover:scale-[1.02] shadow-sm"
+                  "inline-flex ui-button ui-button--dark"
                 )}
               >
-                <span>View Full Showcase</span>
+                <span>View gallery</span>
                 <ArrowUpRight size={16} />
               </Link>
             )}
 
-            <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1 text-xs font-medium text-white/70 backdrop-blur-md">
-              <span className="px-3 py-1 rounded-full bg-soft-mint/15 text-soft-mint font-semibold">
-                2024 · Season 2
-              </span>
-              <span className="px-3 py-1 rounded-full text-white/80">
-                2020 · Inaugural
-              </span>
-            </div>
           </div>
         </div>
 
@@ -117,22 +98,22 @@ export function PreviousCyclothonGallery({
           Desktop & Tablet: Horizontal expandable panels with custom cubic-bezier transitions.
           Mobile: Vertical or touch-expandable accordion with full tap interaction.
         */}
-        <div className="hidden md:flex w-full h-[580px] lg:h-[620px] gap-3 lg:gap-4 p-3 rounded-card bg-forest-green/20 border border-white/10 shadow-card backdrop-blur-sm overflow-hidden">
+        <div className="ui-card ui-card--glass hidden h-[580px] w-full gap-3 overflow-hidden p-3 backdrop-blur-sm md:flex lg:h-[620px] lg:gap-4">
           {GALLERY_PHOTOS.map((photo) => {
             const isExpanded = currentExpandedId === photo.id;
 
             return (
               <div
                 key={photo.id}
+                data-expanded={isExpanded}
                 onMouseEnter={() => !isMobile && setHoveredId(photo.id)}
                 onMouseLeave={() => !isMobile && setHoveredId(null)}
                 onClick={() => setActiveId(photo.id)}
                 className={cn(
-                  "relative h-full rounded-2xl overflow-hidden cursor-pointer",
-                  "border border-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none",
+                  "ui-card ui-card--dark relative h-full cursor-pointer overflow-hidden select-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
                   isExpanded
-                    ? "flex-[3.8] lg:flex-[4.2] shadow-card ring-1 ring-soft-mint/40"
-                    : "flex-[0.8] lg:flex-[1.0] opacity-80 hover:opacity-100"
+                    ? "flex-[3.8] ring-1 ring-soft-mint/40 lg:flex-[4.2]"
+                    : "flex-[0.8] opacity-80 hover:opacity-100 lg:flex-[1.0]"
                 )}
                 style={{
                   minWidth: isExpanded ? "380px" : "80px",
@@ -171,10 +152,8 @@ export function PreviousCyclothonGallery({
                     isExpanded ? "opacity-0 pointer-events-none" : "opacity-100"
                   )}
                 >
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-deep-green/80 border border-white/15 text-white/80 backdrop-blur-md">
-                    <span className="text-[10px] font-mono font-bold">
-                      {photo.year}
-                    </span>
+                  <div className="flex items-center justify-center text-[10px] font-mono font-bold text-white/80">
+                    {photo.year}
                   </div>
 
                   <div className="flex-1 flex items-center justify-center my-auto">
@@ -205,15 +184,9 @@ export function PreviousCyclothonGallery({
                 >
                   {/* Top Header inside card */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-green text-white font-mono text-xs font-bold px-3 py-1 shadow-sm">
-                        <Calendar size={12} />
-                        {photo.year}
-                      </span>
-                      <span className="inline-flex items-center rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white/90 text-xs font-medium px-3 py-1">
-                        {photo.edition}
-                      </span>
-                    </div>
+                    <p className="text-sm font-semibold text-white/90">
+                      {photo.year} · {photo.edition}
+                    </p>
 
                     {/* Lightbox / Zoom Action */}
                     <button
@@ -222,7 +195,7 @@ export function PreviousCyclothonGallery({
                         e.stopPropagation();
                         setLightboxPhoto(photo);
                       }}
-                      className="flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md transition-all duration-200 hover:scale-110"
+                      className="inline-flex ui-button ui-button--dark ui-button--icon"
                       title="Inspect full image"
                       aria-label="Open image in full view"
                     >
@@ -245,18 +218,8 @@ export function PreviousCyclothonGallery({
                       {photo.caption}
                     </p>
 
-                    {/* Metadata Pills Footer */}
-                    <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px] font-mono text-white/80">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 border border-white/10">
-                        <Users size={11} className="text-soft-mint" />
-                        {photo.turnout}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 border border-white/10">
-                        {photo.routeDistance}
-                      </span>
-                      <span className="inline-flex items-center rounded-md bg-deep-green/80 px-2.5 py-1 text-white/70 border border-white/10">
-                        Credit: {photo.photographer}
-                      </span>
+                    <div className="pt-2 text-[11px] font-mono text-white/80">
+                      {photo.turnout} · {photo.routeDistance} · Credit: {photo.photographer}
                     </div>
                   </div>
                 </div>
@@ -278,7 +241,7 @@ export function PreviousCyclothonGallery({
                 key={photo.id}
                 onClick={() => setActiveId(isExpanded ? "" : photo.id)}
                 className={cn(
-                  "relative rounded-2xl overflow-hidden border border-white/10 transition-all duration-500 ease-out",
+                  "ui-card ui-card--dark relative overflow-hidden transition-all duration-500 ease-out",
                   isExpanded
                     ? "h-[420px] ring-2 ring-primary/60 shadow-xl"
                     : "h-[90px] opacity-90"
@@ -313,7 +276,7 @@ export function PreviousCyclothonGallery({
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="rounded-full bg-soft-mint/15 border border-soft-mint/30 px-2.5 py-0.5 text-xs font-mono font-bold text-soft-mint">
+                    <span className="text-xs font-mono font-bold text-soft-mint">
                       {photo.year}
                     </span>
                     <span className="font-semibold text-sm text-white line-clamp-1">
@@ -334,7 +297,7 @@ export function PreviousCyclothonGallery({
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-forest-green text-white px-2.5 py-0.5 text-xs font-bold font-mono">
+                      <span className="text-xs font-bold font-mono text-white/90">
                         {photo.year}
                       </span>
                       <span className="text-xs text-white/80 font-light">
@@ -348,7 +311,7 @@ export function PreviousCyclothonGallery({
                         e.stopPropagation();
                         setLightboxPhoto(photo);
                       }}
-                      className="p-1.5 rounded-full bg-white/20 text-white"
+                      className="inline-flex ui-button ui-button--dark ui-button--icon"
                       aria-label="View photo in lightbox"
                     >
                       <Maximize2 size={14} />
@@ -384,12 +347,16 @@ export function PreviousCyclothonGallery({
             <button
               key={p.id}
               onClick={() => setActiveId(p.id)}
-              className={cn(
-                "h-2 rounded-full transition-all duration-300",
-                activeId === p.id ? "w-8 bg-soft-mint" : "w-2 bg-white/30"
-              )}
+              className="flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green"
               aria-label={`Select photo ${p.title}`}
-            />
+            >
+              <span
+                className={cn(
+                  "block h-2 rounded-full transition-all duration-300",
+                  activeId === p.id ? "w-8 bg-soft-mint" : "w-2 bg-white/30"
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>

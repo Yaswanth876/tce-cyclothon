@@ -3,19 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  Calendar,
   MapPin,
-  Users,
   Maximize2,
-  Filter,
   Camera,
 } from "lucide-react";
-import { cn } from "@/lib/cn";
 import { GALLERY_PHOTOS, GalleryPhoto } from "@/data/galleryData";
 import { GalleryLightbox } from "./GalleryLightbox";
 
 const FILTER_TABS = [
-  { id: "all", label: "All Photographs" },
+  { id: "all", label: "All photos" },
   { id: "2024", label: "2024 · Season 2" },
   { id: "2020", label: "2020 · Inaugural" },
 ];
@@ -37,26 +33,22 @@ export function GalleryArchiveGrid() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-forest-green uppercase tracking-widest font-bold mb-1">
               <Camera size={14} />
-              <span>Full Archive Collection</span>
+              <span>Photo archive</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
-              Archival Photography Records
+              Photos from past rides
             </h2>
           </div>
 
-          {/* Filter Pills */}
+          {/* Archive filters */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide">
             {FILTER_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
+                aria-pressed={selectedFilter === tab.id}
                 onClick={() => setSelectedFilter(tab.id)}
-                className={cn(
-                  "px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200",
-                      selectedFilter === tab.id
-                        ? "bg-forest-green text-white shadow-sm"
-                        : "bg-white/5 hover:bg-white/10 text-white/80 border border-white/10"
-                )}
+                className="ui-filter-button"
               >
                 {tab.label}
               </button>
@@ -70,7 +62,7 @@ export function GalleryArchiveGrid() {
             <article
               key={photo.id}
               onClick={() => setLightboxPhoto(photo)}
-              className="group cursor-pointer rounded-card overflow-hidden bg-forest-green/20 border border-white/10 hover:border-soft-mint/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-card flex flex-col justify-between"
+              className="ui-card ui-card--dark ui-card--interactive group flex cursor-pointer flex-col justify-between overflow-hidden"
             >
               {/* Photo Frame */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-deep-green">
@@ -85,19 +77,13 @@ export function GalleryArchiveGrid() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-deep-green/90 via-transparent to-deep-green/20 opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                {/* Badges on Top */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-deep-green/80 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] font-mono font-bold text-white">
-                    <Calendar size={11} className="text-soft-mint" />
-                    {photo.year}
-                  </span>
-
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-deep-green/80 backdrop-blur-md border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 size={13} />
                   </span>
                 </div>
 
-                {/* Bottom Pill */}
+                {/* Photo details */}
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-white/80 pointer-events-none">
                   <span className="truncate max-w-[200px]">
                     {photo.location}

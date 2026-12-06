@@ -25,7 +25,21 @@ export function GalleryMasonry() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
+  const [scrollAnimationAllowed, setScrollAnimationAllowed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+    );
+    const updateAnimationPreference = () =>
+      setScrollAnimationAllowed(mediaQuery.matches);
+
+    updateAnimationPreference();
+    mediaQuery.addEventListener("change", updateAnimationPreference);
+    return () =>
+      mediaQuery.removeEventListener("change", updateAnimationPreference);
+  }, []);
 
   // Filtered photos based on active category
   const filteredPhotos = useMemo(() => {
@@ -47,21 +61,10 @@ export function GalleryMasonry() {
     return filteredPhotos.findIndex((p) => p.id === selectedPhoto.id);
   }, [selectedPhoto, filteredPhotos]);
 
-  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  // Bidirectional Scroll "Insert Into Gap" Animation
-  // Replicating iamkingsleey.com/designs scroll-fly mechanics:
-  // - While NOT scrolling: All visible photos remain 100% calm and stable
-  // - Scrolling down: newly appearing photos rise from below (+180px) into the gap
-  // - Scrolling up: newly appearing photos drop from above (-180px) into the gap
-  // - Observes STATIC wrapper (no transform oscillation feedback loop)
-  // - Deep off-screen reset threshold (-120px) prevents boundary glitching
-  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // Keep the decorative scroll choreography off small screens.
   useEffect(() => {
     const gridEl = gridRef.current;
-    if (!gridEl) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (!gridEl || !scrollAnimationAllowed) return;
 
     let lastScrollY = window.scrollY;
     let scrollDir: "down" | "up" = "down";
@@ -127,10 +130,10 @@ export function GalleryMasonry() {
         });
 
         const width = window.innerWidth;
-        const cols = width < 640 ? 1 : width < 1024 ? 2 : 4;
+        const cols = width < 1024 ? 2 : width < 1280 ? 3 : 4;
         const spread =
-          cols === 4 ? [-70, -25, 25, 70] : cols === 2 ? [-30, 30] : [0];
-        const baseY = width < 640 ? 140 : width < 1024 ? 160 : 180;
+          cols === 4 ? [-70, -25, 25, 70] : cols === 3 ? [-45, 0, 45] : [-30, 30];
+        const baseY = width < 1024 ? 120 : 180;
 
         enteringWrappers.forEach((wrapper, index) => {
           visibleWrappers.add(wrapper);
@@ -177,7 +180,7 @@ export function GalleryMasonry() {
       window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
-  }, [displayedPhotos]);
+  }, [displayedPhotos, scrollAnimationAllowed]);
 
   return (
     <section
@@ -194,11 +197,11 @@ export function GalleryMasonry() {
             id="gallery-heading"
             className="text-3xl font-light leading-tight tracking-tight text-white sm:text-4xl md:text-5xl"
           >
-            The Cyclothon, in photos
+            TCE Cyclothon in photos
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
             Browse {GALLERY_PHOTOS.length} photos from 2020 and 2024. Filter by
-            year to revisit each ride.
+            year to explore each edition.
           </p>
         </header>
 
@@ -207,7 +210,11 @@ export function GalleryMasonry() {
         data-motion-reveal="fade"
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10"
       >
-        <div className="flex items-center gap-6 overflow-x-auto border-b border-white/15 pb-2 sm:pb-0 scrollbar-hide">
+        <div
+          role="group"
+          aria-label="Filter photos by edition"
+          className="flex flex-wrap gap-x-4 gap-y-1 border-b border-white/15 pb-1 sm:flex-nowrap sm:gap-x-6 sm:pb-0"
+        >
           {FILTER_OPTIONS.map((filter) => {
             const isSelected = activeFilter === filter.id;
             const count =
@@ -224,12 +231,7 @@ export function GalleryMasonry() {
                   setActiveFilter(filter.id);
                   setVisibleCount(INITIAL_VISIBLE_COUNT);
                 }}
-                className={cn(
-                  "inline-flex items-center gap-2 border-b-2 px-1 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-200",
-                  isSelected
-                    ? "border-soft-mint text-white"
-                    : "border-transparent text-white/70 hover:border-white/40 hover:text-white"
-                )}
+                className="ui-tab-button ui-tab-button--dark"
               >
                 <span>{filter.label}</span>
                 <span className="font-mono text-white/60">
@@ -256,23 +258,22 @@ export function GalleryMasonry() {
       */}
       <div
         ref={gridRef}
-        className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 sm:gap-5 [column-fill:_balance]"
+        className="columns-2 gap-3 sm:gap-4 lg:columns-3 lg:gap-5 xl:columns-4 [column-fill:_balance]"
       >
         {displayedPhotos.map((photo) => {
           return (
             <div
               key={photo.id}
               data-slot-wrapper="true"
-              className="gallery-slot-wrapper relative mb-4 sm:mb-5 break-inside-avoid"
+              className="gallery-slot-wrapper relative mb-3 break-inside-avoid sm:mb-5"
             >
               <button
                 type="button"
                 aria-label={`Open ${photo.title} photo`}
                 onClick={() => setSelectedPhoto(photo)}
                 className={cn(
-                  "gallery-slot-card group relative block w-full overflow-hidden rounded-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
-                  "bg-deep-green border border-white/10 hover:border-soft-mint/50",
-                  "select-none transition-shadow duration-300 hover:shadow-card"
+                  "gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
+                  "select-none"
                 )}
               >
                 {/* Image Frame with intrinsic varying aspect ratio */}
@@ -281,7 +282,7 @@ export function GalleryMasonry() {
                     src={photo.imageUrl}
                     alt={photo.subtitle}
                     fill
-                    sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 2.125rem), (max-width: 1279px) calc(33.333vw - 2.167rem), 289px"
+                    sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
                     loading="lazy"
                     quality={65}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -293,7 +294,7 @@ export function GalleryMasonry() {
 
                   {/* Expand Icon Button (Revealed on hover) */}
                   <div className="absolute top-3 right-3 pointer-events-none z-10">
-                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-deep-green/80 backdrop-blur-md border border-white/20 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
+                    <span className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-deep-green/80 text-white opacity-100 transition-all duration-300 sm:scale-90 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:backdrop-blur-md group-focus-visible:opacity-100">
                       <Maximize2 size={12} />
                     </span>
                   </div>
@@ -316,9 +317,7 @@ export function GalleryMasonry() {
                 )
               }
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold",
-                "bg-forest-green hover:bg-deep-green text-white shadow-sm",
-                "transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                "inline-flex ui-button ui-button--primary"
               )}
             >
               <span>
@@ -331,9 +330,7 @@ export function GalleryMasonry() {
               type="button"
               onClick={() => setVisibleCount(filteredPhotos.length)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold",
-                "bg-forest-green/25 hover:bg-forest-green/45 text-white/80 hover:text-white border border-white/15",
-                "transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] backdrop-blur-md"
+                "inline-flex ui-button ui-button--dark"
               )}
             >
               <span>Show all {filteredPhotos.length}</span>
@@ -347,7 +344,7 @@ export function GalleryMasonry() {
             <button
               type="button"
               onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold bg-forest-green/25 hover:bg-forest-green/45 text-white/80 hover:text-white border border-white/10 transition-colors"
+              className="inline-flex ui-button ui-button--dark ui-button--small"
             >
               <span>Show fewer</span>
               <ChevronUp size={14} />

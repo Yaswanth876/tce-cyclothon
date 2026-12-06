@@ -69,7 +69,7 @@ export function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-10 bg-deep-green/95 backdrop-blur-xl animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-deep-green/95 p-3 backdrop-blur-sm animate-in fade-in duration-300 sm:p-6 sm:backdrop-blur-xl lg:p-10"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -92,7 +92,7 @@ export function GalleryLightbox({
         <button
           type="button"
           onClick={onClose}
-          className="pointer-events-auto flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-200"
+          className="inline-flex ui-button ui-button--dark ui-button--icon pointer-events-auto"
           aria-label="Close photo preview"
         >
           <X size={20} />
@@ -106,7 +106,7 @@ export function GalleryLightbox({
           e.stopPropagation();
           onNavigate("prev");
         }}
-        className="absolute left-3 sm:left-6 z-50 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-200"
+        className="inline-flex ui-button ui-button--dark ui-button--icon-lg absolute left-3 z-50 sm:left-6"
         aria-label="Previous photo"
       >
         <ChevronLeft size={24} />
@@ -118,7 +118,7 @@ export function GalleryLightbox({
           e.stopPropagation();
           onNavigate("next");
         }}
-        className="absolute right-3 sm:right-6 z-50 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all duration-200"
+        className="inline-flex ui-button ui-button--dark ui-button--icon-lg absolute right-3 z-50 sm:right-6"
         aria-label="Next photo"
       >
         <ChevronRight size={24} />
@@ -127,16 +127,17 @@ export function GalleryLightbox({
       {/* Main Content Modal */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-5xl w-full max-h-[90vh] flex flex-col rounded-card overflow-hidden bg-deep-green border border-white/15 shadow-card"
+        className="ui-card ui-card--dark relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden"
       >
         {/* Image Frame */}
-        <div className="relative w-full h-[50vh] sm:h-[60vh] bg-deep-green/70 overflow-hidden flex items-center justify-center">
+        <div className="relative flex h-[50dvh] w-full items-center justify-center overflow-hidden bg-deep-green/70 sm:h-[60dvh]">
           <Image
+            key={photo.id}
             src={photo.imageUrl}
             alt={photo.subtitle}
             fill
             sizes="(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1103px) calc(100vw - 5rem), 1024px"
-            className="object-contain"
+            className="gallery-lightbox-image object-contain"
             loading="eager"
           />
         </div>
