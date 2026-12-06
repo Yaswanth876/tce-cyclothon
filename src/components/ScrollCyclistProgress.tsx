@@ -10,8 +10,11 @@ export function ScrollCyclistProgress() {
   const [wheelAngle, setWheelAngle] = useState(0);
   const [bikeWidth, setBikeWidth] = useState(48);
   const [viewportWidth, setViewportWidth] = useState(1200);
+  const [direction, setDirection] = useState<1 | -1>(1);
 
   const rafIdRef = useRef<number | null>(null);
+  const targetRef = useRef({ progress: 0, scrollY: 0 });
+  const currentRef = useRef({ progress: 0, scrollY: 0 });
 
   // Update layout bounds on mount and resize
   useEffect(() => {
@@ -28,8 +31,8 @@ export function ScrollCyclistProgress() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Scroll physics & animation loop
-  const updateScroll = useCallback(() => {
+  // Scroll physics & smooth lerp animation loop
+  const updateTarget = useCallback(() => {
     const scrollY = window.scrollY || document.documentElement.scrollTop;
     const maxScroll =
       document.documentElement.scrollHeight - window.innerHeight;
@@ -37,31 +40,46 @@ export function ScrollCyclistProgress() {
     const progress =
       maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
 
-    setScrollProgress(progress);
+    if (scrollY > targetRef.current.scrollY + 1) {
+      setDirection(1);
+    } else if (scrollY < targetRef.current.scrollY - 1) {
+      setDirection(-1);
+    }
 
-    // Realistic pedaling cadence and wheel revolution driven by scroll distance
-    // ~160px of page scroll per complete pedal revolution (2π)
-    // ~55px of page scroll per complete wheel revolution (2π)
-    setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
-    setWheelAngle((scrollY / 55) * Math.PI * 2);
+    targetRef.current = { progress, scrollY };
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
+    const animate = () => {
+      const target = targetRef.current;
+      const current = currentRef.current;
+
+      const dp = target.progress - current.progress;
+      const ds = target.scrollY - current.scrollY;
+
+      if (Math.abs(dp) > 0.0001 || Math.abs(ds) > 0.05) {
+        current.progress += dp * 0.14;
+        current.scrollY += ds * 0.14;
+
+        setScrollProgress(current.progress);
+        setCrankAngle(THETA0 + (current.scrollY / 160) * Math.PI * 2);
+        setWheelAngle((current.scrollY / 55) * Math.PI * 2);
       }
-      rafIdRef.current = requestAnimationFrame(updateScroll);
+
+      rafIdRef.current = requestAnimationFrame(animate);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    updateScroll();
+    window.addEventListener("scroll", updateTarget, { passive: true });
+    updateTarget();
+    currentRef.current = { ...targetRef.current };
+    setScrollProgress(currentRef.current.progress);
+    rafIdRef.current = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", updateTarget);
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
-  }, [updateScroll]);
+  }, [updateTarget]);
 
   // Click on the progress track to smoothly jump/scrub to that position on the page
   const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -107,10 +125,11 @@ export function ScrollCyclistProgress() {
         <div
           style={{
             width: `${bikeWidth}px`,
+            transform: `scaleX(${direction})`,
             filter:
               "drop-shadow(0 0 1.2px color-mix(in srgb, var(--brand-white) 90%, transparent)) drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-deep-green) 40%, transparent))",
           }}
-          className="relative transition-transform duration-75"
+          className="relative transition-transform duration-150"
         >
           <CyclistSilhouette
             t={5.0} // In racing posture, hands on the hoods, helmet on
@@ -137,9 +156,9 @@ export function ScrollCyclistProgress() {
       >
         {/* Filled Progress Bar */}
         <div
-          className="h-full bg-gradient-to-r from-forest-green via-primary to-forest-green transition-all duration-75 ease-out"
+          className="h-full w-full bg-gradient-to-r from-forest-green via-primary to-forest-green origin-left will-change-transform"
           style={{
-            width: `${scrollProgress * 100}%`,
+            transform: `scaleX(${scrollProgress})`,
           }}
         />
       </div>

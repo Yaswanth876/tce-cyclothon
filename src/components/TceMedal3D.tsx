@@ -170,7 +170,7 @@ export function TceMedal3D() {
           });
         }
       } else {
-        arcText("TCE CYCLOTHON - 2026", 800, 0, 125, false);
+        arcText("TCE CYCLOTHON - 2027", 800, 0, 125, false);
         arcText("CYCLE TO RECYCLE", 800, Math.PI, 120, true);
         [-1.7, 1.7].forEach((a) => {
           const p = P(a, 800);
@@ -183,7 +183,7 @@ export function TceMedal3D() {
         ctx.font = font(190);
         ctx.fillText("CYCLOTHON", C, C + 60);
         ctx.font = font(88);
-        ctx.fillText("PEDAL TO NO DRUG 2026", C, C + 190);
+        ctx.fillText("PEDAL TO NO DRUG 2027", C, C + 190);
       }
       return tex;
     }
@@ -375,30 +375,6 @@ export function TceMedal3D() {
   return (
     <div className="w-full h-full flex flex-col relative bg-[#f3f1ec] select-none">
       <div ref={containerRef} className="flex-1 min-h-0 touch-none cursor-grab active:cursor-grabbing relative" />
-      <div className="px-3 py-2 text-center bg-[#f3f1ec]/90 border-t border-black/10 flex flex-wrap items-center justify-center gap-2 z-10">
-        <span className="text-xs font-semibold text-[#1d1d1f] mr-2">{title}</span>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.goFront()}
-          className="px-3 py-1 rounded-full bg-[#1d1d1f] text-white text-xs cursor-pointer"
-        >
-          Front
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.goBack()}
-          className="px-3 py-1 rounded-full bg-[#1d1d1f] text-white text-xs cursor-pointer"
-        >
-          Back
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.toggleAuto()}
-          className="px-3 py-1 rounded-full bg-[#1d1d1f] text-white text-xs cursor-pointer"
-        >
-          Auto-rotate: {autoRotate ? "On" : "Off"}
-        </button>
-      </div>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { GalleryMasonry } from "@/components/GalleryMasonry";
 import { CyclothonHistorySection } from "@/components/CyclothonHistorySection";
 import { SponsorsSection } from "@/components/SponsorsSection";
 import { FaqSection } from "@/components/FaqSection";
+import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
 import { PreloaderManager } from "@/components/preloader/PreloaderManager";
 import { ScrollCyclistProgress } from "@/components/ScrollCyclistProgress";
@@ -35,6 +36,7 @@ export default function Home() {
           <CyclothonHistorySection />
           <SponsorsSection />
           <FaqSection />
+          <ContactAndMapsSection />
         </div>
       </main>
       <FooterSection />
