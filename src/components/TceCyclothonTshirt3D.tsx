@@ -61,6 +61,8 @@ export interface TceCyclothonTshirt3DProps {
   shirtColor?: string;
   /** Color of the printed number / back text. Default white. */
   printColor?: string;
+  /** Pause rendering when the preview is outside the viewport. */
+  active?: boolean;
   /** Slowly spin the shirt automatically. Default true — drag still works. */
   autoRotate?: boolean;
   /** Canvas background color. Default a soft neutral studio grey. */
@@ -120,8 +122,10 @@ function useFabricNormalMap() {
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         const idx = (y * size + x) * 4;
+        const grain = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+        const noise = grain - Math.floor(grain) - 0.5;
         const weave =
-          Math.sin(x * 1.5) * 0.5 + Math.sin(y * 1.5) * 0.5 + (Math.random() - 0.5) * 0.4;
+          Math.sin(x * 1.5) * 0.5 + Math.sin(y * 1.5) * 0.5 + noise * 0.4;
         const n = 128 + weave * 10;
         img.data[idx] = 128;
         img.data[idx + 1] = 128;
@@ -147,8 +151,9 @@ function usePrintTexture(
   color: string,
   opts: { width: number; height: number; fontPx: number; weight?: string }
 ) {
+  const { width, height, fontPx, weight = "800" } = opts;
+
   return useMemo(() => {
-    const { width, height, fontPx, weight = "800" } = opts;
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -173,7 +178,7 @@ function usePrintTexture(
     tex.anisotropy = 8;
     tex.needsUpdate = true;
     return tex;
-  }, [text, color, opts.width, opts.height, opts.fontPx, opts.weight]);
+  }, [text, color, width, height, fontPx, weight]);
 }
 
 /* ---------------------------------------------------------------------- */
@@ -198,7 +203,7 @@ function Shirt({
     fontPx: 110,
   });
 
-  const bodyShape = useMemo(buildBodyShape, []);
+  const bodyShape = useMemo(() => buildBodyShape(), []);
 
   const extrudeSettings = useMemo<THREE.ExtrudeGeometryOptions>(
     () => ({
@@ -338,16 +343,23 @@ export default function TceCyclothonTshirt3D({
   backText = "TCE CYCLOTHON",
   shirtColor = "#1d7a3f",
   printColor = "#ffffff",
+  active = true,
   autoRotate = true,
   backgroundColor = "#f3f4f2",
 }: TceCyclothonTshirt3DProps) {
   return (
-    <div style={{ width: "100%", height: "100%", minHeight: 480 }}>
+    <div className="h-full w-full min-h-0">
       <Canvas
+        frameloop={active ? "always" : "never"}
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0.4, 5.2], fov: 35 }}
-        style={{ width: "100%", height: "100%", background: backgroundColor }}
+        style={{
+          width: "100%",
+          height: "100%",
+          background: backgroundColor,
+          touchAction: "pan-y",
+        }}
       >
         {/* Lights only — no HDRI/Environment fetch, so nothing here can
             ever block rendering while waiting on a network request. */}
@@ -357,8 +369,8 @@ export default function TceCyclothonTshirt3D({
           position={[3, 5, 4]}
           intensity={1.5}
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={512}
+          shadow-mapSize-height={512}
           shadow-camera-left={-3}
           shadow-camera-right={3}
           shadow-camera-top={3}

@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export function TceMedal3D() {
+export function TceMedal3D({ active = true }: { active?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [title, setTitle] = useState("Thiagarajar College of Engineering");
-  const [autoRotate, setAutoRotate] = useState(true);
-  const controlsRef = useRef<{
-    goFront: () => void;
-    goBack: () => void;
-    toggleAuto: () => void;
-  } | null>(null);
+  const activeRef = useRef(active);
+  const rafIdRef = useRef<number | null>(null);
+  const animateRef = useRef<FrameRequestCallback>(() => {});
 
   useEffect(() => {
     const box = containerRef.current;
@@ -22,10 +18,12 @@ export function TceMedal3D() {
     cam.position.set(0, 0, 9);
 
     const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const pixelRatioLimit = window.innerWidth < 640 ? 1.25 : 1.5;
+    ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
     ren.outputColorSpace = THREE.SRGBColorSpace;
     ren.toneMapping = THREE.ACESFilmicToneMapping;
     ren.toneMappingExposure = 1.05;
+    ren.domElement.style.touchAction = "pan-y";
     box.appendChild(ren.domElement);
 
     // Studio environment for realistic metal reflections
@@ -74,6 +72,7 @@ export function TceMedal3D() {
 
     const emblemImg = new Image();
     emblemImg.src = "/images/tce-medal-emblem.png";
+    const emblemLoadHandlers: Array<() => void> = [];
 
     function art(side: "f" | "b", mode: "c" | "h") {
       const cv = document.createElement("canvas");
@@ -161,17 +160,19 @@ export function TceMedal3D() {
         if (emblemImg.complete && emblemImg.naturalWidth) {
           dr();
         } else {
-          emblemImg.addEventListener("load", () => {
+          const handleEmblemLoad = () => {
             ctx.save();
             if (H) ctx.shadowBlur = 0;
             dr();
             ctx.restore();
             tex.needsUpdate = true;
-          });
+          };
+          emblemLoadHandlers.push(handleEmblemLoad);
+          emblemImg.addEventListener("load", handleEmblemLoad, { once: true });
         }
       } else {
         arcText("TCE CYCLOTHON - 2027", 800, 0, 125, false);
-        arcText("CYCLE TO RECYCLE", 800, Math.PI, 120, true);
+        arcText("PEDAL NO TO DRUG", 800, Math.PI, 120, true);
         [-1.7, 1.7].forEach((a) => {
           const p = P(a, 800);
           star(p[0], p[1], 62);
@@ -183,7 +184,7 @@ export function TceMedal3D() {
         ctx.font = font(190);
         ctx.fillText("CYCLOTHON", C, C + 60);
         ctx.font = font(88);
-        ctx.fillText("PEDAL TO NO DRUG 2027", C, C + 190);
+        ctx.fillText("PEDAL NO TO DRUG 2027", C, C + 190);
       }
       return tex;
     }
@@ -263,17 +264,14 @@ export function TceMedal3D() {
     let ry = 0.4;
     let vx = 0;
     let vy = 0;
-    let auto = true;
     let drag = false;
     let px = 0;
     let py = 0;
-    let target: number | null = null;
 
     const onPointerDown = (e: PointerEvent) => {
       drag = true;
       px = e.clientX;
       py = e.clientY;
-      target = null;
       box.setPointerCapture(e.pointerId);
     };
     const onPointerUp = () => {
@@ -295,6 +293,7 @@ export function TceMedal3D() {
 
     box.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
+    box.addEventListener("pointercancel", onPointerUp);
     window.addEventListener("pointermove", onPointerMove);
     box.addEventListener("wheel", onWheel, { passive: false });
 
@@ -310,60 +309,55 @@ export function TceMedal3D() {
     window.addEventListener("resize", size);
     size();
 
-    controlsRef.current = {
-      goFront: () => {
-        ry = ((ry % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-        if (ry > Math.PI) ry -= 2 * Math.PI;
-        target = 0;
-        rx = 0;
-        setTitle("Thiagarajar College of Engineering");
-      },
-      goBack: () => {
-        ry = ((ry % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-        target = Math.PI;
-        rx = 0;
-        setTitle("TCE Cyclothon 2026");
-      },
-      toggleAuto: () => {
-        auto = !auto;
-        setAutoRotate(auto);
-      },
-    };
+    const animate: FrameRequestCallback = () => {
+      rafIdRef.current = null;
+      if (!activeRef.current) return;
 
-    let rafId = 0;
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      if (target !== null) {
-        ry += (target - ry) * 0.1;
-        if (Math.abs(target - ry) < 0.005) {
-          ry = target;
-          target = null;
-        }
-      } else if (!drag) {
+      if (!drag) {
         ry += vy;
         vy *= 0.95;
-        if (auto && Math.abs(vy) < 0.002) ry += 0.006;
+        if (Math.abs(vy) < 0.002) ry += 0.006;
       }
       medal.rotation.set(rx, ry, 0);
-      const n = ((ry % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-      if (target === null && auto) {
-        setTitle(
-          n > Math.PI / 2 && n < 1.5 * Math.PI
-            ? "TCE Cyclothon 2026"
-            : "Thiagarajar College of Engineering"
-        );
-      }
       ren.render(scene, cam);
+      rafIdRef.current = requestAnimationFrame(animate);
     };
-    animate();
+    animateRef.current = animate;
+    if (activeRef.current) {
+      rafIdRef.current = requestAnimationFrame(animate);
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
       box.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
+      box.removeEventListener("pointercancel", onPointerUp);
       window.removeEventListener("pointermove", onPointerMove);
       box.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", size);
+
+      emblemLoadHandlers.forEach((handler) =>
+        emblemImg.removeEventListener("load", handler)
+      );
+      const textures = new Set<THREE.Texture>();
+      scene.traverse((object) => {
+        if (!(object instanceof THREE.Mesh)) return;
+        object.geometry.dispose();
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+        materials.forEach((material) => {
+          Object.values(material).forEach((value) => {
+            if (value instanceof THREE.Texture) textures.add(value);
+          });
+          material.dispose();
+        });
+      });
+      textures.forEach((texture) => texture.dispose());
+      et.dispose();
       ren.dispose();
       pm.dispose();
       if (ren.domElement.parentNode === box) {
@@ -372,9 +366,22 @@ export function TceMedal3D() {
     };
   }, []);
 
+  useEffect(() => {
+    activeRef.current = active;
+    if (!active && rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    } else if (active && rafIdRef.current === null) {
+      rafIdRef.current = requestAnimationFrame(animateRef.current);
+    }
+  }, [active]);
+
   return (
     <div className="w-full h-full flex flex-col relative bg-[#f3f1ec] select-none">
-      <div ref={containerRef} className="flex-1 min-h-0 touch-none cursor-grab active:cursor-grabbing relative" />
+      <div
+        ref={containerRef}
+        className="relative min-h-0 flex-1 touch-pan-y sm:cursor-grab sm:active:cursor-grabbing"
+      />
     </div>
   );
 }
