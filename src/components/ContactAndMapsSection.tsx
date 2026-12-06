@@ -1,21 +1,31 @@
-import { Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
-const COORDINATORS = [
-  { role: "Chief Coordinator 1", phone: "+91 98421 00001" },
-  { role: "Chief Coordinator 2", phone: "+91 98421 00002" },
-  { role: "Student Coordinator 1", phone: "+91 98421 00003" },
-  { role: "Student Coordinator 2", phone: "+91 98421 00004" },
+const COORDINATOR_GROUPS = [
+  {
+    title: "Event coordinators",
+    contacts: [
+      { role: "Chief Coordinator 1", phone: "+91 98421 00001" },
+      { role: "Chief Coordinator 2", phone: "+91 98421 00002" },
+    ],
+  },
+  {
+    title: "Student coordinators",
+    contacts: [
+      { role: "Student Coordinator 1", phone: "+91 98421 00003" },
+      { role: "Student Coordinator 2", phone: "+91 98421 00004" },
+    ],
+  },
 ];
 
 const ROUTE_MAPS = [
   {
-    title: "Cyclothon Adults",
-    subtitle: "Open route map in Google Maps",
+    title: "Men’s ride",
+    subtitle: "21 KM route",
     href: "https://maps.app.goo.gl/X8roxug88GTawFa3A?g_st=aw",
   },
   {
-    title: "Cyclothon Mini",
-    subtitle: "Open route map in Google Maps",
+    title: "Women & Kids’ ride",
+    subtitle: "10 KM route",
     href: "https://maps.app.goo.gl/sVsnaoS3GLaFJB68A?g_st=aw",
   },
 ];
@@ -25,99 +35,109 @@ export function ContactAndMapsSection() {
     <section
       id="contact-maps"
       aria-labelledby="contact-maps-heading"
-      className="py-16 md:py-24 bg-background border-t border-border"
+      className="border-t border-border bg-background px-gutter py-section"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <div className="mb-10">
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-            Coordinators &amp; Route Maps
-          </span>
-          <h2
-            id="contact-maps-heading"
-            className="mt-2 text-3xl md:text-4xl font-light tracking-tight text-foreground"
-          >
-            Get in touch &amp; view routes
-          </h2>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Coordinators */}
-          <div
-            data-motion-surface
-            className="rounded-card bg-surface border border-border p-6 md:p-8"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="size-10 rounded-full bg-primary-tint flex items-center justify-center text-primary">
-                <Phone size={18} aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-lg font-medium text-foreground">
-                  Event Coordinators
-                </h3>
-                <p className="text-xs text-muted">
-                  Reach out for registration or event queries
-                </p>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              {COORDINATORS.map((coord) => (
-                <a
-                  key={coord.role}
-                  href={`tel:${coord.phone.replace(/\s+/g, "")}`}
-                  className="rounded-2xl border border-border bg-background p-4 hover:border-primary/40 hover:bg-primary-tint/40 motion-safe:transition-colors"
-                >
-                  <p className="text-xs font-medium text-muted">{coord.role}</p>
-                  <p className="mt-1 text-base font-semibold text-foreground">
-                    {coord.phone}
-                  </p>
-                </a>
-              ))}
-            </div>
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
+          <div className="max-w-xl">
+            <h2
+              id="contact-maps-heading"
+              className="text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[0.98] tracking-[-0.06em] text-foreground"
+            >
+              Contact the team
+              <span className="mt-1 block text-muted">We&apos;re here to help.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+              Get help with event details and route information.
+            </p>
+            <a
+              href="mailto:cyclothon@tce.edu"
+              className="group mt-8 inline-flex min-h-12 items-center gap-3 border-b border-forest-green/25 pb-3 text-sm font-semibold text-foreground transition-colors hover:border-forest-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-green"
+            >
+              <Mail
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-forest-green"
+              />
+              <span>cyclothon@tce.edu</span>
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+                className="text-forest-green transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              />
+            </a>
           </div>
 
-          {/* Route Maps */}
-          <div
-            data-motion-surface
-            className="rounded-card bg-surface border border-border p-6 md:p-8 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="size-10 rounded-full bg-primary-tint flex items-center justify-center text-primary">
-                  <MapPin size={18} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-medium text-foreground">
-                    Google Maps Routes
-                  </h3>
-                  <p className="text-xs text-muted">
-                    Navigate the official cyclothon courses
-                  </p>
-                </div>
+          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+            {COORDINATOR_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h3 className="mb-4 text-sm font-semibold text-muted">
+                  {group.title}
+                </h3>
+                <ul className="border-t border-border">
+                  {group.contacts.map((contact) => (
+                    <li key={contact.role} className="border-b border-border">
+                      <a
+                        href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                        aria-label={`Call ${contact.role} at ${contact.phone}`}
+                        className="group flex min-h-[76px] items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-foreground">
+                            {contact.role}
+                          </span>
+                          <span className="mt-1 block text-sm text-muted">
+                            {contact.phone}
+                          </span>
+                        </span>
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-forest-green transition-colors group-hover:bg-forest-green group-hover:text-white">
+                          <Phone size={15} aria-hidden="true" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div className="grid gap-4">
-                {ROUTE_MAPS.map((map) => (
+        <div className="mt-16 border-t border-border pt-8 lg:mt-20">
+          <div className="grid gap-5 sm:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] sm:gap-10 lg:gap-20">
+            <div>
+              <h3 className="text-lg font-semibold text-foreground">
+                Route maps
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                View the route maps.
+              </p>
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {ROUTE_MAPS.map((map) => (
+                <li key={map.title} className="border-b border-border">
                   <a
-                    key={map.title}
                     href={map.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-2xl border border-border bg-background p-4 hover:border-primary/40 hover:bg-primary-tint/40 motion-safe:transition-colors"
+                    className="group flex min-h-[68px] items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
                   >
-                    <div>
-                      <p className="text-base font-semibold text-foreground">
+                    <span>
+                      <span className="block text-sm font-semibold text-foreground">
                         {map.title}
-                      </p>
-                      <p className="text-xs text-muted mt-0.5">{map.subtitle}</p>
-                    </div>
-                    <span className="size-9 rounded-full bg-primary-tint text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white motion-safe:transition-colors">
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                      </span>
+                      <span className="mt-1 block text-sm text-muted">
+                        {map.subtitle}
+                      </span>
                     </span>
+                    <ArrowUpRight
+                      size={17}
+                      aria-hidden="true"
+                      className="shrink-0 text-forest-green transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                    />
                   </a>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
