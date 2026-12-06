@@ -19,27 +19,28 @@ const EVENT_TIME_LABEL = new Intl.DateTimeFormat("en-IN", {
 })
   .format(EVENT_STARTS_AT)
   .toUpperCase();
+const EVENT_DATE_TIME_LABEL = `${EVENT_DATE_LABEL} · ${EVENT_TIME_LABEL} IST`;
 
 export function TelemetryBanner() {
   const { event } = eventConfig;
 
   const stats = [
-    { icon: Bike, label: "Longest ride", value: "25 KM", sub: "Champion Route" },
+    { icon: Bike, label: "Ride categories", value: "21 KM & 10 KM", sub: "Men 21 KM · Women & Kids 10 KM" },
     {
       icon: Calendar,
-      label: "Event Date",
+      label: "Event date",
       value: EVENT_DATE_LABEL,
       sub: "Asia/Kolkata · IST",
     },
     {
       icon: Clock,
-      label: "Flag-off Time",
+      label: "Flag-off time",
       value: event.flagOffTime ?? "TBD",
-      sub: "Report by 05:30 AM",
+      sub: "Report by 5:30 AM",
     },
     {
       icon: MapPin,
-      label: "Starting Point",
+      label: "Starting point",
       value: "TCE Gate",
       sub: event.city + ", " + event.state,
     },
@@ -49,7 +50,7 @@ export function TelemetryBanner() {
     <section
       id="telemetry"
       aria-labelledby="telemetry-heading"
-      className="relative mx-3 md:mx-4 my-4 rounded-card overflow-hidden py-section px-gutter"
+      className="ui-card ui-card--dark relative mx-3 my-4 overflow-hidden py-section px-gutter md:mx-4"
     >
       {/* Background */}
       <div
@@ -59,7 +60,7 @@ export function TelemetryBanner() {
 
       {/* Green ambient glow */}
       <div
-        className="absolute top-0 left-1/4 w-96 h-96 blur-3xl opacity-15 pointer-events-none"
+        className="pointer-events-none absolute left-1/4 top-0 hidden h-96 w-96 opacity-15 blur-3xl sm:block"
         style={{ background: "radial-gradient(circle, var(--brand-primary) 0%, transparent 70%)" }}
         aria-hidden="true"
       />
@@ -85,12 +86,10 @@ export function TelemetryBanner() {
           id="telemetry-heading"
           className="text-3xl sm:text-4xl md:text-5xl font-light text-white leading-[1.1] tracking-tight mb-3"
         >
-          Ride clean.{" "}
-          <span className="text-soft-mint">Track every turn.</span>
+          Plan your ride.
         </h2>
         <p className="text-white/80 text-base md:text-lg mb-10 max-w-xl">
-          Track checkpoints and live leaderboards as you ride for a drug-free
-          Madurai.
+          Find the date, flag-off time, starting point and ride options.
         </p>
 
         {/* Stats grid */}
@@ -102,13 +101,13 @@ export function TelemetryBanner() {
             <div
               key={label}
               data-motion-surface
-              className="rounded-2xl bg-white/8 backdrop-blur-md px-5 py-5"
+              className="ui-card ui-card--glass min-w-0 px-3 py-4 sm:px-5 sm:py-5 sm:backdrop-blur-md"
             >
               <Icon size={16} className="text-soft-mint mb-2" aria-hidden="true" />
               <p className="text-white/75 text-xs font-semibold uppercase tracking-widest mb-1">
                 {label}
               </p>
-              <p className="text-white text-xl md:text-2xl font-black leading-tight">
+              <p className="break-words text-[clamp(0.875rem,4vw,1.25rem)] font-black leading-tight text-white sm:text-xl md:text-2xl">
                 {value}
               </p>
               <p className="text-white/75 text-xs mt-0.5">{sub}</p>
@@ -116,11 +115,18 @@ export function TelemetryBanner() {
           ))}
         </div>
 
-        {/* Countdown */}
-        <div className="mt-6 flex justify-start">
+        <div className="ui-card ui-card--glass mt-6 grid gap-5 p-4 sm:mt-8 sm:p-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center">
+          <div className="border-l-2 border-energy-gold pl-4 sm:pl-5">
+            <h3 className="text-base font-semibold text-white sm:text-lg">
+              Time until flag-off
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-white/75">
+              {EVENT_DATE_TIME_LABEL}
+            </p>
+          </div>
           <CountdownTimer
             targetTimestamp={EVENT_START_TIMESTAMP}
-            eventDateLabel={`${EVENT_DATE_LABEL} · ${EVENT_TIME_LABEL} IST`}
+            eventDateLabel={EVENT_DATE_TIME_LABEL}
           />
         </div>
       </div>

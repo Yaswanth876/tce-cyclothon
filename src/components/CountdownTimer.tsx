@@ -122,7 +122,7 @@ export function CountdownTimer({
   ];
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <div className="w-full">
       <div
         aria-label={
           displayTime.hasStarted
@@ -133,28 +133,33 @@ export function CountdownTimer({
         }
         role="timer"
         aria-live="off"
-        className="flex items-start justify-between gap-1 sm:gap-2"
+        className="grid w-full grid-cols-5 gap-0.5 sm:gap-2"
       >
-        {units.map(({ value, label }, index) => (
-          <div
-            key={label}
-            className="flex min-w-0 flex-1 items-start justify-center gap-1 sm:gap-2"
-          >
-            <div className="min-w-0 text-center">
-              <span className="block whitespace-nowrap text-[clamp(1.25rem,7.2vw,3.8rem)] font-light leading-none tracking-[0.07em] tabular-nums text-white sm:text-5xl md:text-6xl">
+        {units.map(({ value, label }) => {
+          const isSeconds = label === "Seconds";
+
+          return (
+            <div
+              key={label}
+              className={`min-w-0 rounded-xl border px-0 py-2 text-center sm:px-2 sm:py-3 ${
+                isSeconds
+                  ? "border-energy-gold/40 bg-energy-gold/10"
+                  : "border-white/15 bg-white/[0.06]"
+              }`}
+            >
+              <span
+                className={`block whitespace-nowrap text-[clamp(1.25rem,5.4vw,2.75rem)] font-medium leading-none tracking-tight tabular-nums ${
+                  isSeconds ? "text-energy-gold" : "text-white"
+                }`}
+              >
                 {pad(value)}
               </span>
-              <span className="mt-2 block whitespace-nowrap text-[8px] font-medium uppercase tracking-[0.12em] text-white/80 sm:text-[10px] sm:tracking-[0.2em] md:text-xs">
+              <span className="mt-2 block whitespace-nowrap text-[10px] font-medium text-white/75 sm:text-[11px] md:text-xs">
                 {label}
               </span>
             </div>
-            {index < units.length - 1 && (
-              <span className="mt-0.5 shrink-0 text-lg font-light leading-none text-white/70 sm:mt-1 sm:text-2xl">
-                :
-              </span>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
       {displayTime.hasStarted && (
         <p
