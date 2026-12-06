@@ -15,7 +15,7 @@ export interface Checkpoint {
 
 export interface Route {
   id: string;
-  category: "5 KM" | "15 KM" | "25 KM";
+  category: "5 KM" | "15 KM" | "20.2 KM" | "25 KM";
   label: string;
   distanceKm: number;
   estimatedTime: string;
@@ -98,119 +98,77 @@ export const eventConfig: EventConfig = {
 
   routes: [
     {
-      id: "fun-ride",
-      category: "5 KM",
-      label: "Fun Ride",
-      distanceKm: 5,
-      estimatedTime: "20–30 min",
-      terrain: "Flat urban roads",
-      elevation: "Minimal",
+      id: "adults-route",
+      category: "20.2 KM",
+      label: "Adults Cyclothon",
+      distanceKm: 20.2,
+      estimatedTime: "60–75 min",
+      terrain: "Urban & Bypass Road loop",
+      elevation: "Moderate",
       checkpoints: [
         {
-          name: "TCE Main Gate",
+          name: "TCE Road / TCE Avaniyapuram Rd",
           kmMarker: 0,
-          landmark: "Start Point",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/start.jpg", // TODO: UPDATE WITH OFFICIAL TCE DATA
+          landmark: "Start · Thiagarajar College of Engineering",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/TCE_Madurai.JPG?width=800",
         },
         {
-          name: "Thiruparankundram Junction",
-          kmMarker: 2.5,
-          landmark: "Murugan Temple View",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/midpoint-5k.jpg",
+          name: "Veterinary University Training & Diagnostic Centre",
+          kmMarker: 0.9,
+          landmark: "Checkpoint 1 · TCE Avaniyapuram Rd",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparamkundram_(1).jpg?width=800",
         },
         {
-          name: "TCE Main Gate",
-          kmMarker: 5,
-          landmark: "Finish Line",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/finish.jpg",
-        },
-      ],
-    },
-    {
-      id: "challenger",
-      category: "15 KM",
-      label: "Challenger",
-      distanceKm: 15,
-      estimatedTime: "45–60 min",
-      terrain: "Mixed urban & semi-rural",
-      elevation: "Moderate (~50m gain)",  // TODO: UPDATE WITH OFFICIAL TCE DATA
-      checkpoints: [
-        {
-          name: "TCE Main Gate",
-          kmMarker: 0,
-          landmark: "Start Point",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/start.jpg",
+          name: "Rohini Construction, Maruthu Pandiyar Nagar",
+          kmMarker: 6.0,
+          landmark: "Checkpoint 2 · Thiruparankundram → Palanganatham",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram.jpg?width=800",
         },
         {
-          name: "Pasumalai Hills View",
-          kmMarker: 5,
-          landmark: "Scenic overlook",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/pasumalai.jpg",
+          name: "TANTEA Tea Stall, Vilangudi / Thathaneri",
+          kmMarker: 10.7,
+          landmark: "Checkpoint 3 · Northern Turnaround (Bypass Rd)",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Karaikudi_-_Madurai_Road.jpg?width=800",
         },
         {
-          name: "Vandiyur Mariamman Teppakulam",
-          kmMarker: 10,
-          landmark: "Historic tank",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/vandiyur.jpg",
+          name: "Aavin Dairy, Bypass Rd, S.S. Colony",
+          kmMarker: 13.6,
+          landmark: "Checkpoint 4 · Bypass Rd Southbound",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram_Temple_2024_(5).jpg?width=800",
         },
         {
-          name: "TCE Main Gate",
-          kmMarker: 15,
-          landmark: "Finish Line",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/finish.jpg",
-        },
-      ],
-    },
-    {
-      id: "champion",
-      category: "25 KM",
-      label: "Champion",
-      distanceKm: 25,
-      estimatedTime: "1 hr 15 min to 1 hr 45 min",
-      terrain: "Urban and rural roads, mild climbs",
-      elevation: "Moderate, about 80 m gain",  // TODO: UPDATE WITH OFFICIAL TCE DATA
-      checkpoints: [
-        {
-          name: "TCE Main Gate",
-          kmMarker: 0,
-          landmark: "Start Point",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/start.jpg",
+          name: "Mug & Beans Cafe, Moolakarai, Pasumalai",
+          kmMarker: 18.6,
+          landmark: "Checkpoint 5 · S.S. Colony → Pasumalai",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Mdu_road_at_Tirumangalam.jpg?width=800",
         },
         {
-          name: "Thiruparankundram Hill Road",
-          kmMarker: 5,
-          landmark: "Temple approach",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/thiruparankundram.jpg",
+          name: "10, TCE Avaniyapuram Rd (TCE TBI Rd)",
+          kmMarker: 19.8,
+          landmark: "Checkpoint 6 · Tirupparankundram Return",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram_Railway_Station_Out.jpg?width=800",
         },
         {
-          name: "Alagar Kovil Road Junction",
-          kmMarker: 12,
-          landmark: "Highway intersection",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/alagar.jpg",
-        },
-        {
-          name: "Vaigai River Bridge",
-          kmMarker: 18,
-          landmark: "River crossing",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/vaigai.jpg",
-        },
-        {
-          name: "TCE Main Gate",
-          kmMarker: 25,
-          landmark: "Finish Line",
-          hasWaterStation: true,
-          imageUrl: "/images/checkpoints/finish.jpg",
+          name: "Kalaithantai Centenary Library, TCE Campus",
+          kmMarker: 20.2,
+          landmark: "Finish · Thiruparankundram",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram_Temple_2024_(2).jpg?width=800",
         },
       ],
     },

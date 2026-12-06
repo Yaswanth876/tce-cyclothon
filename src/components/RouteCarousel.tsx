@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { ChevronLeft, ChevronRight, Droplets, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Route } from "@/data/eventConfig";
 
@@ -54,9 +54,14 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
             aria-label={`Checkpoint: ${cp.name}`}
             onKeyDown={(e) => e.key === "Enter" && setActiveIndex(i)}
           >
-            {/* Image placeholder */}
-            <div className="h-44 bg-gradient-to-br from-primary-tint via-background to-primary-tint relative overflow-hidden flex items-center justify-center">
-              <MapPin size={32} className="text-forest-green/60" aria-hidden="true" />
+            {/* Checkpoint image */}
+            <div className="h-44 bg-gradient-to-br from-primary-tint via-background to-primary-tint relative overflow-hidden">
+              <img
+                src={cp.imageUrl}
+                alt={cp.name}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Card body */}
@@ -67,17 +72,12 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
               <h3 className="text-base font-light text-foreground leading-snug mb-3">
                 {cp.name}
               </h3>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-forest-green">
                   {cp.route.category} · {cp.route.label}
                 </span>
                 <span className="font-medium text-muted">{cp.kmMarker} km</span>
               </div>
-              {cp.hasWaterStation && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest-green">
-                  <Droplets size={11} aria-hidden="true" /> Water Station
-                </span>
-              )}
             </div>
           </article>
         ))}

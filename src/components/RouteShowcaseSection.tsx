@@ -41,8 +41,9 @@ export function RouteShowcaseSection() {
               <span className="text-primary">ride</span>
             </h2>
             <p className="text-muted mt-3 text-base max-w-lg">
-              Choose 5, 15, or 25 km and ride past Madurai landmarks. Find your
-              distance.
+              20.2 km Adults Cyclothon loop from TCE Campus north along Bypass
+              Road to Vilangudi/Thathaneri, returning through S.S. Colony and
+              Pasumalai.
             </p>
           </div>
 
