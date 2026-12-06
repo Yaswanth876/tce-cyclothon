@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { FAQ_CATEGORIES, FAQS, type FaqFilterId } from "@/data/faqData";
-import { cn } from "@/lib/cn";
 import { FaqAccordion } from "./FaqAccordion";
 
 export function FaqExplorer() {
@@ -45,11 +44,11 @@ export function FaqExplorer() {
         />
       </div>
 
-      <div className="-mx-1 mb-7 mt-5 overflow-x-auto px-1 scrollbar-hide">
+      <div className="mb-7 mt-5 px-1">
         <div
           role="group"
           aria-label="Filter questions by category"
-          className="flex min-w-max gap-6 border-b border-border"
+          className="flex flex-wrap gap-x-3 gap-y-1 border-b border-border pb-1 sm:flex-nowrap sm:gap-x-4"
         >
           {FAQ_CATEGORIES.map((category) => {
             const isSelected = activeCategory === category.id;
@@ -59,12 +58,7 @@ export function FaqExplorer() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveCategory(category.id)}
-                className={cn(
-                  "min-h-11 border-b-2 px-1 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none",
-                  isSelected
-                    ? "border-forest-green text-forest-green"
-                    : "border-transparent text-muted hover:border-border hover:text-foreground"
-                )}
+                className="ui-tab-button"
               >
                 {category.label}
               </button>
@@ -94,7 +88,7 @@ export function FaqExplorer() {
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-forest-green transition-colors hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none"
+            className="inline-flex ui-button ui-button--quiet mt-5"
           >
             Reset filters
           </button>

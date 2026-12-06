@@ -16,7 +16,7 @@ export function FooterSection() {
 
   return (
     <footer className="bg-background px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="mx-auto w-full overflow-hidden rounded-[2rem] bg-deep-green text-white">
+      <div className="ui-card ui-card--dark mx-auto w-full overflow-hidden text-white">
 
         <div
           data-motion-reveal="stagger"
@@ -31,13 +31,13 @@ export function FooterSection() {
             </h2>
 
             <p className="mt-6 max-w-xl break-words text-base leading-relaxed text-white/75 sm:mt-8 sm:text-lg lg:mt-10">
-              Join riders across {event.city} for the 2027 Pedal No to Drug
-              Cyclothon.
+              Join the 2027 TCE Cyclothon in {event.city}. Choose the 21 KM
+              Men’s ride or the 10 KM Women &amp; Kids ride.
             </p>
 
             <a
               href={event.registrationUrl}
-              className="mt-8 inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-normal text-deep-green motion-safe:transition-colors hover:bg-soft-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:w-fit sm:px-7 lg:mt-12"
+              className="inline-flex ui-button ui-button--secondary mt-8 w-full max-w-sm sm:mt-10 sm:w-fit lg:mt-12"
             >
               Register now
               <ArrowUpRight size={16} aria-hidden="true" />

@@ -27,44 +27,45 @@ export const FAQS: FaqItem[] = [
     category: "getting-started",
     question: "What is TCE Cyclothon?",
     answer:
-      'TCE Cyclothon is a cycling event by Thiagarajar College of Engineering. The 2027 theme, "Pedal No to Drug," promotes drug awareness under United Nations Sustainable Development Goal 3, Target 3.5. Final arrangements are pending.',
+      "TCE Cyclothon is a cycling event organized by Thiagarajar College of Engineering. Its 2027 theme, “Pedal No to Drug,” supports drug awareness under UN Sustainable Development Goal 3, Target 3.5. Organizers will confirm the remaining details.",
   },
   {
     id: "who-can-participate",
     category: "getting-started",
     question: "Who can ride?",
-    answer: "Age, eligibility, and consent rules are not confirmed yet.",
+    answer:
+      "Choose the 21 KM Men’s ride or the 10 KM Women & Kids ride. Age and consent rules will be shared with registration.",
   },
   {
     id: "cycling-experience",
     category: "getting-started",
     question: "Do I need cycling experience?",
-    answer: "Experience requirements for each ride are pending confirmation.",
+    answer: "Experience requirements are not confirmed yet.",
   },
   {
     id: "how-to-register",
     category: "registration",
     question: "How do I register?",
     answer:
-      "Registration details are pending. The official link will appear here when available.",
+      "Registration details are not available yet. The official link will appear here when ready.",
   },
   {
     id: "registration-fee",
     category: "registration",
     question: "Is registration free?",
-    answer: "The fee, including whether the rides are free, is not confirmed.",
+    answer: "The registration fee is not confirmed yet.",
   },
   {
     id: "modify-registration",
     category: "registration",
     question: "Can I change my registration?",
-    answer: "Change options and deadlines are not confirmed.",
+    answer: "Change options and deadlines are not confirmed yet.",
   },
   {
     id: "group-registration",
     category: "registration",
     question: "Can I register with a group?",
-    answer: "Group registration details are pending confirmation.",
+    answer: "Group registration details are not confirmed yet.",
   },
   {
     id: "reporting-time",
@@ -77,64 +78,66 @@ export const FAQS: FaqItem[] = [
     category: "event-day",
     question: "Where does the ride start?",
     answer:
-      "The ride starts at TCE Gate, Thiagarajar College of Engineering, Thiruparankundram. Organizers will confirm the finish arrangements.",
+      "Start at TCE Gate, Thiagarajar College of Engineering, Thiruparankundram. Organizers will confirm the finish arrangements.",
   },
   {
     id: "what-to-bring",
     category: "event-day",
-    question: "What should participants bring?",
+    question: "What should I bring?",
     answer:
-      "Bring a road-ready bicycle and a properly fitted helmet. The final rider checklist is pending.",
+      "Bring a road-ready bicycle and a properly fitted helmet. The final rider checklist is not available yet.",
   },
   {
     id: "refreshments",
     category: "event-day",
     question: "Will refreshments be provided?",
-    answer: "Refreshment stops and what they will provide are not confirmed yet.",
+    answer: "Refreshment stops and available supplies are not confirmed yet.",
   },
   {
     id: "ride-distances",
     category: "routes-safety",
     question: "Which distances can I ride?",
     answer:
-      "Choose 5 KM, 15 KM, or 25 KM. Final route maps are pending confirmation.",
+      "Choose the 21 KM Men’s ride or the 10 KM Women & Kids ride. Both routes start and finish at the TCE campus.",
   },
   {
     id: "helmet-policy",
     category: "routes-safety",
     question: "Do I need a helmet?",
     answer:
-      "Wear a properly fitted helmet. Organizers have not confirmed whether helmets are mandatory.",
+      "Wear a properly fitted helmet. Organizers have not confirmed whether it is mandatory.",
   },
   {
     id: "safety-precautions",
     category: "routes-safety",
     question: "What safety precautions should participants follow?",
     answer:
-      "Wear a fitted helmet, follow traffic laws and marshal instructions, and ride within your ability. The full safety plan is pending.",
+      "Wear a properly fitted helmet, follow traffic laws and marshal instructions, and ride within your ability. The full safety plan is pending.",
   },
   {
     id: "rain-policy",
     category: "routes-safety",
     question: "What happens if it rains?",
-    answer: "The weather, postponement, and cancellation policy is not confirmed.",
+    answer: "Weather, postponement and cancellation plans are not confirmed yet.",
   },
   {
     id: "prizes",
     category: "awards",
-    question: "Are there prizes or awards?",
-    answer: "Prize categories and award details are pending confirmation.",
+    question: "Are medals or awards provided?",
+    answer:
+      "Yes. Riders in both categories receive a finisher medal and E-Certificate.",
   },
   {
     id: "certificates",
     category: "awards",
-    question: "Will participants receive certificates?",
-    answer: "Certificate availability and eligibility are not confirmed.",
+    question: "Will participants receive E-Certificates?",
+    answer:
+      "Yes. Participants in both categories receive an E-Certificate.",
   },
   {
     id: "winner-selection",
     category: "awards",
     question: "How will winners be selected?",
-    answer: "Award categories and selection criteria are pending publication.",
+    answer: "Award categories and selection criteria are not available yet.",
   },
 ];

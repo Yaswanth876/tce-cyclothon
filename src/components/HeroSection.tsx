@@ -35,7 +35,7 @@ export function HeroSection() {
         />
       </div>
 
-      <Spotlight className="right-[-5rem] top-[-7rem] z-[1] size-80 sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
+      <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div
         data-motion-reveal="fade"
@@ -70,7 +70,7 @@ export function HeroSection() {
             <RegisterButton size="lg" label="Register now" />
             <a
               href="#route"
-              className="inline-flex items-center justify-center rounded-full border border-forest-green/40 px-8 py-4 text-base font-normal text-forest-green motion-safe:transition-colors motion-safe:duration-200 hover:border-forest-green hover:bg-forest-green/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-green"
+              className="inline-flex ui-button ui-button--secondary ui-button--large"
             >
               Explore routes
             </a>

@@ -193,6 +193,7 @@ export function Navbar({
               width={1891}
               height={241}
               preload={index === 0}
+              sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(
                 "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-[height,transform] duration-300 sm:h-12 sm:max-w-[340px] lg:h-14",
                 scrolled && "lg:h-12",
@@ -212,9 +213,9 @@ export function Navbar({
           <a
             href={registerHref}
             onClick={handleRegisterClick}
-            className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest-green px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none xl:inline-flex"
+            className="ui-button ui-button--primary hidden whitespace-nowrap xl:inline-flex"
           >
-            Join the ride <span aria-hidden="true">↗</span>
+            Register now <span aria-hidden="true">↗</span>
           </a>
 
           <button
@@ -224,7 +225,7 @@ export function Navbar({
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 active:scale-95 xl:hidden",
+              "inline-flex ui-button ui-button--quiet ui-button--icon xl:hidden",
               menuOpen && "rotate-90"
             )}
           >
@@ -259,9 +260,9 @@ export function Navbar({
                 handleRegisterClick(event);
                 setMenuOpen(false);
               }}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-forest-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="inline-flex ui-button ui-button--primary w-full"
             >
-              Join the ride <span aria-hidden="true">↗</span>
+              Register now <span aria-hidden="true">↗</span>
             </a>
           </div>
         </nav>

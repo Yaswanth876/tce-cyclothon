@@ -28,9 +28,11 @@ export function MissionSection() {
             </h2>
 
             <p className="text-muted text-base md:text-lg leading-relaxed mb-10 max-w-lg">
-              TCE Cyclothon turns cycling into drug-awareness action. Every
-              kilometer supports a healthier future for Madurai&apos;s next
-              generation.
+              Support drug awareness through cycling. Choose the{" "}
+              <strong className="text-foreground font-semibold">21 KM Men’s ride</strong>{" "}
+              or the{" "}
+              <strong className="text-foreground font-semibold">10 KM Women &amp; Kids ride</strong>.
+              Every rider receives a finisher medal and E-Certificate.
             </p>
 
             {/* Category pills + route detail — interactive */}
@@ -40,17 +42,16 @@ export function MissionSection() {
           {/* Right column */}
           <div className="flex min-w-0 flex-col gap-5">
             {/* Anti-Drug Pledge card */}
-            <CardSpotlight className="rounded-2xl bg-deep-green p-7 md:p-9">
+            <CardSpotlight className="ui-card ui-card--dark p-7 md:p-9">
               <h3 className="text-white text-xl md:text-2xl font-light mb-2 leading-snug">
                 Take a{" "}
                 <span className="text-soft-mint">stand against drugs</span>
               </h3>
               <p className="text-white/60 text-sm leading-relaxed mb-6">
-                Sign the pledge. Ride with Madurai&apos;s youth for a
-                drug-free future.
+                Sign the pledge. Join the ride for a drug-free future.
               </p>
               <RegisterButton
-                label="Join the ride"
+                label="Register now"
                 size="md"
                 className="w-full sm:w-auto"
               />
@@ -59,17 +60,19 @@ export function MissionSection() {
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-4">
               {[
+                { label: "Men", value: "21 KM" },
+                { label: "Women & Kids", value: "10 KM" },
                 { label: "Expected riders", value: "500+" },
-                { label: "Longest ride", value: "25" },
-                { label: "Checkpoints", value: "13" },
-                { label: "SDG target", value: "3.5" },
+                { label: "Medal & E-Certificate", value: "Included" },
               ].map(({ label, value }) => (
                 <div
                   key={label}
                   data-motion-surface
-                  className="rounded-panel bg-background border border-border p-5 text-center"
+                  className="ui-card-inset min-w-0 p-3 text-center sm:p-5"
                 >
-                  <p className="text-3xl font-black text-primary mb-1">{value}</p>
+                  <p className="mb-1 text-2xl font-black leading-tight text-primary lg:text-3xl">
+                    {value}
+                  </p>
                   <p className="text-xs text-muted font-light">{label}</p>
                 </div>
               ))}
