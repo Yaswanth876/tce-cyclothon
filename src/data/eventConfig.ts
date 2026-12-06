@@ -15,7 +15,7 @@ export interface Checkpoint {
 
 export interface Route {
   id: string;
-  category: "5 KM" | "15 KM" | "20.2 KM" | "25 KM";
+  category: "10 KM" | "21 KM";
   label: string;
   distanceKm: number;
   estimatedTime: string;
@@ -98,10 +98,10 @@ export const eventConfig: EventConfig = {
 
   routes: [
     {
-      id: "adults-route",
-      category: "20.2 KM",
-      label: "Adults Cyclothon",
-      distanceKm: 20.2,
+      id: "men-21km",
+      category: "21 KM",
+      label: "Men",
+      distanceKm: 21,
       estimatedTime: "60–75 min",
       terrain: "Urban & Bypass Road loop",
       elevation: "Moderate",
@@ -140,7 +140,7 @@ export const eventConfig: EventConfig = {
         },
         {
           name: "Aavin Dairy, Bypass Rd, S.S. Colony",
-          kmMarker: 13.6,
+          kmMarker: 14.0,
           landmark: "Checkpoint 4 · Bypass Rd Southbound",
           hasWaterStation: false,
           imageUrl:
@@ -148,7 +148,7 @@ export const eventConfig: EventConfig = {
         },
         {
           name: "Mug & Beans Cafe, Moolakarai, Pasumalai",
-          kmMarker: 18.6,
+          kmMarker: 19.0,
           landmark: "Checkpoint 5 · S.S. Colony → Pasumalai",
           hasWaterStation: false,
           imageUrl:
@@ -156,7 +156,7 @@ export const eventConfig: EventConfig = {
         },
         {
           name: "10, TCE Avaniyapuram Rd (TCE TBI Rd)",
-          kmMarker: 19.8,
+          kmMarker: 20.4,
           landmark: "Checkpoint 6 · Tirupparankundram Return",
           hasWaterStation: false,
           imageUrl:
@@ -164,7 +164,66 @@ export const eventConfig: EventConfig = {
         },
         {
           name: "Kalaithantai Centenary Library, TCE Campus",
-          kmMarker: 20.2,
+          kmMarker: 21.0,
+          landmark: "Finish · Thiruparankundram",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram_Temple_2024_(2).jpg?width=800",
+        },
+      ],
+    },
+    {
+      id: "women-kids-10km",
+      category: "10 KM",
+      label: "Women & Kids",
+      distanceKm: 10,
+      estimatedTime: "30–45 min",
+      terrain: "Flat urban & campus approach loop",
+      elevation: "Gentle",
+      checkpoints: [
+        {
+          name: "TCE Road / TCE Avaniyapuram Rd",
+          kmMarker: 0,
+          landmark: "Start · Thiagarajar College of Engineering",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/TCE_Madurai.JPG?width=800",
+        },
+        {
+          name: "Veterinary University Training & Diagnostic Centre",
+          kmMarker: 0.9,
+          landmark: "Checkpoint 1 · TCE Avaniyapuram Rd",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparamkundram_(1).jpg?width=800",
+        },
+        {
+          name: "Rohini Construction, Maruthu Pandiyar Nagar",
+          kmMarker: 5.0,
+          landmark: "Checkpoint 2 · Palanganatham Turnaround",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram.jpg?width=800",
+        },
+        {
+          name: "Mug & Beans Cafe, Moolakarai, Pasumalai",
+          kmMarker: 8.4,
+          landmark: "Checkpoint 3 · Pasumalai Return",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Mdu_road_at_Tirumangalam.jpg?width=800",
+        },
+        {
+          name: "10, TCE Avaniyapuram Rd (TCE TBI Rd)",
+          kmMarker: 9.6,
+          landmark: "Checkpoint 4 · Tirupparankundram Approach",
+          hasWaterStation: false,
+          imageUrl:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruparankundram_Railway_Station_Out.jpg?width=800",
+        },
+        {
+          name: "Kalaithantai Centenary Library, TCE Campus",
+          kmMarker: 10.0,
           landmark: "Finish · Thiruparankundram",
           hasWaterStation: false,
           imageUrl:
@@ -176,35 +235,35 @@ export const eventConfig: EventConfig = {
 
   riderKit: [
     {
-      id: "jersey",
-      name: "SDG 3 Green Jersey",
-      description:
-        "Kelly Green cycling jersey with UN SDG 3 branding and the Pedal No to Drug message.",
-      imageUrl: "/images/kit/jersey.png",   // TODO: UPDATE WITH OFFICIAL TCE DATA
-      includedInCategories: ["5 KM", "15 KM", "25 KM"],
-    },
-    {
       id: "medal",
       name: "Finisher Medal",
       description:
-        "Custom die-cast medal with an anti-drug emblem and a category-color ribbon.",
+        "Custom die-cast medal with an anti-drug emblem and category ribbon.",
       imageUrl: "/images/kit/medal.png",
-      includedInCategories: ["5 KM", "15 KM", "25 KM"],
+      includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
     },
     {
       id: "ecert",
       name: "E-Certificate",
       description:
-        "Digital participation or completion certificate with QR verification, ready to share.",
+        "Digital participation and completion certificate with QR verification for every rider.",
       imageUrl: "/images/kit/ecert.png",
-      includedInCategories: ["5 KM", "15 KM", "25 KM"],
+      includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
+    },
+    {
+      id: "jersey",
+      name: "SDG 3 Green Jersey",
+      description:
+        "Kelly green cycling jersey with UN SDG 3 branding and the “Pedal No to Drug” message.",
+      imageUrl: "/images/kit/jersey.png",   // TODO: UPDATE WITH OFFICIAL TCE DATA
+      includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
     },
   ],
 
   sponsors: {
     organizingInstitution: {
       name: "Thiagarajar College of Engineering",
-      logoUrl: "/images/sponsors/tce-logo.png",  // TODO: UPDATE WITH OFFICIAL TCE DATA
+      logoUrl: "/images/tce-logo.png",
       tier: "organizing",
     },
     titleSponsors: [

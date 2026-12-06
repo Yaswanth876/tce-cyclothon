@@ -1,127 +1,224 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Award,
+  ArrowUpRight,
+  Bike,
+  Plus,
+  UsersRound,
+  X,
+} from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Route } from "@/data/eventConfig";
 
-interface RouteCarouselProps {
-  routes: Route[];
+export interface RouteMapMeta {
+  href: string;
 }
 
-export function RouteCarousel({ routes }: RouteCarouselProps) {
-  // Flatten all checkpoints across routes, tagging each with its route
-  const allCheckpoints = routes.flatMap((route) =>
-    route.checkpoints.map((cp) => ({ ...cp, route }))
-  );
+interface RouteCarouselProps {
+  routes: Route[];
+  routeMaps: Record<string, RouteMapMeta>;
+}
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const scrollRef = useRef<HTMLDivElement>(null);
+export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
+  const [activeRoute, setActiveRoute] = useState<Route | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const scrollTo = (index: number) => {
-    const clamped = Math.max(0, Math.min(index, allCheckpoints.length - 1));
-    setActiveIndex(clamped);
-    const container = scrollRef.current;
-    if (!container) return;
-    const card = container.children[clamped] as HTMLElement;
-    if (card) {
-      card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (activeRoute && dialog && !dialog.open) {
+      dialog.showModal();
     }
-  };
+  }, [activeRoute]);
+
+  const activeMap = activeRoute ? routeMaps[activeRoute.id] : undefined;
+  const ActiveRouteIcon = activeRoute?.category === "21 KM" ? Bike : UsersRound;
+  const activeRouteTone = activeRoute?.category === "21 KM"
+    ? "bg-primary-tint"
+    : "bg-energy-gold/20";
 
   return (
-    <div>
-      {/* Carousel */}
-      <div
-        ref={scrollRef}
-        className="flex gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4"
-        role="region"
-        aria-label="Route checkpoints"
-      >
-        {allCheckpoints.map((cp, i) => (
-          <article
-            key={i}
-            className={cn(
-              "shrink-0 w-72 md:w-80 snap-center rounded-2xl overflow-hidden border",
-              "motion-safe:transition-all motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 bg-white",
-              activeIndex === i
-              ? "border-forest-green shadow-card ring-1 ring-forest-green"
-                : "border-border shadow-sm"
-            )}
-            onClick={() => setActiveIndex(i)}
-            tabIndex={0}
-            role="button"
-            aria-label={`Checkpoint: ${cp.name}`}
-            onKeyDown={(e) => e.key === "Enter" && setActiveIndex(i)}
-          >
-            {/* Checkpoint image */}
-            <div className="h-44 bg-gradient-to-br from-primary-tint via-background to-primary-tint relative overflow-hidden">
-              <img
-                src={cp.imageUrl}
-                alt={cp.name}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
+    <>
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
+        {routes.map((route) => {
+          const RouteIcon = route.category === "21 KM" ? Bike : UsersRound;
+          const cardTone =
+            route.category === "21 KM" ? "bg-primary-tint" : "bg-energy-gold/20";
 
-            {/* Card body */}
-            <div className="p-5">
-              <p className="text-xs text-muted font-semibold uppercase tracking-widest mb-1">
-                {cp.landmark}
-              </p>
-              <h3 className="text-base font-light text-foreground leading-snug mb-3">
-                {cp.name}
+          return (
+            <article key={route.id} className="h-full">
+              <h3 className="h-full">
+                <button
+                  type="button"
+                  onClick={() => setActiveRoute(route)}
+                  aria-haspopup="dialog"
+                  aria-controls="route-details-dialog"
+                  aria-label={`View ${route.category} ${route.label} ride details`}
+                  className={cn(
+                    "ui-card ui-card--interactive group relative flex min-h-52 w-full flex-col justify-between overflow-hidden p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 sm:min-h-56 sm:p-8",
+                    cardTone
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-10 -top-14 size-44 rounded-full border border-forest-green/10 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
+                  />
+                  <span className="relative flex size-12 items-center justify-center rounded-full bg-white/75 text-forest-green">
+                    <RouteIcon size={22} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <span className="relative mt-8 flex w-full items-end justify-between gap-4">
+                    <span>
+                      <span className="block text-sm font-medium text-forest-green">
+                        {route.label}
+                      </span>
+                      <span className="mt-1 block text-4xl font-semibold leading-none tracking-tight text-deep-green sm:text-5xl">
+                        {route.category}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-forest-green/20 text-forest-green transition-colors group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none"
+                    >
+                      <Plus size={20} strokeWidth={1.8} />
+                    </span>
+                  </span>
+                </button>
               </h3>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-forest-green">
-                  {cp.route.category} · {cp.route.label}
-                </span>
-                <span className="font-medium text-muted">{cp.kmMarker} km</span>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
-      {/* Controls */}
-      <div className="flex items-center justify-between mt-6">
-        {/* Dot indicators */}
-        <div className="flex gap-1.5" role="tablist" aria-label="Checkpoint indicators">
-          {allCheckpoints.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              aria-selected={i === activeIndex}
-              aria-label={`Go to checkpoint ${i + 1}`}
-              onClick={() => scrollTo(i)}
+      <dialog
+        ref={dialogRef}
+        id="route-details-dialog"
+        aria-labelledby="route-dialog-title"
+        aria-describedby="route-dialog-description"
+        className="route-dialog"
+        onClose={() => setActiveRoute(null)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dialogRef.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            dialogRef.current?.close();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            dialogRef.current?.close();
+          }
+        }}
+      >
+        {activeRoute && (
+          <>
+            <header
               className={cn(
-                "rounded-full motion-safe:transition-all motion-safe:duration-200",
-                i === activeIndex ? "w-6 h-2 bg-forest-green" : "w-2 h-2 bg-border hover:bg-forest-green/50"
+                "flex items-start justify-between gap-5 p-6 sm:p-8",
+                activeRouteTone
               )}
-            />
-          ))}
-        </div>
+            >
+              <div className="flex items-start gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/75 text-forest-green">
+                  <ActiveRouteIcon
+                    size={22}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </span>
+                <div>
+                  <p className="text-sm font-medium text-forest-green">
+                    Ride details
+                  </p>
+                  <h2
+                    id="route-dialog-title"
+                    className="mt-1 text-3xl font-semibold leading-tight tracking-tight text-deep-green sm:text-4xl"
+                  >
+                    {activeRoute.label}
+                  </h2>
+                  <p className="mt-1 text-base text-forest-green">
+                    {activeRoute.category} ride
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => dialogRef.current?.close()}
+                aria-label="Close route details"
+                className="ui-button ui-button--quiet ui-button--icon shrink-0 bg-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </header>
 
-        {/* Prev / Next */}
-        <div className="flex gap-2">
-          <button
-            onClick={() => scrollTo(activeIndex - 1)}
-            disabled={activeIndex === 0}
-            aria-label="Previous checkpoint"
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-forest-green text-white disabled:opacity-30 hover:bg-deep-green motion-safe:transition-colors motion-safe:duration-200"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            onClick={() => scrollTo(activeIndex + 1)}
-            disabled={activeIndex === allCheckpoints.length - 1}
-            aria-label="Next checkpoint"
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-forest-green text-white disabled:opacity-30 hover:bg-deep-green motion-safe:transition-colors motion-safe:duration-200"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
-    </div>
+            <div className="p-6 sm:p-8">
+              <p
+                id="route-dialog-description"
+                className="text-sm leading-relaxed text-muted sm:text-base"
+              >
+                Review the distance, estimated time, terrain and elevation.
+                Open the map for route directions.
+              </p>
+
+              <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 border-y border-border py-5">
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    Distance
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
+                    {activeRoute.distanceKm} KM
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    Estimated time
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
+                    {activeRoute.estimatedTime}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    Terrain
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
+                    {activeRoute.terrain}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    Elevation
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
+                    {activeRoute.elevation}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 flex items-center gap-3 text-sm font-medium text-forest-green">
+                <Award size={19} aria-hidden="true" />
+                <span>Finisher Medal &amp; E-Certificate</span>
+              </div>
+
+              {activeMap && (
+                <a
+                  href={activeMap.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ui-button ui-button--primary mt-6 inline-flex w-full sm:w-auto"
+                >
+                  Open route in Maps
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </>
+        )}
+      </dialog>
+    </>
   );
 }

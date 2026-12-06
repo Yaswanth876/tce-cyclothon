@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bike, Flag } from "lucide-react";
 import { ROUTE_CHECKPOINTS } from "@/data/routeJourneyData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,8 +21,6 @@ export function RouteJourneySection() {
   const desktopIndicatorRef = useRef<SVGGElement>(null);
   const mobilePathRef = useRef<SVGPathElement>(null);
   const mobileIndicatorRef = useRef<SVGGElement>(null);
-  const finishBadgeRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -102,13 +99,6 @@ export function RouteJourneySection() {
             }
           });
 
-          if (finishBadgeRef.current) {
-            const showFinish = clamped >= 0.9;
-            finishBadgeRef.current.style.opacity = showFinish ? "1" : "0";
-            finishBadgeRef.current.style.transform = showFinish
-              ? "translateY(0px) scale(1)"
-              : "translateY(10px) scale(0.95)";
-          }
         };
 
         updateScene(ROUTE_CHECKPOINTS[0].progressAt);
@@ -219,13 +209,9 @@ export function RouteJourneySection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col items-center text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary-tint px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-primary mb-3">
-            <Bike size={14} className="text-primary" />
-            <span>Scroll to Ride the Course</span>
-          </div>
+        <div className="mb-8 flex flex-col items-center text-center md:mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground">
-            THE ROUTE
+            Route checkpoints
           </h2>
         </div>
 
@@ -320,14 +306,6 @@ export function RouteJourneySection() {
             </div>
           ))}
 
-          {/* FINISH celebration pill */}
-          <div
-            ref={finishBadgeRef}
-            className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-tint px-5 py-2 text-xs font-mono font-bold uppercase tracking-widest text-primary shadow-lg shadow-primary/15 transition-all duration-500 opacity-0"
-          >
-            <Flag size={14} className="text-primary" />
-            <span>FINISH · 20 KM COMPLETE</span>
-          </div>
         </div>
 
         {/* MOBILE WINDING VERTICAL ROUTE */}
@@ -371,7 +349,7 @@ export function RouteJourneySection() {
               {ROUTE_CHECKPOINTS.map((cp) => (
                 <div
                   key={cp.id}
-                  className="rounded-xl border border-border bg-zinc-50/80 p-4"
+                  className="ui-card-inset p-4"
                 >
                   <div className="flex items-center justify-between text-xs font-mono text-primary mb-1">
                     <span>
