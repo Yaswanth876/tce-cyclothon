@@ -235,8 +235,8 @@ export function CinematicPreloader({
           onUpdate: () => {
             if (!cyclistEl) return;
             const bikeRect = cyclistEl.getBoundingClientRect();
-            // The leading edge of the bicycle (front tire contact point at ~88.5% of SVG width)
-            const bikeLeadX = bikeRect.left + bikeRect.width * 0.885;
+            // The trailing edge of the bicycle (back wheel at ~16% of SVG width)
+            const bikeLeadX = bikeRect.left + bikeRect.width * 0.16;
 
             // Character-level REVEAL synchronization (Pass 1):
             // - Before cyclist reaches letter -> 100% hidden

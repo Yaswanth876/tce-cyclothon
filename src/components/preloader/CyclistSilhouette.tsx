@@ -185,6 +185,55 @@ export interface CyclistSilhouetteProps {
   className?: string;
 }
 
+function HumanArm({
+  shoulder,
+  elbow,
+  hand,
+}: {
+  shoulder: V;
+  elbow: V;
+  hand: V;
+}) {
+  // Upper arm: shoulder (r=19) -> elbow (r=13) with subtle bicep curve
+  const uDx = elbow.x - shoulder.x;
+  const uDy = elbow.y - shoulder.y;
+  const uLen = Math.hypot(uDx, uDy) || 1;
+  const uNx = -uDy / uLen;
+  const uNy = uDx / uLen;
+
+  // Forearm: elbow (r=13) -> wrist/hand (r=8)
+  const fDx = hand.x - elbow.x;
+  const fDy = hand.y - elbow.y;
+  const fLen = Math.hypot(fDx, fDy) || 1;
+  const fNx = -fDy / fLen;
+  const fNy = fDx / fLen;
+
+  const uMidX = (shoulder.x + elbow.x) * 0.5;
+  const uMidY = (shoulder.y + elbow.y) * 0.5;
+  const fMidX = (elbow.x + hand.x) * 0.5;
+  const fMidY = (elbow.y + hand.y) * 0.5;
+
+  const upperD = `M ${r(shoulder.x + uNx * 19)} ${r(shoulder.y + uNy * 19)} Q ${r(uMidX + uNx * 17)} ${r(uMidY + uNy * 17)} ${r(elbow.x + uNx * 13)} ${r(elbow.y + uNy * 13)} A 13 13 0 0 1 ${r(elbow.x - uNx * 13)} ${r(elbow.y - uNy * 13)} Q ${r(uMidX - uNx * 16)} ${r(uMidY - uNy * 16)} ${r(shoulder.x - uNx * 19)} ${r(shoulder.y - uNy * 19)} Z`;
+
+  const foreD = `M ${r(elbow.x + fNx * 13)} ${r(elbow.y + fNy * 13)} Q ${r(fMidX + fNx * 12)} ${r(fMidY + fNy * 12)} ${r(hand.x + fNx * 8)} ${r(hand.y + fNy * 8)} A 8 8 0 0 1 ${r(hand.x - fNx * 8)} ${r(hand.y - fNy * 8)} Q ${r(fMidX - fNx * 10)} ${r(fMidY - fNy * 10)} ${r(elbow.x - fNx * 13)} ${r(elbow.y - fNy * 13)} Z`;
+
+  return (
+    <g>
+      <path d={upperD} fill={INK} />
+      <circle cx={r(elbow.x)} cy={r(elbow.y)} r="13" fill={INK} />
+      <path d={foreD} fill={INK} />
+      <ellipse
+        cx={r(hand.x + (fDx / fLen) * 4)}
+        cy={r(hand.y + (fDy / fLen) * 4)}
+        rx="11"
+        ry="8.5"
+        transform={`rotate(${deg(Math.atan2(fDy, fDx))} ${r(hand.x + (fDx / fLen) * 4)} ${r(hand.y + (fDy / fLen) * 4)})`}
+        fill={INK}
+      />
+    </g>
+  );
+}
+
 export function CyclistSilhouette({
   t = 0,
   crank = THETA0,
@@ -296,20 +345,7 @@ export function CyclistSilhouette({
             <Leg knee={p.kneeNear} ankle={p.ankleNear} />
 
             {/* near arm */}
-            <path
-              d={UPPER_ARM_PATH}
-              fill={INK}
-              fillRule="evenodd"
-              transform={`rotate(${upperAng} ${SHOULDER.x} ${SHOULDER.y})`}
-            />
-            <circle cx={r(p.elbow.x)} cy={r(p.elbow.y)} r="18" fill={INK} />
-            <path
-              d={FOREARM_PATH}
-              fill={INK}
-              fillRule="evenodd"
-              transform={`translate(${r(p.elbow.x)} ${r(p.elbow.y)}) rotate(${foreAng}) translate(${-ELBOW0.x} ${-ELBOW0.y})`}
-            />
-            <circle cx={r(p.hand.x)} cy={r(p.hand.y)} r="14" fill={INK} />
+            <HumanArm shoulder={SHOULDER} elbow={p.elbow} hand={p.hand} />
 
             {/* helmet: in his hand first, then on his head */}
             <path
