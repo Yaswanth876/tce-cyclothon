@@ -6,9 +6,8 @@ const FOOTER_LINKS = [
   { label: "Mission", href: "#mission" },
   { label: "Sponsors", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
-  { label: "Event poster", href: "/images/gallery/tce-cyclothon-launch.jpg" },
   { label: "Contact", href: "#contact-maps" },
-  { label: "Back to top", href: "#hero" },
+  { label: "Back to top", href: "#" },
 ];
 
 export function FooterSection() {

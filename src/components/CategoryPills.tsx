@@ -55,20 +55,6 @@ export function CategoryPills({ routes }: CategoryPillsProps) {
               </span>
             </div>
             <div className="flex items-center gap-2 text-sm text-muted">
-              <Mountain size={15} className="text-forest-green" />
-              <span>
-                <strong className="text-foreground font-semibold">Terrain:</strong>{" "}
-                {activeRoute.terrain}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted">
-              <Mountain size={15} className="text-forest-green" />
-              <span>
-                <strong className="text-foreground font-semibold">Elevation:</strong>{" "}
-                {activeRoute.elevation}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted">
               <Award size={15} className="text-forest-green" />
               <span>
                 <strong className="text-foreground font-semibold">Rewards:</strong>{" "}

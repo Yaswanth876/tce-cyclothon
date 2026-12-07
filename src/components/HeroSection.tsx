@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { MapPin, Calendar } from "lucide-react";
 import { RegisterButton } from "./RegisterButton";
 import { Spotlight } from "./ui/Spotlight";
@@ -17,20 +16,19 @@ export function HeroSection() {
         className="absolute inset-0"
         aria-hidden="true"
       >
-        <Image
-          src="/images/tce.webp"
-          alt=""
-          fill
-          loading="eager"
-          sizes="(min-width: 768px) calc(100vw - 2rem), calc(100vw - 1.5rem)"
-          fetchPriority="high"
-          className="object-cover object-[center_45%]"
+        <video
+          src="/tce-drone-shot.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-cover object-[center_45%]"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 82% 14%, color-mix(in srgb, var(--brand-primary) 14%, transparent) 0%, transparent 43%), linear-gradient(125deg, rgba(251, 253, 251, 0.97) 0%, color-mix(in srgb, var(--brand-off-white) 88%, transparent) 48%, color-mix(in srgb, var(--brand-soft-mint) 62%, transparent) 100%)",
+              "linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.85) 32%, rgba(255, 255, 255, 0) 55%)",
           }}
         />
       </div>

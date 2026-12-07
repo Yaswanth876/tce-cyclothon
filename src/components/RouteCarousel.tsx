@@ -181,22 +181,6 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
                     {activeRoute.estimatedTime}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-                    Terrain
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
-                    {activeRoute.terrain}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-                    Elevation
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
-                    {activeRoute.elevation}
-                  </dd>
-                </div>
               </dl>
 
               <div className="mt-5 flex items-center gap-3 text-sm font-medium text-forest-green">
