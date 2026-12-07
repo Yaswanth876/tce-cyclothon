@@ -54,9 +54,13 @@ export function ScrollCyclistProgress() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Scroll physics & smooth lerp animation loop
+  // Sync cyclist position & wheel/crank rotation directly with scrolled length
   const updateTarget = useCallback(() => {
-    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const scrollY =
+      window.scrollY ||
+      document.documentElement.scrollTop ||
+      document.body.scrollTop ||
+      0;
     const maxScroll = getMaxScroll();
 
     const progress =
@@ -69,17 +73,10 @@ export function ScrollCyclistProgress() {
     }
 
     targetRef.current = { progress, scrollY };
-    if (reducedMotionRef.current) {
-      currentRef.current = targetRef.current;
-      setScrollProgress(progress);
-      setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
-      setWheelAngle((scrollY / 55) * Math.PI * 2);
-      return;
-    }
-
-    if (rafIdRef.current === null && animationFrameRef.current) {
-      rafIdRef.current = requestAnimationFrame(animationFrameRef.current);
-    }
+    currentRef.current = targetRef.current;
+    setScrollProgress(progress);
+    setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
+    setWheelAngle((scrollY / 55) * Math.PI * 2);
   }, []);
 
   useEffect(() => {
@@ -233,7 +230,7 @@ export function ScrollCyclistProgress() {
       {/* 1. CYCLIST SILHOUETTE (RIDES DIRECTLY ON TOP OF THE LINE)       */}
       {/* ============================================================== */}
       <div
-        className="pointer-events-none absolute bottom-[3px] left-0 transition-transform duration-75 ease-out will-change-transform motion-reduce:hidden"
+        className="pointer-events-none absolute bottom-[3px] left-0 will-change-transform motion-reduce:hidden"
         style={{
           transform: `translate3d(${bikeX}px, 0, 0)`,
         }}
