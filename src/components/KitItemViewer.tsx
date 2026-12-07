@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import type { KitItem } from "@/data/eventConfig";
-import { Shirt, Medal, FileCheck, type LucideIcon } from "lucide-react";
+import { Medal, FileCheck, type LucideIcon } from "lucide-react";
 import { CertificatePreview } from "./CertificatePreview";
 
 const KIT_ICONS: Record<string, LucideIcon> = {
-  jersey: Shirt,
   medal: Medal,
   ecert: FileCheck,
 };
@@ -32,14 +31,6 @@ function PreviewPlaceholder({
   );
 }
 
-const DynamicTshirtPreview = dynamic(
-  () => import("./TceCyclothonTshirt3D"),
-  {
-    ssr: false,
-    loading: () => <PreviewPlaceholder Icon={Shirt} label="Cyclothon jersey" />,
-  }
-);
-
 const DynamicMedalPreview = dynamic(
   () => import("./TceMedal3D").then((module) => module.TceMedal3D),
   {
@@ -58,7 +49,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
   const [hasEnteredPreview, setHasEnteredPreview] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
   const selected = items.find((i) => i.id === selectedId) ?? items[0];
-  const SelectedIcon = KIT_ICONS[selected?.id ?? ""] ?? Shirt;
+  const SelectedIcon = KIT_ICONS[selected?.id ?? ""] ?? Medal;
 
   useEffect(() => {
     const preview = previewRef.current;
@@ -93,11 +84,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
           data-motion-surface
           className="ui-card relative flex h-72 items-center justify-center overflow-hidden md:h-96"
         >
-          {selected?.id === "jersey" && hasEnteredPreview ? (
-            <div key="jersey" className="w-full h-full relative z-10">
-              <DynamicTshirtPreview active={previewInRange} />
-            </div>
-          ) : selected?.id === "medal" && hasEnteredPreview ? (
+          {selected?.id === "medal" && hasEnteredPreview ? (
             <div key="medal" className="w-full h-full relative z-10">
               <DynamicMedalPreview active={previewInRange} />
             </div>
@@ -141,7 +128,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
         aria-label="Kit items"
       >
         {items.map((item) => {
-          const Icon = KIT_ICONS[item.id] ?? Shirt;
+          const Icon = KIT_ICONS[item.id] ?? Medal;
           return (
             <button
               key={item.id}

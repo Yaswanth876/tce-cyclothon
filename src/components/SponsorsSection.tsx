@@ -1,6 +1,32 @@
 import Image from "next/image";
-import { Building2, Handshake, Star } from "lucide-react";
+import {
+  Building2,
+  Handshake,
+  Star,
+  type LucideIcon,
+} from "lucide-react";
 import { eventConfig } from "@/data/eventConfig";
+
+function SponsorLogoPlaceholder({
+  label,
+  Icon,
+}: {
+  label: string;
+  Icon: LucideIcon;
+}) {
+  return (
+    <div
+      role="img"
+      aria-label={`${label} logo placeholder`}
+      className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-forest-green/30 bg-primary-tint text-forest-green"
+    >
+      <Icon size={20} aria-hidden="true" />
+      <span aria-hidden="true" className="text-[9px] font-semibold uppercase tracking-wide">
+        Logo
+      </span>
+    </div>
+  );
+}
 
 export function SponsorsSection() {
   const { sponsors } = eventConfig;
@@ -87,10 +113,9 @@ export function SponsorsSection() {
               {sponsors.titleSponsors.map((sponsor, index) => (
                 <li key={`${sponsor.tier}-${index}`}>
                   <article className="ui-card flex min-h-36 items-center gap-5 border-t-2 border-t-energy-gold p-6">
-                    <Star
-                      size={24}
-                      className="shrink-0 text-energy-gold"
-                      aria-hidden="true"
+                    <SponsorLogoPlaceholder
+                      label={sponsor.name}
+                      Icon={Star}
                     />
                     <h4 className="text-base font-semibold text-foreground">
                       {sponsor.name}
@@ -120,10 +145,9 @@ export function SponsorsSection() {
               {sponsors.eventPartners.map((partner, index) => (
                 <li key={`${partner.tier}-${index}`}>
                   <article className="ui-card flex min-h-36 items-center gap-3 p-5">
-                    <Handshake
-                      size={20}
-                      className="shrink-0 text-forest-green"
-                      aria-hidden="true"
+                    <SponsorLogoPlaceholder
+                      label={partner.name}
+                      Icon={Handshake}
                     />
                     <h4 className="text-sm font-semibold text-foreground">
                       {partner.name}
@@ -135,28 +159,6 @@ export function SponsorsSection() {
           </section>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 rounded-card border border-forest-green/15 bg-primary-tint p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 className="text-lg font-semibold text-deep-green">
-              Sponsor inquiries
-            </h3>
-            <p className="mt-1 text-sm text-muted">
-              <a
-                href="mailto:cyclothon@tce.edu"
-                className="text-forest-green underline-offset-4 hover:underline"
-              >
-                cyclothon@tce.edu
-              </a>
-            </p>
-          </div>
-          <a
-            href="mailto:cyclothon@tce.edu"
-            className="ui-button ui-button--primary inline-flex w-full sm:w-auto"
-          >
-            Sponsor the event
-            <Handshake size={16} aria-hidden="true" />
-          </a>
-        </div>
       </div>
     </section>
   );

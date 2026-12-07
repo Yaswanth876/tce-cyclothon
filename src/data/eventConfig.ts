@@ -83,7 +83,7 @@ export const eventConfig: EventConfig = {
     sdgTarget: "UN SDG 3 · Target 3.5",
     date: null,                       // TODO: UPDATE WITH OFFICIAL TCE DATA
     flagOffTime: "06:00 AM",          // TODO: UPDATE WITH OFFICIAL TCE DATA
-    registrationUrl: "#register",     // TODO: UPDATE WITH OFFICIAL TCE DATA
+    registrationUrl: "#contact-maps", // TODO: UPDATE WITH OFFICIAL TCE DATA
     venue: "Thiagarajar College of Engineering, Thiruparankundram",
     city: "Madurai",
     state: "Tamil Nadu",
@@ -248,14 +248,6 @@ export const eventConfig: EventConfig = {
       description:
         "Digital participation and completion certificate with QR verification for every rider.",
       imageUrl: "/images/kit/ecert.png",
-      includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
-    },
-    {
-      id: "jersey",
-      name: "SDG 3 Green Jersey",
-      description:
-        "Kelly green cycling jersey with UN SDG 3 branding and the “Pedal No to Drug” message.",
-      imageUrl: "/images/kit/jersey.png",   // TODO: UPDATE WITH OFFICIAL TCE DATA
       includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
     },
   ],

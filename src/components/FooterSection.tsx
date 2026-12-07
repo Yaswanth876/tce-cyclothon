@@ -7,7 +7,7 @@ const FOOTER_LINKS = [
   { label: "Sponsors", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
   { label: "Event poster", href: "/images/gallery/tce-cyclothon-launch.jpg" },
-  { label: "Contact", href: "mailto:cyclothon@tce.edu" },
+  { label: "Contact", href: "#contact-maps" },
   { label: "Back to top", href: "#hero" },
 ];
 

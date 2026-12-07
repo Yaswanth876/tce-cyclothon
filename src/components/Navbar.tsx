@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { eventConfig } from "@/data/eventConfig";
 
 export interface NavLinkItem {
   label: string;
@@ -30,6 +31,7 @@ export const DEFAULT_NAV_LINKS: NavLinkItem[] = [
   { label: "Gallery", href: "#gallery" },
   { label: "Sponsors", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact-maps" },
 ];
 
 export const DEFAULT_BRAND_LOGOS: BrandLogoItem[] = [
@@ -39,7 +41,7 @@ export const DEFAULT_BRAND_LOGOS: BrandLogoItem[] = [
   },
 ];
 
-const DEFAULT_REGISTER_HREF = "#register";
+const DEFAULT_REGISTER_HREF = eventConfig.event.registrationUrl;
 
 export function Navbar({
   registerHref = DEFAULT_REGISTER_HREF,

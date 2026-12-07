@@ -23,8 +23,8 @@ export function RiderKitSection() {
                 <span className="text-primary">SDG 3 rider kit</span>
               </h2>
               <p className="text-muted mt-3 text-base max-w-lg">
-                See the event jersey, finisher medal and E-Certificate included
-                with both ride categories.
+                See the finisher medal and E-Certificate included with both
+                ride categories.
               </p>
             </div>
             <div className="shrink-0">
@@ -32,7 +32,9 @@ export function RiderKitSection() {
                 data-motion-surface
                 className="ui-card-inset px-6 py-4 text-center"
               >
-                <p className="text-3xl font-black text-primary">3</p>
+                <p className="text-3xl font-black text-primary">
+                  {riderKit.length}
+                </p>
                 <p className="text-xs text-muted font-light">Kit items</p>
               </div>
             </div>

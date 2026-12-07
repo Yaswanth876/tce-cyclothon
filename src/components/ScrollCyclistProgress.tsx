@@ -12,6 +12,14 @@ import { CyclistSilhouette, THETA0 } from "@/components/preloader/CyclistSilhoue
 const subscribeToMount = () => () => {};
 const getMountedSnapshot = () => true;
 const getServerMountedSnapshot = () => false;
+const getMaxScroll = () =>
+  Math.max(
+    0,
+    Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    ) - window.innerHeight
+  );
 
 export function ScrollCyclistProgress() {
   const mounted = useSyncExternalStore(
@@ -49,8 +57,7 @@ export function ScrollCyclistProgress() {
   // Scroll physics & smooth lerp animation loop
   const updateTarget = useCallback(() => {
     const scrollY = window.scrollY || document.documentElement.scrollTop;
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll = getMaxScroll();
 
     const progress =
       maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
@@ -65,6 +72,8 @@ export function ScrollCyclistProgress() {
     if (reducedMotionRef.current) {
       currentRef.current = targetRef.current;
       setScrollProgress(progress);
+      setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
+      setWheelAngle((scrollY / 55) * Math.PI * 2);
       return;
     }
 
@@ -123,26 +132,38 @@ export function ScrollCyclistProgress() {
 
     window.addEventListener("scroll", updateTarget, { passive: true });
     window.addEventListener("resize", updateTarget, { passive: true });
+    window.addEventListener("pageshow", updateTarget);
     motionPreference.addEventListener("change", handleMotionPreferenceChange);
+
+    const sizeObserver =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(updateTarget);
+    sizeObserver?.observe(document.documentElement);
+    sizeObserver?.observe(document.body);
+
     updateTarget();
     currentRef.current = { ...targetRef.current };
     setScrollProgress(currentRef.current.progress);
+    setCrankAngle(THETA0 + (currentRef.current.scrollY / 160) * Math.PI * 2);
+    setWheelAngle((currentRef.current.scrollY / 55) * Math.PI * 2);
 
     return () => {
       window.removeEventListener("scroll", updateTarget);
       window.removeEventListener("resize", updateTarget);
+      window.removeEventListener("pageshow", updateTarget);
       motionPreference.removeEventListener(
         "change",
         handleMotionPreferenceChange
       );
+      sizeObserver?.disconnect();
       if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
       animationFrameRef.current = null;
     };
   }, [updateTarget]);
 
   const scrollToProgress = (progress: number) => {
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll = getMaxScroll();
 
     window.scrollTo({
       top: Math.max(0, Math.min(1, progress)) * maxScroll,
@@ -252,15 +273,19 @@ export function ScrollCyclistProgress() {
         onClick={handleTrackClick}
         onKeyDown={handleTrackKeyDown}
         title="Scroll progress. Click or use arrow keys to navigate."
-        className="relative h-[3.5px] w-full cursor-pointer bg-deep-green/15 backdrop-blur-sm transition-all hover:h-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-green"
+        className="relative block h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
       >
-        {/* Filled Progress Bar */}
         <div
-          className="h-full w-full bg-gradient-to-r from-forest-green via-primary to-forest-green origin-left will-change-transform"
-          style={{
-            transform: `scaleX(${scrollProgress})`,
-          }}
-        />
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[3.5px] bg-deep-green/15 backdrop-blur-sm"
+        >
+          <div
+            className="h-full w-full origin-left bg-gradient-to-r from-forest-green via-primary to-forest-green will-change-transform"
+            style={{
+              transform: `scaleX(${scrollProgress})`,
+            }}
+          />
+        </div>
       </div>
     </aside>
   );
