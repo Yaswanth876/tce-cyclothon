@@ -44,8 +44,7 @@ export function HeroSection() {
             id="hero-heading"
             className="mb-6 text-[clamp(3.25rem,8vw,7.25rem)] font-light leading-[0.98] tracking-[-0.06em] text-deep-green"
           >
-            Pedal
-            <span className="block">No to Drug</span>
+            Pedal against Drug
           </h1>
 
           <p className="mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -55,7 +54,7 @@ export function HeroSection() {
           <div className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-charcoal sm:text-base">
             <span className="flex items-center gap-2">
               <Calendar size={16} className="shrink-0 text-forest-green" />
-              {event.date ?? "07 Feb 2027"}
+              {event.date ?? "14 Feb 2027"}
             </span>
             <span className="flex items-center gap-2">
               <MapPin size={16} className="shrink-0 text-forest-green" />

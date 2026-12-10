@@ -3,7 +3,7 @@ import { CountdownTimer } from "./CountdownTimer";
 import { Calendar, MapPin, Clock, Bike } from "lucide-react";
 
 const EVENT_TIME_ZONE = "Asia/Kolkata";
-const EVENT_STARTS_AT = new Date("2027-02-07T06:00:00+05:30");
+const EVENT_STARTS_AT = new Date("2027-02-14T06:00:00+05:30");
 const EVENT_START_TIMESTAMP = EVENT_STARTS_AT.getTime();
 const EVENT_DATE_LABEL = new Intl.DateTimeFormat("en-IN", {
   day: "2-digit",
