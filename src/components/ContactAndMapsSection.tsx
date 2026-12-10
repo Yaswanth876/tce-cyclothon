@@ -38,7 +38,10 @@ export function ContactAndMapsSection() {
       className="border-t border-border bg-background px-gutter py-section"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
+        <div
+          data-motion-reveal="stagger"
+          className="grid gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20"
+        >
           <div className="max-w-xl">
             <h2
               id="contact-maps-heading"
@@ -82,15 +85,15 @@ export function ContactAndMapsSection() {
                         aria-label={`Call ${contact.role} at ${contact.phone}`}
                         className="group flex min-h-[76px] items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
                       >
-                        <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-foreground">
+                        <span className="min-w-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
+                          <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-forest-green">
                             {contact.role}
                           </span>
                           <span className="mt-1 block text-sm text-muted">
                             {contact.phone}
                           </span>
                         </span>
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-forest-green transition-colors group-hover:bg-forest-green group-hover:text-white">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-forest-green transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none">
                           <Phone size={15} aria-hidden="true" />
                         </span>
                       </a>
@@ -102,7 +105,10 @@ export function ContactAndMapsSection() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-border pt-8 lg:mt-20">
+        <div
+          data-motion-reveal="fade"
+          className="mt-16 border-t border-border pt-8 lg:mt-20"
+        >
           <div className="grid gap-5 sm:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] sm:gap-10 lg:gap-20">
             <div>
               <h3 className="text-lg font-semibold text-foreground">
@@ -121,8 +127,8 @@ export function ContactAndMapsSection() {
                     rel="noopener noreferrer"
                     className="group flex min-h-[68px] items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
                   >
-                    <span>
-                      <span className="block text-sm font-semibold text-foreground">
+                    <span className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
+                      <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-forest-green">
                         {map.title}
                       </span>
                       <span className="mt-1 block text-sm text-muted">

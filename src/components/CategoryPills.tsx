@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Route } from "@/data/eventConfig";
-import { Clock, Mountain, Award } from "lucide-react";
+import { Clock, Award } from "lucide-react";
 
 interface CategoryPillsProps {
   routes: Route[];
@@ -42,20 +42,25 @@ export function CategoryPills({ routes }: CategoryPillsProps) {
           id={`tab-panel-${activeRoute.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${activeRoute.id}`}
-          data-motion-reveal="fade"
           data-motion-surface
-          className="ui-card p-6"
+          className="ui-card panel-switch-enter p-6"
         >
           <div className="flex flex-wrap gap-4">
-            <div className="flex items-center gap-2 text-sm text-muted">
-              <Clock size={15} className="text-forest-green" />
+            <div className="group flex items-center gap-2 text-sm text-muted">
+              <Clock
+                size={15}
+                className="text-forest-green transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
+              />
               <span>
                 <strong className="text-foreground font-semibold">Time:</strong>{" "}
                 {activeRoute.estimatedTime}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-sm text-muted">
-              <Award size={15} className="text-forest-green" />
+            <div className="group flex items-center gap-2 text-sm text-muted">
+              <Award
+                size={15}
+                className="text-forest-green transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
+              />
               <span>
                 <strong className="text-foreground font-semibold">Rewards:</strong>{" "}
                 Finisher Medal &amp; E-Certificate

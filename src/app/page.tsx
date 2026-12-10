@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { ScrollBuilding } from "@/components/ScrollBuilding";
 import { MissionSection } from "@/components/MissionSection";
 import { RouteShowcaseSection } from "@/components/RouteShowcaseSection";
 import { TelemetryBanner } from "@/components/TelemetryBanner";
@@ -21,21 +20,16 @@ export default function Home() {
       <ScrollCyclistProgress />
       <Navbar />
       <main>
-        <div className="sticky top-0 z-0">
-          <HeroSection />
-        </div>
-        <ScrollBuilding />
-        <div className="relative z-10 bg-white">
-          <MissionSection />
-          <RouteShowcaseSection />
-          <TelemetryBanner />
-          <RiderKitSection />
-          <GalleryMasonry />
-          <CyclothonHistorySection />
-          <SponsorsSection />
-          <FaqSection />
-          <ContactAndMapsSection />
-        </div>
+        <HeroSection />
+        <MissionSection />
+        <RouteShowcaseSection />
+        <TelemetryBanner />
+        <RiderKitSection />
+        <GalleryMasonry />
+        <CyclothonHistorySection />
+        <SponsorsSection />
+        <FaqSection />
+        <ContactAndMapsSection />
       </main>
       <FooterSection />
     </>

@@ -18,9 +18,13 @@ function SponsorLogoPlaceholder({
     <div
       role="img"
       aria-label={`${label} logo placeholder`}
-      className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-forest-green/30 bg-primary-tint text-forest-green"
+      className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-forest-green/30 bg-primary-tint text-forest-green transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105 group-hover:border-forest-green/60 motion-reduce:transition-none"
     >
-      <Icon size={20} aria-hidden="true" />
+      <Icon
+        size={20}
+        aria-hidden="true"
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+      />
       <span aria-hidden="true" className="text-[9px] font-semibold uppercase tracking-wide">
         Logo
       </span>
@@ -112,12 +116,15 @@ export function SponsorsSection() {
             >
               {sponsors.titleSponsors.map((sponsor, index) => (
                 <li key={`${sponsor.tier}-${index}`}>
-                  <article className="ui-card flex min-h-36 items-center gap-5 border-t-2 border-t-energy-gold p-6">
+                  <article
+                    data-motion-surface
+                    className="group ui-card flex min-h-36 items-center gap-5 border-t-2 border-t-energy-gold p-6"
+                  >
                     <SponsorLogoPlaceholder
                       label={sponsor.name}
                       Icon={Star}
                     />
-                    <h4 className="text-base font-semibold text-foreground">
+                    <h4 className="text-base font-semibold text-foreground transition-colors group-hover:text-deep-green">
                       {sponsor.name}
                     </h4>
                   </article>
@@ -144,12 +151,15 @@ export function SponsorsSection() {
             >
               {sponsors.eventPartners.map((partner, index) => (
                 <li key={`${partner.tier}-${index}`}>
-                  <article className="ui-card flex min-h-36 items-center gap-3 p-5">
+                  <article
+                    data-motion-surface
+                    className="group ui-card flex min-h-36 items-center gap-3 p-5"
+                  >
                     <SponsorLogoPlaceholder
                       label={partner.name}
                       Icon={Handshake}
                     />
-                    <h4 className="text-sm font-semibold text-foreground">
+                    <h4 className="text-sm font-semibold text-foreground transition-colors group-hover:text-deep-green">
                       {partner.name}
                     </h4>
                   </article>

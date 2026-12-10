@@ -62,9 +62,9 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -right-10 -top-14 size-44 rounded-full border border-forest-green/10 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
+                    className="absolute -right-10 -top-14 size-44 rounded-full border border-forest-green/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 motion-reduce:transition-none"
                   />
-                  <span className="relative flex size-12 items-center justify-center rounded-full bg-white/75 text-forest-green">
+                  <span className="relative flex size-12 items-center justify-center rounded-full bg-white/75 text-forest-green transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none">
                     <RouteIcon size={22} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                   <span className="relative mt-8 flex w-full items-end justify-between gap-4">
@@ -78,7 +78,7 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-forest-green/20 text-forest-green transition-colors group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-forest-green/20 text-forest-green transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-90 group-hover:scale-105 group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none"
                     >
                       <Plus size={20} strokeWidth={1.8} />
                     </span>
@@ -114,7 +114,7 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
         }}
       >
         {activeRoute && (
-          <>
+          <div key={activeRoute.id} className="panel-switch-enter">
             <header
               className={cn(
                 "flex items-start justify-between gap-5 p-6 sm:p-8",
@@ -193,14 +193,18 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
                   href={activeMap.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ui-button ui-button--primary mt-6 inline-flex w-full sm:w-auto"
+                  className="group ui-button ui-button--primary mt-6 inline-flex w-full sm:w-auto"
                 >
                   Open route in Maps
-                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                  />
                 </a>
               )}
             </div>
-          </>
+          </div>
         )}
       </dialog>
     </>

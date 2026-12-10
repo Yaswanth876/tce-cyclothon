@@ -64,8 +64,8 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               aria-labelledby={questionId}
               aria-hidden={!isOpen}
               className={cn(
-                "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
-                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               )}
             >
               <div className="min-h-0 overflow-hidden">

@@ -85,18 +85,17 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
           className="ui-card relative flex h-72 items-center justify-center overflow-hidden md:h-96"
         >
           {selected?.id === "medal" && hasEnteredPreview ? (
-            <div key="medal" className="w-full h-full relative z-10">
+            <div key="medal" className="kit-preview-enter w-full h-full relative z-10">
               <DynamicMedalPreview active={previewInRange} />
             </div>
           ) : selected?.id === "ecert" && previewInRange ? (
-            <div key="ecert" className="w-full h-full relative z-10">
+            <div key="ecert" className="kit-preview-enter w-full h-full relative z-10">
               <CertificatePreview />
             </div>
           ) : (
             <div
               key={selected?.id}
-              data-motion-reveal="fade"
-              className="relative z-10 flex flex-col items-center justify-center gap-4"
+              className="kit-preview-enter relative z-10 flex flex-col items-center justify-center gap-4"
             >
               <SelectedIcon size={64} className="text-muted" aria-hidden="true" />
               <p className="text-muted text-base font-semibold">{selected?.name}</p>
@@ -108,8 +107,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
         {selected && (
           <div
             key={selected.id}
-            data-motion-reveal="fade"
-            className="mt-6"
+            className="panel-switch-enter mt-6"
           >
             <h3 className="text-xl font-light text-foreground mb-2">{selected.name}</h3>
             <p className="text-muted text-sm leading-relaxed mb-4">{selected.description}</p>
@@ -136,7 +134,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
               aria-selected={selectedId === item.id}
               onClick={() => setSelectedId(item.id)}
               className={cn(
-                "ui-selectable-card shrink-0 w-20 h-20 md:w-24 md:h-24 flex flex-col gap-1 text-center",
+                "group ui-selectable-card shrink-0 w-20 h-20 md:w-24 md:h-24 flex flex-col gap-1 text-center",
                 "motion-safe:transition-all motion-safe:duration-200",
                 "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
                 selectedId === item.id
@@ -146,7 +144,10 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
             >
               <Icon
                 size={22}
-                className={selectedId === item.id ? "text-forest-green" : "text-muted"}
+                className={cn(
+                  "transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none",
+                  selectedId === item.id ? "scale-110 text-forest-green" : "text-muted"
+                )}
                 aria-hidden="true"
               />
               <span

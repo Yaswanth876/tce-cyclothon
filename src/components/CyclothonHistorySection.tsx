@@ -62,7 +62,7 @@ export function CyclothonHistorySection() {
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 top-0 z-10 size-[9px] rounded-full ring-4 ring-background ${
-                    isLatest ? "bg-energy-gold" : "bg-forest-green"
+                    isLatest ? "timeline-pulse-ring bg-energy-gold" : "bg-forest-green"
                   }`}
                 />
                 <time

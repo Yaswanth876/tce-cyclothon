@@ -64,7 +64,7 @@ export function MotionEnhancements() {
       onComplete: () => void,
       stagger = 0,
       style: MotionStyle = "rise",
-      duration = 0.44
+      duration = 0.56
     ) => {
       if (elements.length === 0) {
         onComplete();
@@ -72,11 +72,12 @@ export function MotionEnhancements() {
       }
 
       elements.forEach((element) => animatedElements.add(element));
-      const offset = window.innerWidth < 640 ? 10 : 14;
+      const offset = window.innerWidth < 640 ? 8 : 12;
+      const sideOffset = window.innerWidth < 640 ? 8 : 12;
       const initialState = {
         autoAlpha: 0,
-        x: style === "left" ? -18 : style === "right" ? 18 : 0,
-        y: style === "rise" ? offset : style === "scale" ? 8 : 0,
+        x: style === "left" ? -sideOffset : style === "right" ? sideOffset : 0,
+        y: style === "rise" ? offset : style === "scale" ? 6 : 0,
         scale: style === "scale" ? 0.985 : 1,
       };
 
@@ -89,7 +90,7 @@ export function MotionEnhancements() {
           y: 0,
           scale: 1,
           duration,
-          ease: "power2.out",
+          ease: "power3.out",
           stagger,
           overwrite: "auto",
           onComplete: () => {
@@ -142,6 +143,7 @@ export function MotionEnhancements() {
 
       elements.forEach((element) => {
         if (
+          element.closest("#hero") ||
           element.parentElement?.closest("[data-motion-reveal]") ||
           element.closest('[aria-hidden="true"]') ||
           element.classList.contains("sr-only")
@@ -201,6 +203,59 @@ export function MotionEnhancements() {
       });
     };
 
+    const heroSection = document.getElementById("hero");
+    if (heroSection) {
+      heroSection.dataset.motionSection = "fade";
+      heroSection.dataset.motionVisible = "true";
+
+      const heroWords = Array.from(
+        heroSection.querySelectorAll<HTMLElement>("[data-hero-word]")
+      );
+      const heroItems = Array.from(
+        heroSection.querySelectorAll<HTMLElement>("[data-hero-item]")
+      );
+
+      heroWords.forEach((word) => {
+        word.dataset.motionVisible = "true";
+        animatedElements.add(word);
+      });
+      heroItems.forEach((item) => {
+        item.dataset.motionVisible = "true";
+        animatedElements.add(item);
+      });
+
+      if (heroWords.length > 0) {
+        gsap.fromTo(
+          heroWords,
+          { yPercent: 105, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.68,
+            ease: "power3.out",
+            stagger: 0.08,
+            clearProps: "opacity,transform,visibility",
+          }
+        );
+      }
+
+      if (heroItems.length > 0) {
+        gsap.fromTo(
+          heroItems,
+          { y: 16, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.52,
+            delay: 0.22,
+            ease: "power2.out",
+            stagger: 0.08,
+            clearProps: "opacity,transform,visibility",
+          }
+        );
+      }
+    }
+
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
         entries.forEach((entry) => {
@@ -211,15 +266,16 @@ export function MotionEnhancements() {
           element.removeAttribute("data-motion-queued");
 
           if (element.dataset.motionSection) {
+            element.dataset.motionVisible = "true";
+            observeSectionContents(element);
             animate(
               [element],
               () => {
                 element.dataset.motionVisible = "true";
-                observeSectionContents(element);
               },
               0,
               resolveMotionStyle(element.dataset.motionSection),
-              0.52
+              0.56
             );
             return;
           }
@@ -231,7 +287,7 @@ export function MotionEnhancements() {
             animate(
               children,
               () => markVisible(element),
-              0.045
+              0.055
             );
             return;
           }
@@ -239,7 +295,7 @@ export function MotionEnhancements() {
           animate([element], () => markVisible(element));
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
 
     observeSections(document);

@@ -54,7 +54,7 @@ export function ScrollCyclistProgress() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Sync cyclist position & wheel/crank rotation directly with scrolled length
+  // Sync target position and wake up the damped RAF interpolation loop
   const updateTarget = useCallback(() => {
     const scrollY =
       window.scrollY ||
@@ -73,10 +73,18 @@ export function ScrollCyclistProgress() {
     }
 
     targetRef.current = { progress, scrollY };
-    currentRef.current = targetRef.current;
-    setScrollProgress(progress);
-    setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
-    setWheelAngle((scrollY / 55) * Math.PI * 2);
+
+    if (reducedMotionRef.current) {
+      currentRef.current = targetRef.current;
+      setScrollProgress(progress);
+      setCrankAngle(THETA0 + (scrollY / 160) * Math.PI * 2);
+      setWheelAngle((scrollY / 55) * Math.PI * 2);
+      return;
+    }
+
+    if (rafIdRef.current === null && animationFrameRef.current) {
+      rafIdRef.current = requestAnimationFrame(animationFrameRef.current);
+    }
   }, []);
 
   useEffect(() => {
@@ -85,13 +93,20 @@ export function ScrollCyclistProgress() {
     );
     reducedMotionRef.current = motionPreference.matches;
 
-    const animate: FrameRequestCallback = () => {
+    let lastTimestamp = performance.now();
+
+    const animate: FrameRequestCallback = (now) => {
       if (reducedMotionRef.current) {
         rafIdRef.current = null;
         return;
       }
 
       rafIdRef.current = null;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+      // Frame-rate independent exponential damping (buttery across 60Hz & 120Hz)
+      const smoothing = 1 - Math.exp(-14 * dt);
+
       const target = targetRef.current;
       const current = currentRef.current;
 
@@ -99,13 +114,19 @@ export function ScrollCyclistProgress() {
       const ds = target.scrollY - current.scrollY;
 
       if (Math.abs(dp) > 0.0001 || Math.abs(ds) > 0.05) {
-        current.progress += dp * 0.14;
-        current.scrollY += ds * 0.14;
+        current.progress += dp * smoothing;
+        current.scrollY += ds * smoothing;
 
         setScrollProgress(current.progress);
         setCrankAngle(THETA0 + (current.scrollY / 160) * Math.PI * 2);
         setWheelAngle((current.scrollY / 55) * Math.PI * 2);
         rafIdRef.current = requestAnimationFrame(animate);
+      } else {
+        current.progress = target.progress;
+        current.scrollY = target.scrollY;
+        setScrollProgress(target.progress);
+        setCrankAngle(THETA0 + (target.scrollY / 160) * Math.PI * 2);
+        setWheelAngle((target.scrollY / 55) * Math.PI * 2);
       }
     };
     animationFrameRef.current = animate;

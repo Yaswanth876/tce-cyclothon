@@ -60,7 +60,7 @@ export function TelemetryBanner() {
 
       {/* Green ambient glow */}
       <div
-        className="pointer-events-none absolute left-1/4 top-0 hidden h-96 w-96 opacity-15 blur-3xl sm:block"
+        className="ambient-glow-drift pointer-events-none absolute left-1/4 top-0 hidden h-96 w-96 opacity-15 blur-3xl sm:block"
         style={{ background: "radial-gradient(circle, var(--brand-primary) 0%, transparent 70%)" }}
         aria-hidden="true"
       />
@@ -101,9 +101,13 @@ export function TelemetryBanner() {
             <div
               key={label}
               data-motion-surface
-              className="ui-card ui-card--glass min-w-0 px-3 py-4 sm:px-5 sm:py-5 sm:backdrop-blur-md"
+              className="group ui-card ui-card--glass min-w-0 px-3 py-4 sm:px-5 sm:py-5 sm:backdrop-blur-md"
             >
-              <Icon size={16} className="text-soft-mint mb-2" aria-hidden="true" />
+              <Icon
+                size={16}
+                className="text-soft-mint mb-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
               <p className="text-white/75 text-xs font-semibold uppercase tracking-widest mb-1">
                 {label}
               </p>

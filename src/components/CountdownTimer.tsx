@@ -148,8 +148,9 @@ export function CountdownTimer({
               }`}
             >
               <span
+                key={isSeconds ? `sec-${value}` : label}
                 className={`block whitespace-nowrap text-[clamp(1.25rem,5.4vw,2.75rem)] font-medium leading-none tracking-tight tabular-nums ${
-                  isSeconds ? "text-energy-gold" : "text-white"
+                  isSeconds ? "countdown-digit-tick text-energy-gold" : "text-white"
                 }`}
               >
                 {pad(value)}

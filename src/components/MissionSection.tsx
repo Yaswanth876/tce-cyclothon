@@ -1,7 +1,23 @@
 import { eventConfig } from "@/data/eventConfig";
+import { AnimatedCounter } from "./AnimatedCounter";
 import { CategoryPills } from "./CategoryPills";
 import { RegisterButton } from "./RegisterButton";
 import { CardSpotlight } from "./ui/CardSpotlight";
+
+interface MissionStat {
+  label: string;
+  target?: number;
+  suffix?: string;
+  duration?: number;
+  staticValue?: string;
+}
+
+const MISSION_STATS: MissionStat[] = [
+  { label: "Men", target: 21, suffix: " KM", duration: 1100 },
+  { label: "Women & Kids", target: 10, suffix: " KM", duration: 950 },
+  { label: "Participants", target: 500, suffix: "+", duration: 1350 },
+  { label: "Medal & E-Certificate", staticValue: "Included" },
+];
 
 export function MissionSection() {
   const { routes } = eventConfig;
@@ -59,21 +75,24 @@ export function MissionSection() {
 
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: "Men", value: "21 KM" },
-                { label: "Women & Kids", value: "10 KM" },
-                { label: "Expected riders", value: "500+" },
-                { label: "Medal & E-Certificate", value: "Included" },
-              ].map(({ label, value }) => (
+              {MISSION_STATS.map((stat) => (
                 <div
-                  key={label}
+                  key={stat.label}
                   data-motion-surface
                   className="ui-card-inset min-w-0 p-3 text-center sm:p-5"
                 >
                   <p className="mb-1 text-2xl font-black leading-tight text-primary lg:text-3xl">
-                    {value}
+                    {stat.target !== undefined ? (
+                      <AnimatedCounter
+                        target={stat.target}
+                        suffix={stat.suffix}
+                        duration={stat.duration}
+                      />
+                    ) : (
+                      stat.staticValue
+                    )}
                   </p>
-                  <p className="text-xs text-muted font-light">{label}</p>
+                  <p className="text-xs text-muted font-light">{stat.label}</p>
                 </div>
               ))}
             </div>

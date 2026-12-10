@@ -36,25 +36,31 @@ export function FooterSection() {
 
             <a
               href={event.registrationUrl}
-              className="inline-flex ui-button ui-button--secondary mt-8 w-full max-w-sm sm:mt-10 sm:w-fit lg:mt-12"
+              className="group inline-flex ui-button ui-button--secondary mt-8 w-full max-w-sm sm:mt-10 sm:w-fit lg:mt-12"
             >
               Register now
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              />
             </a>
           </div>
 
           <div
             aria-hidden="true"
-            className="relative mx-auto size-40 sm:size-48 md:size-56 lg:size-64 xl:size-72"
+            className="group relative mx-auto size-40 sm:size-48 md:size-56 lg:size-64 xl:size-72"
           >
-            <span className="absolute left-[5%] top-[5%] size-[48%] rounded-full bg-primary" />
-            <span className="absolute right-[5%] top-[5%] size-[48%] rounded-full bg-soft-mint" />
-            <span className="absolute bottom-[5%] left-[5%] size-[48%] rounded-full bg-energy-gold" />
-            <span className="absolute bottom-[5%] right-[5%] size-[48%] rounded-full bg-white/90" />
-            <span className="absolute inset-[27%] flex items-center justify-center rounded-full border border-white/15 bg-deep-green">
+            <div className="footer-emblem-orbit relative size-full">
+              <span className="absolute left-[5%] top-[5%] size-[48%] rounded-full bg-primary transition-transform duration-500 group-hover:scale-105" />
+              <span className="absolute right-[5%] top-[5%] size-[48%] rounded-full bg-soft-mint transition-transform duration-500 group-hover:scale-105" />
+              <span className="absolute bottom-[5%] left-[5%] size-[48%] rounded-full bg-energy-gold transition-transform duration-500 group-hover:scale-105" />
+              <span className="absolute bottom-[5%] right-[5%] size-[48%] rounded-full bg-white/90 transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <span className="absolute inset-[27%] flex items-center justify-center rounded-full border border-white/15 bg-deep-green transition-transform duration-300 group-hover:scale-105">
               <Bike
                 strokeWidth={1.6}
-                className="size-7 text-soft-mint sm:size-8 md:size-9 lg:size-[38px]"
+                className="size-7 text-soft-mint transition-transform duration-300 group-hover:-rotate-6 sm:size-8 md:size-9 lg:size-[38px]"
               />
             </span>
           </div>

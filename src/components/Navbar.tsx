@@ -138,10 +138,18 @@ export function Navbar({
   };
 
   const renderLinks = (mobile = false) =>
-    navLinks.map(({ label, href }) => {
+    navLinks.map(({ label, href }, index) => {
       const current = href.startsWith("#") && activeSection === href.slice(1);
       return (
-        <li key={href}>
+        <li
+          key={href}
+          style={
+            mobile && menuOpen
+              ? { animationDelay: `${index * 35}ms` }
+              : undefined
+          }
+          className={cn(mobile && menuOpen && "panel-switch-enter")}
+        >
           <Link
             href={href}
             onClick={
@@ -152,8 +160,8 @@ export function Navbar({
             aria-current={current ? "location" : undefined}
             className={cn(
               mobile
-                ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-colors hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint"
-                : "rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-background hover:text-foreground",
+                ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 hover:translate-x-1 hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint motion-reduce:transition-none"
+                : "rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
               current
                 ? "bg-primary-tint text-forest-green"
                 : mobile
@@ -182,9 +190,9 @@ export function Navbar({
           scrolled ? "h-16 lg:h-[76px]" : "h-[72px] lg:h-24"
         )}
       >
-        <Link
-          href="/"
-          className="flex shrink-0 items-center"
+        <a
+          href="#hero"
+          className="group flex shrink-0 items-center"
           aria-label="TCE Cyclothon home"
         >
           {DEFAULT_BRAND_LOGOS.map((logo, index) => (
@@ -197,13 +205,13 @@ export function Navbar({
               preload={index === 0}
               sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(
-                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-[height,transform] duration-300 sm:h-12 sm:max-w-[340px] lg:h-14",
+                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-[height,transform] duration-300 group-hover:scale-[1.015] sm:h-12 sm:max-w-[340px] lg:h-14 motion-reduce:transition-none",
                 scrolled && "lg:h-12",
                 logo.visibilityClass
               )}
             />
           ))}
-        </Link>
+        </a>
 
         <nav aria-label="Main navigation" className="hidden xl:block">
           <ul className="flex items-center gap-1" role="list">
@@ -215,9 +223,15 @@ export function Navbar({
           <a
             href={registerHref}
             onClick={handleRegisterClick}
-            className="ui-button ui-button--primary hidden whitespace-nowrap xl:inline-flex"
+            className="group ui-button ui-button--primary hidden whitespace-nowrap xl:inline-flex"
           >
-            Register now <span aria-hidden="true">↗</span>
+            Register now{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
+              ↗
+            </span>
           </a>
 
           <button
