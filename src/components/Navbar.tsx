@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { ScrollCyclistProgress } from "./ScrollCyclistProgress";
 import { eventConfig } from "@/data/eventConfig";
 
 export interface NavLinkItem {
@@ -163,7 +164,7 @@ export function Navbar({
                 ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 hover:translate-x-1 hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint motion-reduce:transition-none"
                 : "rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
               current
-                ? "bg-primary-tint text-forest-green"
+                ? "bg-forest-green text-white hover:bg-forest-green hover:text-white"
                 : mobile
                   ? "text-foreground"
                   : "text-foreground/70"
@@ -186,8 +187,8 @@ export function Navbar({
     >
       <div
         className={cn(
-          "mx-auto flex max-w-[1440px] items-center justify-between px-4 transition-[height] duration-300 sm:px-8 lg:px-16",
-          scrolled ? "h-16 lg:h-[76px]" : "h-[72px] lg:h-24"
+          "mx-auto flex max-w-[1440px] items-center justify-between px-4 pb-3 transition-[height] duration-300 sm:px-8 lg:px-16",
+          scrolled ? "h-20 lg:h-[92px]" : "h-[84px] lg:h-[108px]"
         )}
       >
         <a
@@ -200,8 +201,9 @@ export function Navbar({
               key={logo.src}
               src={logo.src}
               alt={logo.alt}
-              width={1891}
+              width={938}
               height={241}
+              unoptimized
               preload={index === 0}
               sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(
@@ -283,6 +285,7 @@ export function Navbar({
           </div>
         </nav>
       </div>
+      <ScrollCyclistProgress />
     </header>
   );
 }

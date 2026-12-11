@@ -1,3 +1,5 @@
+import { CyclistSilhouette } from "@/components/preloader/CyclistSilhouette";
+
 const EDITIONS = [
   {
     period: "March 2020",
@@ -46,7 +48,7 @@ export function CyclothonHistorySection() {
 
         <ol
           data-motion-reveal="stagger"
-          className="relative grid gap-8 before:absolute before:bottom-0 before:left-[4px] before:top-1 before:w-px before:bg-border before:content-[''] md:grid-cols-3 md:gap-8 md:before:bottom-auto md:before:left-0 md:before:right-0 md:before:top-[4px] md:before:h-px md:before:w-auto"
+          className="relative grid gap-8 before:absolute before:bottom-0 before:left-[4px] before:top-1 before:w-[2px] before:bg-forest-green before:content-[''] md:grid-cols-3 md:gap-8 md:before:bottom-auto md:before:left-[4px] md:before:right-auto md:before:top-[3.5px] md:before:h-[2px] md:before:w-[calc(66.6667%+0.6667rem)]"
         >
           {EDITIONS.map((edition, index) => {
             const isLatest = index === EDITIONS.length - 1;
@@ -61,6 +63,14 @@ export function CyclothonHistorySection() {
                   className={`absolute left-0 top-0 z-10 size-[9px] rounded-full ring-4 ring-background ${isLatest ? "timeline-pulse-ring bg-energy-gold" : "bg-forest-green"
                     }`}
                 />
+                {isLatest ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-7 left-1 z-20 w-8 -translate-x-1/2"
+                  >
+                    <CyclistSilhouette t={5.0} className="block w-full" />
+                  </span>
+                ) : null}
                 <time
                   dateTime={edition.dateTime}
                   className={`text-sm font-semibold ${isLatest ? "text-primary" : "text-forest-green"

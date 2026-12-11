@@ -41,14 +41,14 @@ export function HeroSection() {
           <h1
             id="hero-heading"
             aria-label="Pedal against Drugs"
-            className="mb-6 text-deep-green"
+            className="mb-6 text-center text-deep-green"
           >
             <StrokeText
               text="Pedal against Drugs"
               strokeColor="var(--brand-forest-green)"
               fillColor="currentColor"
               strokeStyle="solid"
-              strokeWidth={1.6}
+              strokeWidth={1.8}
               drawDuration={1.4}
               fillDelay={0.15}
               stagger={0.04}
@@ -57,16 +57,15 @@ export function HeroSection() {
               fillMode="wipe"
               wipeFrom="left"
               fontSize={88}
-              fontWeight={300}
+              fontWeight={800}
               letterSpacing={-3}
               hoverRedraw={true}
-              className="[&_.stroke-text__svg]:mx-0"
             />
           </h1>
 
           <p
             data-hero-item
-            className="mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mt-8 sm:mt-12 mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {event.venue}
           </p>

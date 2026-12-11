@@ -10,14 +10,12 @@ import { SponsorsSection } from "@/components/SponsorsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
-import { ScrollCyclistProgress } from "@/components/ScrollCyclistProgress";
 import { MotionEnhancements } from "@/components/MotionEnhancements";
 
 export default function Home() {
   return (
     <>
       <MotionEnhancements />
-      <ScrollCyclistProgress />
       <Navbar />
       <main>
         <HeroSection />

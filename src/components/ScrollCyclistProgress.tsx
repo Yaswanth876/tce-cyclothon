@@ -210,7 +210,7 @@ export function ScrollCyclistProgress() {
     return null;
   }
 
-  const bikeWidth = viewportWidth < 640 ? 38 : 48;
+  const bikeWidth = viewportWidth < 640 ? 26 : 32;
   const padding = viewportWidth < 640 ? 6 : 12;
   const usableWidth = Math.max(0, viewportWidth - bikeWidth - padding * 2);
   const bikeX = padding + progress * usableWidth;
@@ -219,7 +219,7 @@ export function ScrollCyclistProgress() {
   return (
     <aside
       aria-label="Page scroll progress"
-      className="fixed bottom-0 left-0 right-0 z-40 select-none"
+      className="absolute bottom-0 left-0 right-0 z-40 select-none"
     >
       {/* Cyclist silhouette riding on top of the progress bar */}
       <div
@@ -260,7 +260,7 @@ export function ScrollCyclistProgress() {
         onClick={handleTrackClick}
         onKeyDown={handleTrackKeyDown}
         title="Scroll progress. Click or use arrow keys to navigate."
-        className="relative block h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
+        className="relative block h-3 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
       >
         <div
           aria-hidden="true"

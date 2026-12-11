@@ -80,8 +80,9 @@ export function SponsorsSection() {
               <Image
                 src={sponsors.organizingInstitution.logoUrl}
                 alt="Thiagarajar College of Engineering and institutional marks"
-                width={946}
-                height={121}
+                width={938}
+                height={241}
+                unoptimized
                 sizes="(min-width: 1280px) 500px, (min-width: 640px) 45vw, 70vw"
                 className="h-auto w-full max-w-[500px]"
               />

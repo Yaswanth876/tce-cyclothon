@@ -15,7 +15,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
 
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    cam.position.set(0, 0, 9);
+    cam.position.set(0, 0, 9.6);
 
     const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     const pixelRatioLimit = window.innerWidth < 640 ? 1.25 : 1.5;
@@ -258,7 +258,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     );
     clip.position.y = R + 2.9;
     medal.add(clip);
-    medal.position.y = -0.9;
+    medal.position.y = -0.2;
 
     let rx = 0;
     let ry = 0.4;
