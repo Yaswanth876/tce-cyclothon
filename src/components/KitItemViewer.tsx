@@ -79,11 +79,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
     <div className="grid min-w-0 gap-8 items-start md:grid-cols-[minmax(0,1fr)_auto]">
       {/* Large preview */}
       <div className="min-w-0">
-        <div
-          ref={previewRef}
-          data-motion-surface
-          className="ui-card relative flex h-72 items-center justify-center overflow-hidden md:h-96"
-        >
+        <div ref={previewRef} className="h-72 w-full md:h-96">
           {selected?.id === "medal" && hasEnteredPreview ? (
             <div key="medal" className="kit-preview-enter w-full h-full relative z-10">
               <DynamicMedalPreview active={previewInRange} />

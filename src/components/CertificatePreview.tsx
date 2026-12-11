@@ -32,7 +32,7 @@ export function CertificatePreview() {
   return (
     <div
       ref={containerRef}
-      className="w-full h-full relative bg-[#faf9f5] overflow-hidden flex items-center justify-center"
+      className="w-full h-full relative overflow-hidden flex items-center justify-center"
     >
       <div
         style={{

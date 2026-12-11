@@ -11,13 +11,29 @@ import { FaqSection } from "@/components/FaqSection";
 import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
 import { MotionEnhancements } from "@/components/MotionEnhancements";
+import GridScan from "@/components/ui/GridScan";
 
 export default function Home() {
   return (
     <>
       <MotionEnhancements />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-45"
+      >
+        <GridScan
+          lightMode={true}
+          linesColor="#cfe6da"
+          scanColor="#15803d"
+          cells={8}
+          depth={3}
+          scanDuration={2.4}
+          scanDelay={1.6}
+          clickEffect="ping"
+        />
+      </div>
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <MissionSection />
         <RouteShowcaseSection />

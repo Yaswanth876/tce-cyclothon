@@ -370,7 +370,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
   }, [active]);
 
   return (
-    <div className="w-full h-full flex flex-col relative bg-[#f3f1ec] select-none">
+    <div className="w-full h-full flex flex-col relative select-none">
       <div
         ref={containerRef}
         className="relative min-h-0 flex-1 touch-pan-y sm:cursor-grab sm:active:cursor-grabbing"
