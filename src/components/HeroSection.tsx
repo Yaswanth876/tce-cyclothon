@@ -1,6 +1,7 @@
 import { MapPin, Calendar } from "lucide-react";
 import { RegisterButton } from "./RegisterButton";
 import { Spotlight } from "./ui/Spotlight";
+import StrokeText from "./ui/StrokeText";
 import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
@@ -40,19 +41,27 @@ export function HeroSection() {
           <h1
             id="hero-heading"
             aria-label="Pedal against Drugs"
-            className="mb-6 sm:whitespace-nowrap text-[clamp(2.25rem,5.5vw,5.25rem)] font-light leading-[0.98] tracking-[-0.06em] text-deep-green"
+            className="mb-6 text-deep-green"
           >
-            {["Pedal", "against", "Drugs"].map((word, index) => (
-              <span
-                key={word}
-                className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]"
-              >
-                <span data-hero-word className="inline-block">
-                  {word}
-                </span>
-                {index < 2 ? "\u00A0" : null}
-              </span>
-            ))}
+            <StrokeText
+              text="Pedal against Drugs"
+              strokeColor="var(--brand-forest-green)"
+              fillColor="currentColor"
+              strokeStyle="solid"
+              strokeWidth={1.6}
+              drawDuration={1.4}
+              fillDelay={0.15}
+              stagger={0.04}
+              ease="power2.out"
+              trigger="mount"
+              fillMode="wipe"
+              wipeFrom="left"
+              fontSize={88}
+              fontWeight={300}
+              letterSpacing={-3}
+              hoverRedraw={true}
+              className="[&_.stroke-text__svg]:mx-0"
+            />
           </h1>
 
           <p
