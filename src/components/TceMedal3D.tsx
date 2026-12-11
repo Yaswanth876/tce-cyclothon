@@ -286,16 +286,10 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
       px = e.clientX;
       py = e.clientY;
     };
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      cam.position.z = Math.max(5, Math.min(14, cam.position.z + e.deltaY * 0.01));
-    };
-
     box.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
     box.addEventListener("pointercancel", onPointerUp);
     window.addEventListener("pointermove", onPointerMove);
-    box.addEventListener("wheel", onWheel, { passive: false });
 
     function size() {
       if (!box) return;
@@ -336,7 +330,6 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
       window.removeEventListener("pointerup", onPointerUp);
       box.removeEventListener("pointercancel", onPointerUp);
       window.removeEventListener("pointermove", onPointerMove);
-      box.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", size);
 
       emblemLoadHandlers.forEach((handler) =>

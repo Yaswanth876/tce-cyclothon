@@ -2,17 +2,15 @@ const EDITIONS = [
   {
     period: "March 2020",
     dateTime: "2020-03",
-    edition: "Inaugural ride",
     title: "Pedal for a Purpose",
     description:
-      "An International Women’s Day ride for cancer awareness and healthy living.",
-    impact: "300+ riders · Cancer awareness",
+      "An International Women’s Day ride for Women’s Breast Cancer awareness and healthy living.",
+    impact: "300+ riders · Women’s Breast Cancer awareness",
   },
   {
     period: "October 2024",
     dateTime: "2024-10",
-    edition: "Season 2",
-    title: "Cycle to Recycle",
+    title: "Pedal to Recycle",
     description:
       "Riders covered a 21 KM circuit in Madurai to promote plastic reuse and environmental care.",
     impact: "450+ riders · 21 KM circuit",
@@ -20,11 +18,10 @@ const EDITIONS = [
   {
     period: "February 2027",
     dateTime: "2027-02",
-    edition: "Madurai District Edition",
-    title: "Pedal No to Drug",
+    title: "Pedal Against Drugs",
     description:
-      "The 2027 edition promotes drug awareness with 21 KM Men’s and 10 KM Women & Kids rides. Riders receive a finisher medal and E-Certificate.",
-    impact: "Men 21 KM · Women & Kids 10 KM · SDG 3.5",
+    "The 2027 ride promotes drug awareness across Madurai. Riders receive a finisher medal and E-Certificate.",
+    impact: "20.2 KM Adults · Mini Ride · SDG 3.5",
   },
 ];
 
@@ -37,7 +34,7 @@ export function CyclothonHistorySection() {
       <div className="mx-auto max-w-7xl">
         <header data-motion-reveal="fade" className="mb-12 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-forest-green">
-            Three editions in Madurai
+            Pedal for a Purpose · Madurai
           </p>
           <h2
             id="history-heading"
@@ -61,19 +58,16 @@ export function CyclothonHistorySection() {
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-0 z-10 size-[9px] rounded-full ring-4 ring-background ${
-                    isLatest ? "timeline-pulse-ring bg-energy-gold" : "bg-forest-green"
-                  }`}
+                  className={`absolute left-0 top-0 z-10 size-[9px] rounded-full ring-4 ring-background ${isLatest ? "timeline-pulse-ring bg-energy-gold" : "bg-forest-green"
+                    }`}
                 />
                 <time
                   dateTime={edition.dateTime}
-                  className={`text-sm font-semibold ${
-                    isLatest ? "text-primary" : "text-forest-green"
-                  }`}
+                  className={`text-sm font-semibold ${isLatest ? "text-primary" : "text-forest-green"
+                    }`}
                 >
                   {edition.period}
                 </time>
-                <p className="mt-1 text-sm text-muted">{edition.edition}</p>
                 <h3 className="mt-4 text-xl font-medium tracking-tight text-deep-green">
                   {edition.title}
                 </h3>

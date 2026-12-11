@@ -36,13 +36,13 @@ export function HeroSection() {
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
-        <div className="max-w-3xl">
+        <div className="max-w-5xl">
           <h1
             id="hero-heading"
-            aria-label="Pedal against Drug"
-            className="mb-6 text-[clamp(3.25rem,8vw,7.25rem)] font-light leading-[0.98] tracking-[-0.06em] text-deep-green"
+            aria-label="Pedal against Drugs"
+            className="mb-6 sm:whitespace-nowrap text-[clamp(2.25rem,5.5vw,5.25rem)] font-light leading-[0.98] tracking-[-0.06em] text-deep-green"
           >
-            {["Pedal", "against", "Drug"].map((word, index) => (
+            {["Pedal", "against", "Drugs"].map((word, index) => (
               <span
                 key={word}
                 className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]"
@@ -59,7 +59,7 @@ export function HeroSection() {
             data-hero-item
             className="mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
-            {event.edition} at {event.venue}
+            {event.venue}
           </p>
 
           <div

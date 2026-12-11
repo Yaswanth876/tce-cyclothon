@@ -112,7 +112,6 @@ const AMBIENT_SPEECH = [
   "TCE 2026!",
   "SDG 3 · Target 3.5",
   "let's ride!",
-  "Madurai district edition",
   "cadence 80!",
   "stay drug-free!",
   "zoom!",

@@ -78,8 +78,8 @@ export const eventConfig: EventConfig = {
 
   event: {
     name: "TCE Cyclothon",
-    tagline: "Pedal No to Drug",
-    edition: "Madurai District Edition",
+    tagline: "Pedal Against Drugs",
+    edition: "",
     sdgTarget: "UN SDG 3 · Target 3.5",
     date: null,                       // TODO: UPDATE WITH OFFICIAL TCE DATA
     flagOffTime: "06:00 AM",          // TODO: UPDATE WITH OFFICIAL TCE DATA
