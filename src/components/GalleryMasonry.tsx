@@ -3,7 +3,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  Maximize2,
   Camera,
   ChevronDown,
   ChevronUp,
@@ -11,6 +10,7 @@ import {
 import { cn } from "@/lib/cn";
 import { GALLERY_PHOTOS, GalleryPhoto } from "@/data/galleryData";
 import { GalleryLightbox } from "./GalleryLightbox";
+import TargetCursor from "./ui/TargetCursor";
 
 const FILTER_OPTIONS = [
   { id: "all", label: "All photos" },
@@ -24,6 +24,7 @@ const LOAD_MORE_INCREMENT = 12;
 export function GalleryMasonry() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
   const [scrollAnimationAllowed, setScrollAnimationAllowed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -184,10 +185,17 @@ export function GalleryMasonry() {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       aria-labelledby="gallery-heading"
       className="relative w-full border-t border-white/10 bg-deep-green py-section text-white"
     >
+      <TargetCursor
+        container={sectionRef}
+        spinDuration={2}
+        hideDefaultCursor
+        parallaxOn
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header data-motion-reveal="fade" className="mb-9 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-soft-mint">
@@ -270,14 +278,15 @@ export function GalleryMasonry() {
               <button
                 type="button"
                 aria-label={`Open ${photo.title} photo`}
+                data-cursor-label="View"
                 onClick={() => setSelectedPhoto(photo)}
                 className={cn(
-                  "gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
+                  "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
                   "select-none"
                 )}
               >
                 {/* Image Frame with intrinsic varying aspect ratio */}
-                <div className={cn("relative w-full overflow-hidden", photo.aspectRatio)}>
+                <div className={cn("relative w-full min-h-[180px] overflow-hidden", photo.aspectRatio)}>
                   <Image
                     src={photo.imageUrl}
                     alt={photo.subtitle}
@@ -289,15 +298,11 @@ export function GalleryMasonry() {
                     style={{ objectPosition: photo.objectPosition }}
                   />
 
-                  {/* Subtle vignette scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-green/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  {/* Expand Icon Button (Revealed on hover) */}
-                  <div className="absolute top-3 right-3 pointer-events-none z-10">
-                    <span className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-deep-green/80 text-white opacity-100 transition-all duration-300 sm:scale-90 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:backdrop-blur-md group-focus-visible:opacity-100">
-                      <Maximize2 size={12} />
-                    </span>
-                  </div>
+                  {/* Shining light sweep on hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
+                  />
                 </div>
               </button>
             </div>

@@ -69,7 +69,7 @@ export function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-deep-green/95 p-3 backdrop-blur-sm animate-in fade-in duration-300 sm:p-6 sm:backdrop-blur-xl lg:p-10"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-transparent p-3 backdrop-blur-sm animate-in fade-in duration-300 sm:p-6 sm:backdrop-blur-xl lg:p-10"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -92,10 +92,10 @@ export function GalleryLightbox({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex ui-button ui-button--dark ui-button--icon pointer-events-auto"
+          className="pointer-events-auto inline-flex items-center justify-center p-2 text-white/80 transition-colors hover:text-white"
           aria-label="Close photo preview"
         >
-          <X size={20} />
+          <X size={30} />
         </button>
       </div>
 
@@ -106,10 +106,10 @@ export function GalleryLightbox({
           e.stopPropagation();
           onNavigate("prev");
         }}
-        className="inline-flex ui-button ui-button--dark ui-button--icon-lg absolute left-3 z-50 sm:left-6"
+        className="absolute left-3 z-50 inline-flex items-center justify-center p-2 text-white/80 transition-colors hover:text-white sm:left-6"
         aria-label="Previous photo"
       >
-        <ChevronLeft size={24} />
+        <ChevronLeft size={36} />
       </button>
 
       <button
@@ -118,71 +118,27 @@ export function GalleryLightbox({
           e.stopPropagation();
           onNavigate("next");
         }}
-        className="inline-flex ui-button ui-button--dark ui-button--icon-lg absolute right-3 z-50 sm:right-6"
+        className="absolute right-3 z-50 inline-flex items-center justify-center p-2 text-white/80 transition-colors hover:text-white sm:right-6"
         aria-label="Next photo"
       >
-        <ChevronRight size={24} />
+        <ChevronRight size={36} />
       </button>
 
       {/* Main Content Modal */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="ui-card ui-card--dark relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden"
+        className="relative flex max-h-[85dvh] max-w-[90vw] w-fit items-center justify-center overflow-hidden rounded-2xl shadow-2xl"
       >
-        {/* Image Frame */}
-        <div className="relative flex h-[50dvh] w-full items-center justify-center overflow-hidden bg-deep-green/70 sm:h-[60dvh]">
-          <Image
-            key={photo.id}
-            src={photo.imageUrl}
-            alt={photo.subtitle}
-            fill
-            sizes="(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1103px) calc(100vw - 5rem), 1024px"
-            className="gallery-lightbox-image object-contain"
-            loading="eager"
-          />
-        </div>
-
-        {/* Editorial Information Bar */}
-        <div className="p-5 sm:p-7 bg-deep-green/95 border-t border-white/10 overflow-y-auto max-h-[35vh]">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-soft-mint">
-                <Calendar size={12} />
-                {photo.year} · {photo.edition}
-              </span>
-              <span className="text-xs text-white/70 font-light">
-                {photo.theme}
-              </span>
-            </div>
-
-            <span className="text-xs font-mono text-white/70">
-              Photo credit: {photo.photographer}
-            </span>
-          </div>
-
-          <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight">
-            {photo.title}
-          </h3>
-
-          <p className="mt-1.5 text-sm sm:text-base text-white/80 leading-relaxed">
-            {photo.caption}
-          </p>
-
-          <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs font-mono text-white/70">
-            <div className="flex items-center gap-1.5">
-              <MapPin size={13} className="text-soft-mint" />
-              <span>{photo.location}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Users size={13} className="text-soft-mint" />
-              <span>{photo.turnout}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Award size={13} className="text-soft-mint" />
-              <span>{photo.routeDistance}</span>
-            </div>
-          </div>
-        </div>
+        <Image
+          key={photo.id}
+          src={photo.imageUrl}
+          alt={photo.subtitle}
+          width={0}
+          height={0}
+          sizes="90vw"
+          className="gallery-lightbox-image block h-[80dvh] w-auto max-w-[90vw] object-contain"
+          loading="eager"
+        />
       </div>
     </div>
   );
