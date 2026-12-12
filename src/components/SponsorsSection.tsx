@@ -42,7 +42,7 @@ export function SponsorsSection() {
       className="scroll-mt-24 border-t border-border bg-background px-gutter py-section"
     >
       <div className="mx-auto max-w-7xl">
-        <header data-motion-reveal="fade" className="mb-12 max-w-3xl">
+        <header data-motion-reveal="stagger" className="mb-12 max-w-3xl">
           <h2
             id="sponsors-heading"
             className="text-3xl font-light leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl"
@@ -74,9 +74,10 @@ export function SponsorsSection() {
           </div>
           <article
             data-motion-reveal="fade"
-            className="ui-card ui-card--dark grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:p-8"
+            data-motion-surface
+            className="group ui-card ui-card--dark grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:p-8"
           >
-            <div className="flex min-h-28 items-center justify-center rounded-panel bg-white px-5 py-5 sm:px-7">
+            <div className="flex min-h-28 overflow-hidden items-center justify-center rounded-panel bg-white px-5 py-5 sm:px-7">
               <Image
                 src={sponsors.organizingInstitution.logoUrl}
                 alt="Thiagarajar College of Engineering and institutional marks"
@@ -84,7 +85,7 @@ export function SponsorsSection() {
                 height={241}
                 unoptimized
                 sizes="(min-width: 1280px) 500px, (min-width: 640px) 45vw, 70vw"
-                className="h-auto w-full max-w-[500px]"
+                className="h-auto w-full max-w-[500px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
               />
             </div>
             <div>

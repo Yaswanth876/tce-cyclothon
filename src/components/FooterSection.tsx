@@ -63,7 +63,7 @@ export function FooterSection() {
                     href={href}
                     className="inline-flex min-h-11 items-center px-1.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-mint sm:px-2 motion-reduce:transition-none"
                   >
-                    {label}
+                    <span className="ui-link-label">{label}</span>
                   </a>
                 </li>
               ))}

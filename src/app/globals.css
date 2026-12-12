@@ -116,7 +116,7 @@
     }
 
     .ui-button:hover {
-      translate: 0 -1.5px;
+      translate: 0 -2px;
       box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-deep-green) 14%, transparent);
     }
   }
@@ -186,10 +186,6 @@
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color var(--motion-fast) var(--ease-out-expo),
-      border-color var(--motion-fast) var(--ease-out-expo),
-      color var(--motion-fast) var(--ease-out-expo),
-      box-shadow var(--motion-standard) var(--ease-out-expo),
       transform var(--motion-fast) var(--ease-out-expo),
       translate var(--motion-fast) var(--ease-out-expo),
       scale var(--motion-fast) var(--ease-spring);
@@ -222,6 +218,37 @@
 
   .ui-button--quiet:hover {
     background-color: var(--brand-soft-mint);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ui-button:is(.ui-button--secondary, .ui-button--quiet) {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .ui-button:is(.ui-button--secondary, .ui-button--quiet)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: var(--brand-soft-mint);
+      opacity: 0;
+      transition: opacity var(--motion-fast) var(--ease-out-expo);
+    }
+
+    .ui-button--secondary:hover {
+      background-color: var(--brand-white);
+    }
+
+    .ui-button--quiet:hover {
+      background-color: transparent;
+    }
+
+    .ui-button:is(.ui-button--secondary, .ui-button--quiet):hover::before {
+      opacity: 1;
+    }
   }
 
   .ui-button--dark {
@@ -512,15 +539,80 @@ body {
   }
 
   [data-motion-surface] {
-    transition:
-      translate var(--motion-standard) var(--ease-out-expo),
-      border-color var(--motion-standard) var(--ease-out-expo),
-      box-shadow var(--motion-standard) var(--ease-out-expo);
+    position: relative;
+    transition: translate var(--motion-standard) var(--ease-out-expo);
   }
 
-  [data-motion-surface]:hover {
-    translate: 0 -2px;
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--brand-deep-green) 11%, transparent);
+  [data-motion-surface]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-forest-green) 30%, transparent), var(--ui-shadow-card);
+    opacity: 0;
+    transition: opacity var(--motion-standard) var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    [data-motion-surface]:hover {
+      translate: 0 -4px;
+    }
+
+    [data-motion-surface]:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .countdown-value {
+    animation: countdown-tick var(--motion-fast) var(--ease-out-expo);
+  }
+}
+
+@keyframes countdown-tick {
+  from { opacity: 0.78; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ui-link-label {
+  position: relative;
+}
+
+.ui-link-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.12em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+a:is(:hover, :focus-visible) .ui-link-label::after {
+  transform: scaleX(1);
+}
+
+.ui-search-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 16%, transparent);
+  opacity: 0;
+}
+
+.ui-search-field:has(input:focus)::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-link-label::after {
+    transition: transform var(--motion-fast) var(--ease-out-expo);
+  }
+
+  .ui-search-field::after {
+    transition: opacity var(--motion-fast) var(--ease-out-expo);
   }
 }
 
@@ -540,7 +632,7 @@ body {
   }
 
   to {
-    scale: 0.985;
+    scale: 0.98;
   }
 }
 

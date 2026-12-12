@@ -71,7 +71,7 @@ export function GalleryArchiveGrid() {
                   alt={photo.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
                   style={{ objectPosition: photo.objectPosition }}
                 />
 

@@ -30,7 +30,7 @@ export function FaqExplorer() {
 
   return (
     <div className="min-w-0">
-      <div className="group relative">
+      <div className="ui-search-field group relative">
         <label className="sr-only" htmlFor="faq-search">
           Search FAQ questions and answers
         </label>
@@ -45,7 +45,7 @@ export function FaqExplorer() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search FAQs"
-          className="min-h-16 w-full rounded-full border border-border bg-surface py-4 pl-14 pr-12 text-base text-foreground placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:border-forest-green/50 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand-primary)_10%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none"
+          className="min-h-16 w-full rounded-full border border-border bg-surface py-4 pl-14 pr-12 text-base text-foreground placeholder:text-muted focus:border-forest-green/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 motion-reduce:transition-none"
         />
         {query && (
           <button

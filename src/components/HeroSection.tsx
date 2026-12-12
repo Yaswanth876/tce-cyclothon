@@ -39,7 +39,7 @@ export function HeroSection() {
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
-        <div className="max-w-5xl">
+        <div data-motion-reveal="stagger" className="max-w-5xl">
           <h1
             id="hero-heading"
             aria-label="Pedal against Drugs"
@@ -66,14 +66,12 @@ export function HeroSection() {
           </h1>
 
           <p
-            data-hero-item
             className="mt-8 sm:mt-12 mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {event.venue}
           </p>
 
           <div
-            data-hero-item
             className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-charcoal sm:text-base"
           >
             <span className="group flex items-center gap-2">
@@ -93,7 +91,7 @@ export function HeroSection() {
             <span>Flag-off: {event.flagOffTime ?? "TBD"}</span>
           </div>
 
-          <div data-hero-item className="flex flex-wrap gap-3 sm:gap-4">
+          <div className="flex flex-wrap gap-3 sm:gap-4">
             <RegisterButton size="lg" label="Register now" />
             <a
               href="#route"
@@ -102,7 +100,7 @@ export function HeroSection() {
               <span>Explore routes</span>
               <span
                 aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                className="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
               >
                 →
               </span>

@@ -62,7 +62,7 @@ export function ContactAndMapsSection() {
                 aria-hidden="true"
                 className="shrink-0 text-forest-green"
               />
-              <span>cyclothon@tce.edu</span>
+              <span className="ui-link-label">cyclothon@tce.edu</span>
               <ArrowUpRight
                 size={16}
                 aria-hidden="true"

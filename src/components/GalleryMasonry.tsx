@@ -189,7 +189,7 @@ export function GalleryMasonry() {
       className="relative w-full border-t border-white/10 bg-deep-green py-section text-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header data-motion-reveal="fade" className="mb-9 max-w-2xl">
+        <header data-motion-reveal="stagger" className="mb-9 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-soft-mint">
             TCE Cyclothon archive
           </p>
@@ -285,7 +285,7 @@ export function GalleryMasonry() {
                     sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
                     loading="lazy"
                     quality={65}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
                     style={{ objectPosition: photo.objectPosition }}
                   />
 
