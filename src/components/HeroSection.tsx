@@ -17,11 +17,15 @@ export function HeroSection() {
         className="absolute inset-0"
         aria-hidden="true"
       >
-        <iframe
+        <video
           src="https://res.cloudinary.com/iogt2eaj/video/upload/v1797053202/hero_loop.mp4"
-          title="TCE Cyclothon aerial campus video"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-110 border-0"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none h-full w-full object-cover object-[center_45%]"
         />
         <div
           className="absolute inset-0"
