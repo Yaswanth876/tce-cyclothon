@@ -1,43 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import type { KitItem } from "@/data/eventConfig";
 import { Medal, FileCheck, type LucideIcon } from "lucide-react";
 import { CertificatePreview } from "./CertificatePreview";
+import { TceMedal3D } from "./TceMedal3D";
 
 const KIT_ICONS: Record<string, LucideIcon> = {
   medal: Medal,
   ecert: FileCheck,
 };
-
-function PreviewPlaceholder({
-  Icon,
-  label,
-}: {
-  Icon: LucideIcon;
-  label: string;
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={`${label} preview`}
-      className="flex h-full w-full flex-col items-center justify-center gap-3 text-muted"
-    >
-      <Icon size={40} aria-hidden="true" />
-      <span className="text-sm font-medium">{label}</span>
-    </div>
-  );
-}
-
-const DynamicMedalPreview = dynamic(
-  () => import("./TceMedal3D").then((module) => module.TceMedal3D),
-  {
-    ssr: false,
-    loading: () => <PreviewPlaceholder Icon={Medal} label="Finisher medal" />,
-  }
-);
 
 interface KitItemViewerProps {
   items: KitItem[];
@@ -80,9 +53,9 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
       {/* Large preview */}
       <div className="min-w-0">
         <div ref={previewRef} className="h-72 w-full md:h-96">
-          {selected?.id === "medal" && hasEnteredPreview ? (
+          {selected?.id === "medal" ? (
             <div key="medal" className="kit-preview-enter w-full h-full relative z-10">
-              <DynamicMedalPreview active={previewInRange} />
+              <TceMedal3D active={previewInRange} />
             </div>
           ) : selected?.id === "ecert" && previewInRange ? (
             <div key="ecert" className="kit-preview-enter w-full h-full relative z-10">

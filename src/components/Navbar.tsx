@@ -93,15 +93,12 @@ export function Navbar({
   useEffect(() => {
     if (!menuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [menuOpen]);
@@ -260,7 +257,7 @@ export function Navbar({
         id="mobile-nav-drawer"
         hidden={!menuOpen}
         className={cn(
-          "absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-white shadow-card xl:hidden",
+          "absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-white shadow-card xl:hidden",
           menuOpen && "nav-menu-enter"
         )}
       >

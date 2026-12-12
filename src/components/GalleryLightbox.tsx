@@ -126,8 +126,9 @@ export function GalleryLightbox({
 
       {/* Main Content Modal */}
       <div
+        key={photo.id}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[85dvh] max-w-[90vw] w-fit items-center justify-center overflow-hidden rounded-2xl shadow-2xl"
+        className="relative flex max-h-[85dvh] max-w-[90vw] w-fit items-center justify-center overflow-hidden rounded-2xl shadow-2xl animate-in fade-in zoom-in-95 duration-300"
       >
         <Image
           key={photo.id}
