@@ -1,27 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Award,
-  ArrowUpRight,
-  Bike,
-  Plus,
-  UsersRound,
-  X,
-} from "lucide-react";
+import { Bike, Plus, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Route } from "@/data/eventConfig";
-
-export interface RouteMapMeta {
-  href: string;
-}
+import { RouteMap } from "./RouteMap";
 
 interface RouteCarouselProps {
   routes: Route[];
-  routeMaps: Record<string, RouteMapMeta>;
 }
 
-export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
+export function RouteCarousel({ routes }: RouteCarouselProps) {
   const [activeRoute, setActiveRoute] = useState<Route | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -32,7 +21,6 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
     }
   }, [activeRoute]);
 
-  const activeMap = activeRoute ? routeMaps[activeRoute.id] : undefined;
   const ActiveRouteIcon = activeRoute?.category === "21 KM" ? Bike : UsersRound;
   const activeRouteTone = activeRoute?.category === "21 KM"
     ? "bg-primary-tint"
@@ -94,7 +82,6 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
         ref={dialogRef}
         id="route-details-dialog"
         aria-labelledby="route-dialog-title"
-        aria-describedby="route-dialog-description"
         className="route-dialog"
         onClose={() => setActiveRoute(null)}
         onCancel={(event) => {
@@ -156,53 +143,7 @@ export function RouteCarousel({ routes, routeMaps }: RouteCarouselProps) {
             </header>
 
             <div className="p-6 sm:p-8">
-              <p
-                id="route-dialog-description"
-                className="text-sm leading-relaxed text-muted sm:text-base"
-              >
-                Review the distance, estimated time, terrain and elevation.
-                Open the map for route directions.
-              </p>
-
-              <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 border-y border-border py-5">
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-                    Distance
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
-                    {activeRoute.distanceKm} KM
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-                    Estimated time
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-foreground sm:text-base">
-                    {activeRoute.estimatedTime}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-5 flex items-center gap-3 text-sm font-medium text-forest-green">
-                <Award size={19} aria-hidden="true" />
-                <span>Finisher Medal &amp; E-Certificate</span>
-              </div>
-
-              {activeMap && (
-                <a
-                  href={activeMap.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group ui-button ui-button--primary mt-6 inline-flex w-full sm:w-auto"
-                >
-                  Open route in Maps
-                  <ArrowUpRight
-                    size={16}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                  />
-                </a>
-              )}
+              <RouteMap category={activeRoute.category} />
             </div>
           </div>
         )}

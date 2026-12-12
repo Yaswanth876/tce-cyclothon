@@ -1,14 +1,5 @@
 import { eventConfig } from "@/data/eventConfig";
-import { RouteCarousel, type RouteMapMeta } from "./RouteCarousel";
-
-const ROUTE_MAPS: Record<string, RouteMapMeta> = {
-  "men-21km": {
-    href: "https://maps.app.goo.gl/X8roxug88GTawFa3A?g_st=aw",
-  },
-  "women-kids-10km": {
-    href: "https://maps.app.goo.gl/sVsnaoS3GLaFJB68A?g_st=aw",
-  },
-};
+import { RouteCarousel } from "./RouteCarousel";
 
 export function RouteShowcaseSection() {
   const { routes } = eventConfig;
@@ -50,7 +41,7 @@ export function RouteShowcaseSection() {
 
         {/* Two Category Cards */}
         <div data-motion-reveal="fade">
-          <RouteCarousel routes={routes} routeMaps={ROUTE_MAPS} />
+          <RouteCarousel routes={routes} />
         </div>
       </div>
     </section>
