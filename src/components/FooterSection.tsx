@@ -22,7 +22,7 @@ export function FooterSection() {
 
         <div
           data-motion-reveal="stagger"
-          className="mx-auto grid max-w-7xl items-center justify-items-center gap-x-8 gap-y-6 px-4 py-7 text-center sm:gap-y-8 sm:px-10 sm:py-10 md:gap-x-12 md:px-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-items-start lg:gap-x-16 lg:gap-y-9 lg:px-24 lg:text-left"
+          className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center justify-items-center gap-x-4 gap-y-6 px-4 py-7 text-center sm:gap-x-8 sm:gap-y-8 sm:px-10 sm:py-10 md:gap-x-12 md:px-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-items-start lg:gap-x-16 lg:gap-y-9 lg:px-24 lg:text-left"
         >
           <h2 className="min-w-0 text-[clamp(1.85rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.06em] lg:col-start-1">
             Pedal for purpose.

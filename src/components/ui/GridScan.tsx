@@ -633,9 +633,17 @@ export const GridScan = ({
     const roomSize = () => {
       const s = settingsRef.current;
       const aspect = view.width / view.height;
-      const cy = 1 / Math.round(s.cells);
+      const baseCells = Math.round(s.cells);
+      const cy =
+        aspect < 1
+          ? Math.max(
+              aspect / Math.max(4, Math.round(baseCells * 0.75)),
+              1 / Math.round(baseCells * 1.5)
+            )
+          : 1 / baseCells;
       const cx = aspect / Math.max(1, Math.round(aspect / cy));
-      const roomDepth = Math.max(cy, Math.round(s.depth / cy) * cy);
+      const depthScale = aspect < 1 ? Math.max(0.58, aspect + 0.15) : 1;
+      const roomDepth = Math.max(cy, Math.round((s.depth * depthScale) / cy) * cy);
       return { aspect, cx, cy, roomDepth };
     };
 
@@ -824,6 +832,13 @@ export const GridScan = ({
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const aspect = view.width / view.height;
+      const baseEyeDistance =
+        EYE_DISTANCE * (aspect < 1 ? Math.max(0.72, Math.sqrt(aspect)) : 1);
+      if (!headRef.current?.active) {
+        eye.tf = baseEyeDistance;
+        if (!last) eye.f = baseEyeDistance;
+      }
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       sizeTarget(gl, scene, canvas.width, canvas.height);
@@ -943,6 +958,7 @@ export const GridScan = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
       const s = settingsRef.current;
       const { u, v, inside } = locate(event);
       pointer.x = u;
@@ -1048,7 +1064,9 @@ export const GridScan = ({
         wake();
       },
       release: () => {
-        eye.tf = EYE_DISTANCE;
+        const aspect = view.width / Math.max(1, view.height);
+        eye.tf =
+          EYE_DISTANCE * (aspect < 1 ? Math.max(0.72, Math.sqrt(aspect)) : 1);
         look.held = false;
         wake();
       },
