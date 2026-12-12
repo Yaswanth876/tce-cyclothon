@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { MissionSection } from "@/components/MissionSection";
 import { RouteShowcaseSection } from "@/components/RouteShowcaseSection";
-import { TelemetryBanner } from "@/components/TelemetryBanner";
 import { RiderKitSection } from "@/components/RiderKitSection";
 import { GalleryMasonry } from "@/components/GalleryMasonry";
 import { CyclothonHistorySection } from "@/components/CyclothonHistorySection";
@@ -37,7 +36,6 @@ export default function Home() {
         <HeroSection />
         <MissionSection />
         <RouteShowcaseSection />
-        <TelemetryBanner />
         <RiderKitSection />
         <GalleryMasonry />
         <CyclothonHistorySection />

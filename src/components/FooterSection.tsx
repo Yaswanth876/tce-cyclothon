@@ -1,6 +1,9 @@
 
 import { eventConfig } from "@/data/eventConfig";
-import { ArrowUpRight, Bike } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { FooterCountdown } from "./FooterCountdown";
+
+const EVENT_START_TIMESTAMP = new Date("2027-02-14T06:00:00+05:30").getTime();
 
 const FOOTER_LINKS = [
   { label: "Mission", href: "#mission" },
@@ -19,66 +22,46 @@ export function FooterSection() {
 
         <div
           data-motion-reveal="stagger"
-          className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-7 sm:gap-10 sm:px-10 sm:py-10 md:gap-12 md:px-16 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-16 lg:px-24"
+          className="mx-auto grid max-w-7xl items-center justify-items-center gap-x-8 gap-y-6 px-4 py-7 text-center sm:gap-y-8 sm:px-10 sm:py-10 md:gap-x-12 md:px-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-items-start lg:gap-x-16 lg:gap-y-9 lg:px-24 lg:text-left"
         >
-          <div className="min-w-0">
-            <h2 className="text-[clamp(2rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.06em]">
-              Pedal for change.
-              <span className="mt-1 block text-soft-mint">
-                Keep Madurai drug-free.
-              </span>
-            </h2>
-
-            <p className="mt-6 max-w-xl break-words text-base leading-relaxed text-white/75 sm:mt-8 sm:text-lg lg:mt-10">
-              Join the 2027 TCE Cyclothon in {event.city}. Choose the 21 KM
-              Men’s ride or the 10 KM Women &amp; Kids ride.
-            </p>
-
-            <a
-              href={event.registrationUrl}
-              className="group inline-flex ui-button ui-button--secondary mt-8 w-full max-w-sm sm:mt-10 sm:w-fit lg:mt-12"
-            >
-              Register now
-              <ArrowUpRight
-                size={16}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-              />
-            </a>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="group relative mx-auto size-40 sm:size-48 md:size-56 lg:size-64 xl:size-72"
-          >
-            <div className="footer-emblem-orbit relative size-full">
-              <span className="absolute left-[5%] top-[5%] size-[48%] rounded-full bg-primary transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute right-[5%] top-[5%] size-[48%] rounded-full bg-soft-mint transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute bottom-[5%] left-[5%] size-[48%] rounded-full bg-energy-gold transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute bottom-[5%] right-[5%] size-[48%] rounded-full bg-white/90 transition-transform duration-500 group-hover:scale-105" />
-            </div>
-            <span className="absolute inset-[27%] flex items-center justify-center rounded-full border border-white/15 bg-deep-green transition-transform duration-300 group-hover:scale-105">
-              <Bike
-                strokeWidth={1.6}
-                className="size-7 text-soft-mint transition-transform duration-300 group-hover:-rotate-6 sm:size-8 md:size-9 lg:size-[38px]"
-              />
+          <h2 className="min-w-0 text-[clamp(1.85rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.06em] lg:col-start-1">
+            Pedal for purpose.
+            <span className="mt-1.5 block text-[clamp(1.15rem,2.6vw,2rem)] leading-[1.2] tracking-[-0.03em] text-soft-mint sm:mt-2">
+              Keep society drug-free.
             </span>
-          </div>
+          </h2>
+
+          <FooterCountdown
+            targetTimestamp={EVENT_START_TIMESTAMP}
+            className="min-w-0 justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end"
+          />
+
+          <a
+            href={event.registrationUrl}
+            className="group inline-flex ui-button ui-button--secondary ui-button--small w-fit min-h-10 px-4 text-xs sm:min-h-11 sm:px-5 sm:text-sm lg:col-start-1 lg:justify-self-start"
+          >
+            Register now
+            <ArrowUpRight
+              size={15}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            />
+          </a>
         </div>
 
-        <div className="mx-6 border-t border-white/15 sm:mx-10 lg:mx-16" />
+        <div className="mx-4 border-t border-white/15 sm:mx-10 lg:mx-16" />
 
         <div
           data-motion-reveal="fade"
-          className="mx-auto max-w-7xl px-4 py-3 sm:px-10 sm:py-5 md:px-16 lg:px-24"
+          className="mx-auto max-w-7xl px-2 py-2.5 sm:px-10 sm:py-5 md:px-16 lg:px-24"
         >
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-sm text-white/75 sm:gap-x-4">
+            <ul className="scrollbar-hide flex flex-nowrap items-center justify-between gap-x-1 overflow-x-auto whitespace-nowrap text-[11px] text-white/75 sm:justify-center sm:gap-x-4 sm:text-sm">
               {FOOTER_LINKS.map(({ label, href }) => (
-                <li key={`${label}-${href}`}>
+                <li key={`${label}-${href}`} className="shrink-0">
                   <a
                     href={href}
-                    className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-mint motion-reduce:transition-none"
+                    className="inline-flex min-h-11 items-center px-1.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-mint sm:px-2 motion-reduce:transition-none"
                   >
                     {label}
                   </a>

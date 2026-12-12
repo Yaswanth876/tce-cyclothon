@@ -18,7 +18,7 @@ export function HeroSection() {
         aria-hidden="true"
       >
         <iframe
-          src="https://www.youtube-nocookie.com/embed/CytxxaA3ZDg?autoplay=1&mute=1&loop=1&playlist=CytxxaA3ZDg&controls=0&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&vq=hd1080"
+          src="https://res.cloudinary.com/iogt2eaj/video/upload/v1797053202/hero_loop.mp4"
           title="TCE Cyclothon aerial campus video"
           allow="autoplay; encrypted-media; picture-in-picture"
           className="pointer-events-none absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-110 border-0"

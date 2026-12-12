@@ -14,7 +14,6 @@ const SECTION_MOTION_STYLES: Record<string, MotionStyle> = {
   hero: "rise",
   mission: "left",
   route: "right",
-  telemetry: "fade",
   kit: "scale",
   gallery: "rise",
   history: "left",
