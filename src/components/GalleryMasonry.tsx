@@ -14,8 +14,8 @@ import TargetCursor from "./ui/TargetCursor";
 
 const FILTER_OPTIONS = [
   { id: "all", label: "All photos" },
-  { id: "2024", label: "2024 · Season 2" },
-  { id: "2020", label: "2020 · Inaugural" },
+  { id: "2024", label: "2024" },
+  { id: "2020", label: "2020" },
 ];
 
 const INITIAL_VISIBLE_COUNT = 16;
@@ -225,10 +225,6 @@ export function GalleryMasonry() {
         >
           {FILTER_OPTIONS.map((filter) => {
             const isSelected = activeFilter === filter.id;
-            const count =
-              filter.id === "all"
-                ? GALLERY_PHOTOS.length
-                : GALLERY_PHOTOS.filter((p) => p.year === filter.id).length;
 
             return (
               <button
@@ -242,9 +238,6 @@ export function GalleryMasonry() {
                 className="ui-tab-button ui-tab-button--dark"
               >
                 <span>{filter.label}</span>
-                <span className="font-mono text-white/60">
-                  {count}
-                </span>
               </button>
             );
           })}

@@ -346,14 +346,12 @@ const TargetCursor = ({
 
     const insideScope = (
       x: number,
-      y: number,
-      element?: EventTarget | null
+      y: number
     ) => {
       const scope = scopeOf();
       if (!scope) return true;
-      if (element instanceof Node && scope.contains(element)) return true;
-      const box = scope.getBoundingClientRect();
-      return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+      const hit = document.elementFromPoint(x, y);
+      return Boolean(hit && scope.contains(hit));
     };
 
     const onPointerMove = (event: PointerEvent) => {
