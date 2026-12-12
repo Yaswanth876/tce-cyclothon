@@ -32,7 +32,7 @@ export function RiderKitSection() {
                 data-motion-surface
                 className="ui-card-inset px-6 py-4 text-center"
               >
-                <p className="text-3xl font-black text-primary">
+                <p className="text-3xl font-black text-primary tabular-nums">
                   {riderKit.length}
                 </p>
                 <p className="text-xs text-muted font-light">Kit items</p>

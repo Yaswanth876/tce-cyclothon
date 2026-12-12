@@ -71,10 +71,10 @@ export function MotionEnhancements() {
       }
 
       elements.forEach((element) => animatedElements.add(element));
-      const offset = window.innerWidth < 640 ? 8 : 12;
+      const offset = 16;
       const sideOffset = window.innerWidth < 640 ? 8 : 12;
       const initialState = {
-        autoAlpha: 0,
+        opacity: 0,
         x: style === "left" ? -sideOffset : style === "right" ? sideOffset : 0,
         y: style === "rise" ? offset : style === "scale" ? 6 : 0,
         scale: style === "scale" ? 0.985 : 1,
@@ -84,7 +84,7 @@ export function MotionEnhancements() {
         elements,
         initialState,
         {
-          autoAlpha: 1,
+          opacity: 1,
           x: 0,
           y: 0,
           scale: 1,
@@ -94,7 +94,7 @@ export function MotionEnhancements() {
           overwrite: "auto",
           onComplete: () => {
             gsap.set(elements, {
-              clearProps: "opacity,transform,visibility",
+              clearProps: "opacity,transform",
             });
             onComplete();
           },
@@ -206,53 +206,6 @@ export function MotionEnhancements() {
     if (heroSection) {
       heroSection.dataset.motionSection = "fade";
       heroSection.dataset.motionVisible = "true";
-
-      const heroWords = Array.from(
-        heroSection.querySelectorAll<HTMLElement>("[data-hero-word]")
-      );
-      const heroItems = Array.from(
-        heroSection.querySelectorAll<HTMLElement>("[data-hero-item]")
-      );
-
-      heroWords.forEach((word) => {
-        word.dataset.motionVisible = "true";
-        animatedElements.add(word);
-      });
-      heroItems.forEach((item) => {
-        item.dataset.motionVisible = "true";
-        animatedElements.add(item);
-      });
-
-      if (heroWords.length > 0) {
-        gsap.fromTo(
-          heroWords,
-          { yPercent: 105, autoAlpha: 0 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: 0.68,
-            ease: "power3.out",
-            stagger: 0.08,
-            clearProps: "opacity,transform,visibility",
-          }
-        );
-      }
-
-      if (heroItems.length > 0) {
-        gsap.fromTo(
-          heroItems,
-          { y: 16, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.52,
-            delay: 0.22,
-            ease: "power2.out",
-            stagger: 0.08,
-            clearProps: "opacity,transform,visibility",
-          }
-        );
-      }
     }
 
     const observer = new IntersectionObserver(
@@ -300,7 +253,7 @@ export function MotionEnhancements() {
     observeSections(document);
     document
       .querySelectorAll<HTMLElement>("[data-motion-reveal]")
-      .forEach((element) => observeRevealElement(element));
+      .forEach((element) => observeRevealElement(element, true));
     observeTextElements(document);
 
     document.documentElement.dataset.motionReady = "true";
@@ -356,7 +309,7 @@ export function MotionEnhancements() {
       const elements = Array.from(animatedElements);
       if (elements.length > 0) {
         gsap.killTweensOf(elements);
-        gsap.set(elements, { clearProps: "opacity,transform,visibility" });
+        gsap.set(elements, { clearProps: "opacity,transform" });
       }
       clearQueuedElements();
       delete document.documentElement.dataset.motionReady;
@@ -372,7 +325,7 @@ export function MotionEnhancements() {
       const elements = Array.from(animatedElements);
       if (elements.length > 0) {
         gsap.killTweensOf(elements);
-        gsap.set(elements, { clearProps: "opacity,transform,visibility" });
+        gsap.set(elements, { clearProps: "opacity,transform" });
       }
       clearQueuedElements();
       delete document.documentElement.dataset.motionReady;

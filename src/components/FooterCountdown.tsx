@@ -97,7 +97,7 @@ export function FooterCountdown({
         {units.map(({ value, label }, index) => (
           <Fragment key={label}>
             <div className="flex flex-col items-center">
-              <span className="whitespace-nowrap text-[clamp(1.5rem,6.5vw,3.5rem)] font-light leading-none tracking-[-0.02em] text-white tabular-nums">
+              <span key={value} className="countdown-value whitespace-nowrap text-[clamp(1.5rem,6.5vw,3.5rem)] font-light leading-none tracking-[-0.02em] text-white tabular-nums">
                 {pad(value)}
               </span>
               <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-white/55 sm:text-[11px] sm:tracking-[0.18em]">

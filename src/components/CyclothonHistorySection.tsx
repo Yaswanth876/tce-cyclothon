@@ -34,7 +34,7 @@ export function CyclothonHistorySection() {
       className="border-t border-border bg-background px-gutter py-section"
     >
       <div className="mx-auto max-w-7xl">
-        <header data-motion-reveal="fade" className="mb-12 max-w-2xl">
+        <header data-motion-reveal="stagger" className="mb-12 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-forest-green">
             Pedal for a Purpose · Madurai
           </p>

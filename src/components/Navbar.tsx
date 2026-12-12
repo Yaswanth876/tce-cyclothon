@@ -161,8 +161,8 @@ export function Navbar({
             aria-current={current ? "location" : undefined}
             className={cn(
               mobile
-                ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 hover:translate-x-1 hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint motion-reduce:transition-none"
-                : "rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
+                ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 motion-safe:hover:translate-x-1 hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint motion-reduce:transition-none"
+                : "rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
               current
                 ? "bg-forest-green text-white hover:bg-forest-green hover:text-white"
                 : mobile
@@ -170,7 +170,7 @@ export function Navbar({
                   : "text-foreground/70"
             )}
           >
-            {label}
+            <span className="ui-link-label">{label}</span>
           </Link>
         </li>
       );
@@ -187,7 +187,7 @@ export function Navbar({
     >
       <div
         className={cn(
-          "mx-auto flex max-w-[1440px] items-center justify-between px-4 pb-3 transition-[height] duration-300 sm:px-8 lg:px-16",
+          "mx-auto flex max-w-[1440px] items-center justify-between px-4 pb-3 sm:px-8 lg:px-16",
           scrolled ? "h-20 lg:h-[92px]" : "h-[84px] lg:h-[108px]"
         )}
       >
@@ -207,7 +207,7 @@ export function Navbar({
               preload={index === 0}
               sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(
-                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-[height,transform] duration-300 group-hover:scale-[1.015] sm:h-12 sm:max-w-[340px] lg:h-14 motion-reduce:transition-none",
+                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.015] sm:h-12 sm:max-w-[340px] lg:h-14 motion-reduce:transition-none",
                 scrolled && "lg:h-12",
                 logo.visibilityClass
               )}
