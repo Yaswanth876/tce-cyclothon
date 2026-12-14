@@ -763,10 +763,6 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
     background: linear-gradient(120deg, #279b4814, transparent 50%, #f2b84b1a);
   }
 
-  .aceternity-card-spotlight:hover::before {
-    background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
-      #f2b84b38, #ddf1e22e 28%, transparent 72%);
-  }
 }
 
 @keyframes micro-press-feedback {
@@ -848,28 +844,63 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 }
 
 .aceternity-card-spotlight {
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
 
-.aceternity-card-spotlight::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
-      color-mix(in srgb, var(--brand-soft-mint) 18%, transparent),
-      transparent 72%);
-  content: "";
-  opacity: 0.42;
-  pointer-events: none;
-  transition: opacity var(--motion-standard) ease;
+.aceternity-card-spotlight:focus-within {
+  border-color: var(--brand-energy-gold);
 }
 
-.aceternity-card-spotlight:hover::before,
-.aceternity-card-spotlight:focus-within::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  /* Confine the pointer highlight to the rim of the pledge card. */
+  .aceternity-card-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--brand-energy-gold);
+    mask-image: radial-gradient(230px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      black 24%, transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-standard) ease;
+  }
+
+  .aceternity-card-spotlight:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .aceternity-card-spotlight::after {
+      content: "";
+      position: absolute;
+      width: min(40%, 15rem);
+      aspect-ratio: 1;
+      right: -6%;
+      top: 75%;
+      background: url("/pledge-wheel.svg") center / contain no-repeat;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(38%, -50%) rotate(45deg);
+      transition: transform 750ms var(--ease-out-expo), opacity 350ms ease;
+    }
+
+    .aceternity-card-spotlight:hover::after {
+      opacity: 0.48;
+      transform: translate(0, -50%) rotate(0);
+    }
+
+    @container (width < 33rem) {
+      .aceternity-card-spotlight::after {
+        width: min(32%, 8.25rem);
+        top: 83%;
+        right: -3%;
+      }
+    }
+  }
 }
 
 @keyframes nav-menu-enter {
