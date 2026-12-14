@@ -327,7 +327,7 @@ const TargetCursor = ({
           Math.abs(centerY.v) +
           Math.abs(halfW.v) +
           Math.abs(halfH.v) +
-          Math.abs(turn.v) >
+          (locked ? Math.abs(turn.v) : 0) >
           0.01 ||
         Math.abs(goalX - centerX.x) + Math.abs(goalY - centerY.x) > 0.05 ||
         Math.abs(lock.v) + Math.abs(press.v) + Math.abs(presence.v) > 0.001;
