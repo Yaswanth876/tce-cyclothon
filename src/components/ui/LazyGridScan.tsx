@@ -30,7 +30,7 @@ export default function LazyGridScan() {
       const frame = requestAnimationFrame(() => {
         const mount = () => setEnabled(eligible());
         if (typeof window.requestIdleCallback === "function") {
-          const idle = window.requestIdleCallback(mount, { timeout: 1500 });
+          const idle = window.requestIdleCallback(mount, { timeout: 300 });
           cancelPending = () => window.cancelIdleCallback(idle);
         } else {
           const timer = window.setTimeout(mount, 50);

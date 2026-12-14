@@ -461,7 +461,7 @@ const StrokeText = ({
     >
       {initialSize && (
         <span
-          className="absolute inset-0 grid place-items-center whitespace-nowrap"
+          className="pointer-events-none absolute inset-0 grid place-items-center whitespace-nowrap"
           style={{
             fontFamily,
             fontWeight,
@@ -469,6 +469,7 @@ const StrokeText = ({
             letterSpacing: `${letterSpacing / fontSize}em`,
             lineHeight: 1,
             color: fillColor ?? "currentColor",
+            opacity: box ? 0 : 1,
           }}
         >
           {text}

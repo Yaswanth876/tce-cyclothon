@@ -1,20 +1,24 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const HeroVideo = dynamic(() => import("./HeroVideo"), { ssr: false });
 
 type DataConnection = EventTarget & { saveData?: boolean };
 
-export function HeroMedia() {
-  const image = useRef<HTMLImageElement>(null);
-  const [poster, setPoster] = useState("");
+export function HeroMedia({
+  readyForVideo = true,
+  onVideoPlaying,
+}: {
+  readyForVideo?: boolean;
+  onVideoPlaying?: () => void;
+}) {
+  const container = useRef<HTMLDivElement>(null);
   const [video, setVideo] = useState<"off" | "playing" | "paused">("off");
 
   useEffect(() => {
-    if (!poster || !image.current) return;
+    if (!container.current) return;
 
     const desktop = window.matchMedia(
       "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
@@ -28,18 +32,17 @@ export function HeroMedia() {
 
     function update() {
       cancelPending?.();
-      if (!eligible()) {
+      if (!eligible() || !readyForVideo) {
         setVideo("off");
         return;
       }
       if (!visible || document.hidden) {
         // Keep a mounted video buffered so scrolling back doesn't restart it.
-        setVideo((current) => current === "playing" ? "paused" : current);
+        setVideo((current) => (current === "playing" ? "paused" : current));
         return;
       }
       if (document.readyState !== "complete") return;
 
-      // Let the decoded poster paint before requesting the player and MP4.
       const frame = requestAnimationFrame(() => {
         const play = () => setVideo("playing");
         if (typeof window.requestIdleCallback === "function") {
@@ -57,7 +60,8 @@ export function HeroMedia() {
       visible = entries[entries.length - 1].isIntersecting;
       update();
     });
-    observer.observe(image.current);
+    observer.observe(container.current);
+    update();
     window.addEventListener("load", update);
     document.addEventListener("visibilitychange", update);
     desktop.addEventListener("change", update);
@@ -70,23 +74,13 @@ export function HeroMedia() {
       desktop.removeEventListener("change", update);
       connection?.removeEventListener("change", update);
     };
-  }, [poster]);
+  }, [readyForVideo]);
 
   return (
-    <>
-      <Image
-        ref={image}
-        src="/images/hero-poster.webp"
-        alt=""
-        fill
-        preload
-        sizes="(min-width: 768px) calc(100vw - 32px), calc(100vw - 24px)"
-        className="object-cover object-[center_45%]"
-        onLoad={(event) => setPoster(event.currentTarget.currentSrc)}
-      />
-      {poster && video !== "off" && (
-        <HeroVideo poster={poster} playing={video === "playing"} />
+    <div ref={container} className="absolute inset-0">
+      {video !== "off" && (
+        <HeroVideo playing={video === "playing"} onPlaying={onVideoPlaying} />
       )}
-    </>
+    </div>
   );
 }

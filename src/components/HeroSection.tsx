@@ -1,8 +1,6 @@
 import { MapPin, Calendar } from "lucide-react";
-import { HeroMedia } from "./HeroMedia";
+import { HeroStage } from "./HeroStage";
 import { RegisterButton } from "./RegisterButton";
-import { Spotlight } from "./ui/Spotlight";
-import StrokeText from "./ui/StrokeText";
 import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
@@ -14,46 +12,7 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80vh] md:min-h-[88vh] flex flex-col justify-center"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <HeroMedia />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 82% 14%, color-mix(in srgb, var(--brand-primary) 14%, transparent) 0%, transparent 43%), linear-gradient(125deg, rgba(251, 253, 251, 0.97) 0%, color-mix(in srgb, var(--brand-off-white) 88%, transparent) 48%, color-mix(in srgb, var(--brand-soft-mint) 62%, transparent) 100%)",
-          }}
-        />
-      </div>
-
-      <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
-        <div className="max-w-5xl">
-          <h1
-            id="hero-heading"
-            className="mb-6 text-center text-deep-green"
-          >
-            <StrokeText
-              text="Pedal against Drugs"
-              strokeColor="var(--brand-forest-green)"
-              fillColor="currentColor"
-              strokeStyle="solid"
-              strokeWidth={1.8}
-              drawDuration={1.4}
-              fillDelay={0.15}
-              stagger={0.04}
-              ease="power2.out"
-              trigger="mount"
-              initialSize={{ width: 879.56, height: 140.61 }}
-              fillMode="wipe"
-              wipeFrom="left"
-              fontSize={88}
-              fontWeight={800}
-              letterSpacing={-3}
-              hoverRedraw={true}
-            />
-          </h1>
-        </div>
+      <HeroStage>
         <div data-motion-reveal="stagger" className="max-w-5xl">
           <p
             className="mt-8 sm:mt-12 mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
@@ -97,7 +56,7 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-      </div>
+      </HeroStage>
     </section>
   );
 }
