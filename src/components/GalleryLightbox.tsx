@@ -69,7 +69,7 @@ export function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-transparent p-3 backdrop-blur-sm animate-in fade-in duration-300 sm:p-6 sm:backdrop-blur-xl lg:p-10"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-deep-green/92 p-3 animate-in fade-in duration-300 sm:p-6 lg:p-10"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}

@@ -1,163 +1,130 @@
 "use client";
 
-import React, {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import React, { memo, useEffect, useRef } from "react";
 import {
   CyclistSilhouette,
   THETA0,
+  type CyclistHandle,
 } from "@/components/preloader/CyclistSilhouette";
 
-const subscribeNoop = () => () => {};
-const getClientMounted = () => true;
-const getServerMounted = () => false;
-
-function getScrollMetrics() {
-  const scrollY =
-    window.scrollY ||
-    document.documentElement.scrollTop ||
-    document.body.scrollTop ||
-    0;
-
-  const docHeight = Math.max(
+function getMaxScroll() {
+  const height = Math.max(
     document.documentElement.scrollHeight,
     document.body.scrollHeight
   );
-  const maxScroll = Math.max(0, docHeight - window.innerHeight);
-  const progress =
-    maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-
-  return { scrollY, maxScroll, progress };
+  return Math.max(0, height - window.innerHeight);
 }
 
-export function ScrollCyclistProgress() {
-  const mounted = useSyncExternalStore(
-    subscribeNoop,
-    getClientMounted,
-    getServerMounted
-  );
-
-  const [progress, setProgress] = useState(0);
-  const [crankAngle, setCrankAngle] = useState(THETA0);
-  const [wheelAngle, setWheelAngle] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [viewportWidth, setViewportWidth] = useState(1200);
-
-  const targetRef = useRef({ progress: 0, scrollY: 0 });
-  const currentRef = useRef({ progress: 0, scrollY: 0 });
+export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const bikeRef = useRef<HTMLDivElement>(null);
+  const facingRef = useRef<HTMLDivElement>(null);
+  const riderRef = useRef<CyclistHandle>(null);
+  const progressRef = useRef(0);
 
   useEffect(() => {
+    const track = trackRef.current;
+    const fill = fillRef.current;
+    const bike = bikeRef.current;
+    const facing = facingRef.current;
+    if (!track || !fill || !bike || !facing) return;
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId: number | null = null;
-    let lastTime = performance.now();
+    let lastTime = 0;
+    let maxScroll = 0;
+    let targetY = window.scrollY;
+    let currentY = targetY;
+    let targetProgress = 0;
+    let direction = 1;
+    let previousPercent = -1;
+    let travel = 0;
 
-    const applyState = (p: number, y: number) => {
-      setProgress(p);
-      setCrankAngle(THETA0 + (y / 160) * Math.PI * 2);
-      setWheelAngle((y / 55) * Math.PI * 2);
+    const paint = () => {
+      const progress = progressRef.current;
+      const pct = Math.round(progress * 100);
+      fill.style.transform = `scaleX(${progress})`;
+      bike.style.transform = `translate3d(${progress * travel}px, 0, 0)`;
+      riderRef.current?.ride(
+        THETA0 + (currentY / 160) * Math.PI * 2,
+        (currentY / 55) * Math.PI * 2,
+        pct === 100 ? 18 : 0
+      );
+      if (pct !== previousPercent) {
+        track.setAttribute("aria-valuenow", String(pct));
+        track.setAttribute("aria-valuetext", `${pct}% through the page`);
+        previousPercent = pct;
+      }
     };
 
     const tick = (now: number) => {
       rafId = null;
-
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
-
-      const target = targetRef.current;
-      const current = currentRef.current;
-
-      if (motionQuery.matches) {
-        current.progress = target.progress;
-        current.scrollY = target.scrollY;
-        applyState(current.progress, current.scrollY);
-        return;
-      }
-
-      const alpha = 1 - Math.exp(-14 * dt);
-      const dp = target.progress - current.progress;
-      const ds = target.scrollY - current.scrollY;
-
-      if (Math.abs(dp) > 0.0001 || Math.abs(ds) > 0.05) {
-        current.progress += dp * alpha;
-        current.scrollY += ds * alpha;
-        applyState(current.progress, current.scrollY);
+      const dp = targetProgress - progressRef.current;
+      const ds = targetY - currentY;
+      if (!motionQuery.matches && (Math.abs(dp) > 0.0001 || Math.abs(ds) > 0.05)) {
+        const alpha = 1 - Math.exp(-14 * dt);
+        progressRef.current += dp * alpha;
+        currentY += ds * alpha;
         rafId = requestAnimationFrame(tick);
       } else {
-        current.progress = target.progress;
-        current.scrollY = target.scrollY;
-        applyState(current.progress, current.scrollY);
+        progressRef.current = targetProgress;
+        currentY = targetY;
       }
+      paint();
     };
 
     const syncFromScroll = () => {
-      const { scrollY, progress: nextProgress } = getScrollMetrics();
-
-      if (scrollY > targetRef.current.scrollY + 1) {
-        setDirection(1);
-      } else if (scrollY < targetRef.current.scrollY - 1) {
-        setDirection(-1);
+      const y = window.scrollY;
+      const delta = y - targetY;
+      if (Math.abs(delta) > 1 && Math.sign(delta) !== direction) {
+        direction = Math.sign(delta);
+        facing.style.transform = `scaleX(${direction})`;
       }
-
-      targetRef.current = { progress: nextProgress, scrollY };
-
-      if (motionQuery.matches) {
-        currentRef.current = { ...targetRef.current };
-        applyState(nextProgress, scrollY);
-        return;
-      }
-
+      targetY = y;
+      targetProgress = maxScroll > 0 ? Math.max(0, Math.min(1, y / maxScroll)) : 0;
       if (rafId === null) {
         lastTime = performance.now();
         rafId = requestAnimationFrame(tick);
       }
     };
 
-    const handleResize = () => {
-      setViewportWidth(window.innerWidth);
+    const measure = () => {
+      const nextMax = getMaxScroll();
+      // Scroll anchoring can move the page by exactly the navbar's height change.
+      // Keep the rider facing the user's direction through that adjustment.
+      if (window.scrollY > 0 && window.scrollY - targetY === nextMax - maxScroll) {
+        targetY = window.scrollY;
+      }
+      maxScroll = nextMax;
+      travel = Math.max(0, track.clientWidth - bike.offsetWidth - 2 * bike.offsetLeft);
       syncFromScroll();
     };
 
-    // Initialize immediately on mount
-    setViewportWidth(window.innerWidth);
-    const initial = getScrollMetrics();
-    targetRef.current = { progress: initial.progress, scrollY: initial.scrollY };
-    currentRef.current = { progress: initial.progress, scrollY: initial.scrollY };
-    applyState(initial.progress, initial.scrollY);
-
+    measure();
+    progressRef.current = targetProgress;
+    paint();
     window.addEventListener("scroll", syncFromScroll, { passive: true });
-    document.addEventListener("scroll", syncFromScroll, {
-      passive: true,
-      capture: true,
-    });
-    window.addEventListener("resize", handleResize, { passive: true });
-    window.addEventListener("pageshow", syncFromScroll);
+    window.addEventListener("resize", measure);
+    window.addEventListener("pageshow", measure);
     motionQuery.addEventListener("change", syncFromScroll);
-
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(syncFromScroll)
-        : null;
-    resizeObserver?.observe(document.documentElement);
-    resizeObserver?.observe(document.body);
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(document.body);
 
     return () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-      }
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", syncFromScroll);
-      document.removeEventListener("scroll", syncFromScroll, { capture: true });
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("pageshow", syncFromScroll);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("pageshow", measure);
       motionQuery.removeEventListener("change", syncFromScroll);
-      resizeObserver?.disconnect();
+      resizeObserver.disconnect();
     };
   }, []);
 
   const scrollToProgress = (nextProgress: number) => {
-    const { maxScroll } = getScrollMetrics();
+    const maxScroll = getMaxScroll();
     const clamped = Math.max(0, Math.min(1, nextProgress));
     window.scrollTo({
       top: clamped * maxScroll,
@@ -174,6 +141,7 @@ export function ScrollCyclistProgress() {
   };
 
   const handleTrackKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const progress = progressRef.current;
     const step = event.shiftKey ? 0.1 : 0.02;
     let nextProgress: number;
 
@@ -206,16 +174,6 @@ export function ScrollCyclistProgress() {
     scrollToProgress(nextProgress);
   };
 
-  if (!mounted) {
-    return null;
-  }
-
-  const bikeWidth = viewportWidth < 640 ? 26 : 32;
-  const padding = viewportWidth < 640 ? 6 : 12;
-  const usableWidth = Math.max(0, viewportWidth - bikeWidth - padding * 2);
-  const bikeX = padding + progress * usableWidth;
-  const pct = Math.round(progress * 100);
-
   return (
     <aside
       aria-label="Page scroll progress"
@@ -223,25 +181,20 @@ export function ScrollCyclistProgress() {
     >
       {/* Cyclist silhouette riding on top of the progress bar */}
       <div
-        className="pointer-events-none absolute bottom-[3px] left-0 will-change-transform"
-        style={{
-          transform: `translate3d(${bikeX}px, 0, 0)`,
-        }}
+        ref={bikeRef}
+        className="pointer-events-none absolute bottom-[3px] left-[6px] w-[26px] sm:left-[12px] sm:w-[32px] will-change-transform"
       >
         <div
+          ref={facingRef}
           style={{
-            width: `${bikeWidth}px`,
-            transform: `scaleX(${direction})`,
             filter:
               "drop-shadow(0 0 1.2px color-mix(in srgb, var(--brand-white) 90%, transparent)) drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-deep-green) 40%, transparent))",
           }}
-          className="relative transition-transform duration-150"
+          className="relative motion-safe:transition-transform motion-safe:duration-150"
         >
           <CyclistSilhouette
-            t={5.0}
-            crank={crankAngle}
-            wheel={wheelAngle}
-            wheelieAngle={pct >= 99.5 ? 18 : 0}
+            t={5}
+            rideRef={riderRef}
             className="w-full block"
           />
         </div>
@@ -249,12 +202,13 @@ export function ScrollCyclistProgress() {
 
       {/* Bottom progress track */}
       <div
+        ref={trackRef}
         role="slider"
         tabIndex={0}
-        aria-valuenow={pct}
+        aria-valuenow={0}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuetext={`${pct}% through the page`}
+        aria-valuetext="0% through the page"
         aria-orientation="horizontal"
         aria-label="Page scroll position. Use arrow keys to navigate."
         onClick={handleTrackClick}
@@ -264,16 +218,15 @@ export function ScrollCyclistProgress() {
       >
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[3.5px] bg-deep-green/15 backdrop-blur-sm"
+          className="absolute inset-x-0 bottom-0 h-[3.5px] bg-deep-green/15"
         >
           <div
+            ref={fillRef}
             className="h-full w-full origin-left bg-gradient-to-r from-forest-green via-primary to-forest-green will-change-transform"
-            style={{
-              transform: `scaleX(${progress})`,
-            }}
+            style={{ transform: "scaleX(0)" }}
           />
         </div>
       </div>
     </aside>
   );
-}
+});

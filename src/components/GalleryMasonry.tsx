@@ -26,6 +26,7 @@ export function GalleryMasonry() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
+  const [colCount, setColCount] = useState<number>(2);
   const [scrollAnimationAllowed, setScrollAnimationAllowed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -33,13 +34,24 @@ export function GalleryMasonry() {
     const mediaQuery = window.matchMedia(
       "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
     );
+    const lgQuery = window.matchMedia("(min-width: 1024px)");
+    const xlQuery = window.matchMedia("(min-width: 1280px)");
+
     const updateAnimationPreference = () =>
       setScrollAnimationAllowed(mediaQuery.matches);
+    const updateColCount = () =>
+      setColCount(xlQuery.matches ? 4 : lgQuery.matches ? 3 : 2);
 
     updateAnimationPreference();
+    updateColCount();
     mediaQuery.addEventListener("change", updateAnimationPreference);
-    return () =>
+    lgQuery.addEventListener("change", updateColCount);
+    xlQuery.addEventListener("change", updateColCount);
+    return () => {
       mediaQuery.removeEventListener("change", updateAnimationPreference);
+      lgQuery.removeEventListener("change", updateColCount);
+      xlQuery.removeEventListener("change", updateColCount);
+    };
   }, []);
 
   // Filtered photos based on active category
@@ -52,6 +64,15 @@ export function GalleryMasonry() {
   const displayedPhotos = useMemo(() => {
     return filteredPhotos.slice(0, visibleCount);
   }, [filteredPhotos, visibleCount]);
+
+  // Fixed column buckets so Load More appends without rebalancing existing columns.
+  const photoColumns = useMemo(() => {
+    const buckets: GalleryPhoto[][] = Array.from({ length: colCount }, () => []);
+    displayedPhotos.forEach((photo, index) => {
+      buckets[index % colCount].push(photo);
+    });
+    return buckets;
+  }, [displayedPhotos, colCount]);
 
   const hasMore = visibleCount < filteredPhotos.length;
   const remainingCount = Math.max(0, filteredPhotos.length - visibleCount);
@@ -130,23 +151,19 @@ export function GalleryMasonry() {
           return (a.offsetTop - b.offsetTop) * dirMult || a.offsetLeft - b.offsetLeft;
         });
 
-        const width = window.innerWidth;
-        const cols = width < 1024 ? 2 : width < 1280 ? 3 : 4;
+        const cols = colCount;
         const spread =
           cols === 4 ? [-70, -25, 25, 70] : cols === 3 ? [-45, 0, 45] : [-30, 30];
-        const baseY = width < 1024 ? 120 : 180;
+        const baseY = cols === 2 ? 120 : 180;
 
         enteringWrappers.forEach((wrapper, index) => {
           visibleWrappers.add(wrapper);
           const card = wrapper.querySelector<HTMLElement>(".gallery-slot-card");
           if (!card) return;
 
-          const rect = wrapper.getBoundingClientRect();
-          const gridRect = gridEl.getBoundingClientRect();
-          const relX = rect.left - gridRect.left;
           const colIdx = Math.max(
             0,
-            Math.min(cols - 1, Math.floor((relX / (gridRect.width || 1)) * cols))
+            Math.min(cols - 1, Number(wrapper.dataset.colIdx) || 0)
           );
 
           const xSpread = spread[colIdx] || 0;
@@ -175,13 +192,22 @@ export function GalleryMasonry() {
       }
     );
 
+    const onAnimationEnd = (e: AnimationEvent) => {
+      const target = e.target;
+      if (target instanceof HTMLElement && target.classList.contains("gallery-slot-card")) {
+        target.classList.remove("slot-entering-down", "slot-entering-up");
+      }
+    };
+    gridEl.addEventListener("animationend", onAnimationEnd);
+
     allWrappers.forEach((wrapper) => observer.observe(wrapper));
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      gridEl.removeEventListener("animationend", onAnimationEnd);
       observer.disconnect();
     };
-  }, [displayedPhotos, scrollAnimationAllowed]);
+  }, [displayedPhotos, scrollAnimationAllowed, colCount]);
 
   return (
     <section
@@ -259,48 +285,51 @@ export function GalleryMasonry() {
       */}
       <div
         ref={gridRef}
-        className="columns-2 gap-3 sm:gap-4 lg:columns-3 lg:gap-5 xl:columns-4 [column-fill:_balance]"
+        className="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4"
       >
-        {displayedPhotos.map((photo) => {
-          return (
-            <div
-              key={photo.id}
-              data-slot-wrapper="true"
-              className="gallery-slot-wrapper relative mb-3 break-inside-avoid sm:mb-5"
-            >
-              <button
-                type="button"
-                aria-label={`Open ${photo.title} photo`}
-                data-cursor-label="View"
-                onClick={() => setSelectedPhoto(photo)}
-                className={cn(
-                  "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
-                  "select-none"
-                )}
+        {photoColumns.map((column, colIdx) => (
+          <div key={colIdx} className="flex flex-col gap-3 sm:gap-5">
+            {column.map((photo) => (
+              <div
+                key={photo.id}
+                data-slot-wrapper="true"
+                data-col-idx={colIdx}
+                className="gallery-slot-wrapper relative"
               >
-                {/* Image Frame with intrinsic varying aspect ratio */}
-                <div className={cn("relative w-full min-h-[180px] overflow-hidden", photo.aspectRatio)}>
-                  <Image
-                    src={photo.imageUrl}
-                    alt={photo.subtitle}
-                    fill
-                    sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
-                    loading="lazy"
-                    quality={65}
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
-                    style={{ objectPosition: photo.objectPosition }}
-                  />
+                <button
+                  type="button"
+                  aria-label={`Open ${photo.title} photo`}
+                  data-cursor-label="View"
+                  onClick={() => setSelectedPhoto(photo)}
+                  className={cn(
+                    "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
+                    "select-none"
+                  )}
+                >
+                  {/* Image Frame with intrinsic varying aspect ratio */}
+                  <div className={cn("relative w-full min-h-[180px] overflow-hidden", photo.aspectRatio)}>
+                    <Image
+                      src={photo.imageUrl}
+                      alt={photo.subtitle}
+                      fill
+                      sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
+                      loading="lazy"
+                      quality={65}
+                      className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+                      style={{ objectPosition: photo.objectPosition }}
+                    />
 
-                  {/* Shining light sweep on hover */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
-                  />
-                </div>
-              </button>
-            </div>
-          );
-        })}
+                    {/* Shining light sweep on hover */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
+                    />
+                  </div>
+                </button>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
 
       {/* Progressive Load More Controls */}

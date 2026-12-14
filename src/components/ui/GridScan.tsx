@@ -6,6 +6,7 @@ import "./GridScan.css";
 
 const MAX_PINGS = 4;
 const PING_LIFE = 2.4;
+const IDLE_FRAME_MS = 1000 / 30;
 const INTRO_SECONDS = 2.2;
 const EYE_DISTANCE = 1.25;
 const FACE_API_URL =
@@ -627,7 +628,9 @@ export const GridScan = ({
     let introClock = settingsRef.current.intro && !reduce ? 0 : 1;
     let raf = 0;
     let last = 0;
-    let visible = true;
+    let visible = false;
+    let pointerMoved = false;
+    let nextIdleFrame = 0;
     let leaveTimer = 0;
 
     const roomSize = () => {
@@ -831,7 +834,9 @@ export const GridScan = ({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.ratio = s.dpr
+        ? Math.min(s.dpr, 2)
+        : Math.min(window.devicePixelRatio || 1, 1);
       const aspect = view.width / view.height;
       const baseEyeDistance =
         EYE_DISTANCE * (aspect < 1 ? Math.max(0.72, Math.sqrt(aspect)) : 1);
@@ -879,13 +884,24 @@ export const GridScan = ({
         0
       );
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      draw();
+      nextIdleFrame = 0;
       wake();
     };
 
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      const interacting = pointerMoved || pings.length > 0;
+      pointerMoved = false;
+      if (!interacting && now + 0.5 < nextIdleFrame) {
+        wake();
+        return;
+      }
+      // Keep the idle cadence aligned across refresh rates without replaying missed frames.
+      if (interacting || now - nextIdleFrame >= IDLE_FRAME_MS)
+        nextIdleFrame = now + IDLE_FRAME_MS;
+      else nextIdleFrame += IDLE_FRAME_MS;
+
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
@@ -961,6 +977,7 @@ export const GridScan = ({
       if (event.pointerType === "touch") return;
       const s = settingsRef.current;
       const { u, v, inside } = locate(event);
+      pointerMoved = inside && s.interactive && !reduce;
       pointer.x = u;
       pointer.y = v;
       const was = pointer.inside;
@@ -1036,19 +1053,22 @@ export const GridScan = ({
 
     const onVisibility = () => {
       last = 0;
+      nextIdleFrame = 0;
+      if (!visible || document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
       wake();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver((entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
-      if (visible) {
-        last = 0;
-        wake();
-      }
+      visible = entries[entries.length - 1].isIntersecting;
+      onVisibility();
     });
-    intersection.observe(container);
+    intersection.observe(canvas);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("deviceorientation", onOrientation);

@@ -331,9 +331,12 @@ const TargetCursor = ({
           0.01 ||
         Math.abs(goalX - centerX.x) + Math.abs(goalY - centerY.x) > 0.05 ||
         Math.abs(lock.v) + Math.abs(press.v) + Math.abs(presence.v) > 0.001;
-      if (!resting && (spinning || moving || locked))
+      if (!resting && (spinning || moving || locked)) {
         raf = requestAnimationFrame(frame);
-      else last = 0;
+      } else {
+        raf = 0;
+        last = 0;
+      }
     };
 
     const wake = () => {
@@ -358,13 +361,16 @@ const TargetCursor = ({
       if (event.pointerType && event.pointerType !== "mouse") return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      const inside = insideScope(pointer.x, pointer.y, event.target);
-      if (inside !== pointer.inside) {
+      const inside = insideScope(pointer.x, pointer.y);
+      const wasInside = pointer.inside;
+      if (inside !== wasInside) {
         pointer.inside = inside;
         hideCursor();
       }
       lockOn(inside ? findTarget(pointer.x, pointer.y, event.target) : null);
-      wake();
+      if (inside || wasInside || lock.x > 0.002 || presence.x > 0.002) {
+        wake();
+      }
     };
 
     const onPointerDown = (event: PointerEvent) => {

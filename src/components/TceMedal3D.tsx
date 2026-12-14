@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+const ART_SIZE = 2048;
+const TEXTURE_SIZE = 1024;
+
 export function TceMedal3D({ active = true }: { active?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(active);
@@ -17,7 +20,13 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     cam.position.set(0, 0, 9.6);
 
-    const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let ren: THREE.WebGLRenderer;
+    try {
+      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // KitItemViewer keeps the static medal visible without WebGL.
+      return;
+    }
     const pixelRatioLimit = window.innerWidth < 640 ? 1.25 : 1.5;
     ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
     ren.outputColorSpace = THREE.SRGBColorSpace;
@@ -54,7 +63,10 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     et.colorSpace = THREE.SRGBColorSpace;
     et.mapping = THREE.EquirectangularReflectionMapping;
     const pm = new THREE.PMREMGenerator(ren);
-    const env = pm.fromEquirectangular(et).texture;
+    const environment = pm.fromEquirectangular(et);
+    const env = environment.texture;
+    et.dispose();
+    pm.dispose();
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.25));
     const k = new THREE.DirectionalLight(0xfff0d8, 0.9);
@@ -66,8 +78,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     const R = 2;
     const T = 0.2;
     const goldC = 0xf0b81c;
-    const S = 2048;
-    const C = 1024;
+    const C = ART_SIZE / 2;
     const FONT = '900 {S}px "Arial Black",Impact,"Helvetica Neue",Arial,sans-serif';
 
     const emblemImg = new Image();
@@ -76,22 +87,25 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
 
     function art(side: "f" | "b", mode: "c" | "h") {
       const cv = document.createElement("canvas");
-      cv.width = cv.height = S;
+      cv.width = cv.height = TEXTURE_SIZE;
       const ctx = cv.getContext("2d")!;
+      // Keep the original artwork coordinates independent of texture resolution.
+      const scale = TEXTURE_SIZE / ART_SIZE;
+      ctx.scale(scale, scale);
       const tex = new THREE.CanvasTexture(cv);
-      tex.anisotropy = 8;
+      tex.anisotropy = 4;
       const H = mode === "h";
       const bg = H ? "#303030" : "#d3a01c";
       const fg = H ? "#ffffff" : "#f9d257";
       if (!H) tex.colorSpace = THREE.SRGBColorSpace;
       ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, S, S);
+      ctx.fillRect(0, 0, ART_SIZE, ART_SIZE);
       ctx.fillStyle = fg;
       ctx.strokeStyle = fg;
       ctx.lineJoin = "round";
       if (H) {
         ctx.shadowColor = fg;
-        ctx.shadowBlur = 4;
+        ctx.shadowBlur = 4 * scale;
       }
       const font = (n: number) => FONT.replace("{S}", String(n));
 
@@ -344,15 +358,15 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
           : [object.material];
         materials.forEach((material) => {
           Object.values(material).forEach((value) => {
-            if (value instanceof THREE.Texture) textures.add(value);
+            if (value instanceof THREE.Texture && value !== env) textures.add(value);
           });
           material.dispose();
         });
       });
       textures.forEach((texture) => texture.dispose());
-      et.dispose();
+      environment.dispose();
       ren.dispose();
-      pm.dispose();
+      ren.forceContextLoss();
       if (ren.domElement.parentNode === box) {
         box.removeChild(ren.domElement);
       }

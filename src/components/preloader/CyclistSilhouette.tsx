@@ -92,24 +92,29 @@ function keyHand(t: number): V {
 export const HELMET_ON = 3.0;
 export const RIDE_START = 4.8;
 
-function pose(t: number, crank: number) {
-  const hand = keyHand(t);
-  const elbow = ik(SHOULDER, hand, ARM_HALF, ARM_HALF, 1);
-
+function pedalPose(crank: number) {
   const pedalNear: V = { x: BB.x + CRANK * Math.cos(crank), y: BB.y + CRANK * Math.sin(crank) };
   const pedalFar: V = { x: BB.x - CRANK * Math.cos(crank), y: BB.y - CRANK * Math.sin(crank) };
   const ankleNear: V = { x: pedalNear.x + PEDAL_TO_ANKLE.x, y: pedalNear.y + PEDAL_TO_ANKLE.y };
   const ankleFar: V = { x: pedalFar.x + PEDAL_TO_ANKLE.x, y: pedalFar.y + PEDAL_TO_ANKLE.y };
 
   return {
-    hand,
-    elbow,
     pedalNear,
     pedalFar,
     ankleNear,
     ankleFar,
     kneeNear: ik(HIP, ankleNear, THIGH, SHIN, -1),
     kneeFar: ik(HIP, ankleFar, THIGH, SHIN, -1),
+  };
+}
+
+function pose(t: number, crank: number) {
+  const hand = keyHand(t);
+  const elbow = ik(SHOULDER, hand, ARM_HALF, ARM_HALF, 1);
+  return {
+    ...pedalPose(crank),
+    hand,
+    elbow,
     helmetShift:
       t < HELMET_ON
         ? { x: hand.x - HELMET_GRIP.x, y: hand.y - HELMET_GRIP.y }
@@ -117,45 +122,74 @@ function pose(t: number, crank: number) {
   };
 }
 
-function Leg({ knee, ankle }: { knee: V; ankle: V }) {
-  const thighAng = deg(Math.atan2(knee.y - HIP.y, knee.x - HIP.x));
-  const shinAng = deg(Math.atan2(ankle.y - knee.y, ankle.x - knee.x));
-  return (
-    <g>
-      <g transform={`translate(${HIP.x} ${HIP.y}) rotate(${thighAng})`}>
-        <path d={THIGH_D} fill={INK} />
-        <line x1="122" y1="-28" x2="122" y2="26" stroke="var(--brand-white)" strokeWidth="3.5" />
-      </g>
-      <path d={SHIN_D} fill={INK} transform={`translate(${r(knee.x)} ${r(knee.y)}) rotate(${shinAng})`} />
-      <path d={SHOE_D} fill={INK} transform={`translate(${r(ankle.x)} ${r(ankle.y)})`} />
-    </g>
-  );
+function useLegRefs() {
+  return {
+    thigh: React.useRef<SVGGElement>(null),
+    shin: React.useRef<SVGPathElement>(null),
+    shoe: React.useRef<SVGPathElement>(null),
+    arm: React.useRef<SVGLineElement>(null),
+    pedal: React.useRef<SVGRectElement>(null),
+  };
 }
 
-function Pedal({ at }: { at: V }) {
-  const atX = r(at.x);
-  const atY = r(at.y);
+type LegRefs = ReturnType<typeof useLegRefs>;
+
+function legTransforms(knee: V, ankle: V, pedal: V, angle: number) {
+  const thighAng = deg(Math.atan2(knee.y - HIP.y, knee.x - HIP.x));
+  const shinAng = deg(Math.atan2(ankle.y - knee.y, ankle.x - knee.x));
+  return {
+    thigh: `translate(${HIP.x} ${HIP.y}) rotate(${thighAng})`,
+    shin: `translate(${r(knee.x)} ${r(knee.y)}) rotate(${shinAng})`,
+    shoe: `translate(${r(ankle.x)} ${r(ankle.y)})`,
+    arm: `rotate(${angle} ${BB.x} ${BB.y})`,
+    pedal: `translate(${r(pedal.x)} ${r(pedal.y)})`,
+  };
+}
+
+type LegTransforms = ReturnType<typeof legTransforms>;
+
+function moveLeg(refs: LegRefs, transforms: LegTransforms) {
+  for (const key of Object.keys(transforms) as (keyof LegTransforms)[]) {
+    refs[key].current?.setAttribute("transform", transforms[key]);
+  }
+}
+
+function Leg({ parts, pose }: { parts: LegRefs; pose: LegTransforms }) {
+  const { arm, pedal, thigh, shin, shoe } = parts;
   return (
     <g>
       <line
+        ref={arm}
+        transform={pose.arm}
         x1={BB.x}
         y1={BB.y}
-        x2={atX}
-        y2={atY}
+        x2={BB.x + CRANK}
+        y2={BB.y}
         stroke={INK}
         strokeWidth="13"
         strokeLinecap="round"
       />
-      <rect x={r(atX - 20)} y={r(atY - 4)} width="40" height="9" rx="4" fill={INK} />
+      <rect ref={pedal} transform={pose.pedal} x="-20" y="-4" width="40" height="9" rx="4" fill={INK} />
+      <g ref={thigh} transform={pose.thigh}>
+        <path d={THIGH_D} fill={INK} />
+        <line x1="122" y1="-28" x2="122" y2="26" stroke="var(--brand-white)" strokeWidth="3.5" />
+      </g>
+      <path ref={shin} d={SHIN_D} fill={INK} transform={pose.shin} />
+      <path ref={shoe} d={SHOE_D} fill={INK} transform={pose.shoe} />
     </g>
   );
 }
 
-function Wheel({ c, rot, hub }: { c: V; rot: number; hub: number }) {
+function Wheel({ c, rot, hub, spokes }: {
+  c: V;
+  rot: number;
+  hub: number;
+  spokes: React.Ref<SVGGElement>;
+}) {
   return (
     <g>
       <circle cx={c.x} cy={c.y} r={TIRE_R} fill="none" stroke={INK} strokeWidth="22" />
-      <g transform={`rotate(${rot} ${c.x} ${c.y})`} fill={INK}>
+      <g ref={spokes} transform={`rotate(${rot} ${c.x} ${c.y})`} fill={INK}>
         {Array.from({ length: 24 }, (_, i) => {
           const a = (i / 24) * Math.PI * 2;
           const p = (r: number, o: number) =>
@@ -173,7 +207,12 @@ function Wheel({ c, rot, hub }: { c: V; rot: number; hub: number }) {
   );
 }
 
+export interface CyclistHandle {
+  ride(crank: number, wheel: number, wheelieAngle: number): void;
+}
+
 export interface CyclistSilhouetteProps {
+  rideRef?: React.Ref<CyclistHandle>;
   t?: number;
   crank?: number;
   wheel?: number;
@@ -235,6 +274,7 @@ function HumanArm({
 }
 
 export function CyclistSilhouette({
+  rideRef,
   t = 0,
   crank = THETA0,
   wheel = 0,
@@ -246,6 +286,33 @@ export function CyclistSilhouette({
   className = "",
 }: CyclistSilhouetteProps) {
   const p = useMemo(() => pose(t, crank), [t, crank]);
+  const rear = React.useRef<SVGGElement>(null);
+  const front = React.useRef<SVGGElement>(null);
+  const chainring = React.useRef<SVGGElement>(null);
+  const rider = React.useRef<SVGGElement>(null);
+  const pivot = React.useRef<SVGGElement>(null);
+  const near = useLegRefs();
+  const far = useLegRefs();
+
+  React.useImperativeHandle(rideRef, () => ({
+    ride(crank, wheel, wheelieAngle) {
+      const p = pedalPose(crank);
+      const angle = deg(crank);
+      const spin = deg(wheel);
+      rear.current?.setAttribute("transform", `rotate(${spin} ${REAR.x} ${REAR.y})`);
+      front.current?.setAttribute("transform", `rotate(${spin} ${FRONT.x} ${FRONT.y})`);
+      chainring.current?.setAttribute("transform", `rotate(${angle} ${BB.x} ${BB.y})`);
+      moveLeg(near, legTransforms(p.kneeNear, p.ankleNear, p.pedalNear, angle));
+      moveLeg(far, legTransforms(p.kneeFar, p.ankleFar, p.pedalFar, angle + 180));
+      const bob = t >= RIDE_START ? r(Math.sin(crank * 2) * 1.2) : 0;
+      rider.current?.setAttribute("transform", `translate(0 ${bob})`);
+      if (wheelieAngle) {
+        pivot.current?.setAttribute("transform", `rotate(${-wheelieAngle} ${REAR.x} ${REAR.y})`);
+      } else {
+        pivot.current?.removeAttribute("transform");
+      }
+    },
+  }));
 
   const wheelDeg = deg(wheel);
   const crankDeg = deg(crank);
@@ -271,12 +338,12 @@ export function CyclistSilhouette({
         aria-label="Realistic cyclist silhouette"
       >
         {/* WHEELIE WRAPPER: pivots bike & rider around rear axle */}
-        <g transform={wheelieTransform}>
+        <g ref={pivot} transform={wheelieTransform}>
           {/* Note: Road and speed lines have been removed per requirements */}
 
           {/* wheels */}
-          <Wheel c={REAR} rot={wheelDeg} hub={20} />
-          <Wheel c={FRONT} rot={wheelDeg} hub={11} />
+          <Wheel c={REAR} rot={wheelDeg} hub={20} spokes={rear} />
+          <Wheel c={FRONT} rot={wheelDeg} hub={11} spokes={front} />
 
           {/* frame */}
           <g stroke={INK} strokeLinecap="round" fill="none">
@@ -304,7 +371,7 @@ export function CyclistSilhouette({
           <line x1="342" y1="576" x2="482" y2="579" stroke={INK} strokeWidth="2.5" />
 
           {/* chainring */}
-          <g transform={`rotate(${crankDeg} ${BB.x} ${BB.y})`}>
+          <g ref={chainring} transform={`rotate(${crankDeg} ${BB.x} ${BB.y})`}>
             <circle cx={BB.x} cy={BB.y} r="40" fill={INK} />
             {[6.5, 7, 8.5, 10.5, 11.5].map((r, i) => {
               const a = (i / 5) * Math.PI * 2;
@@ -321,11 +388,10 @@ export function CyclistSilhouette({
           </g>
 
           {/* far side: crank + leg */}
-          <Pedal at={p.pedalFar} />
-          <Leg knee={p.kneeFar} ankle={p.ankleFar} />
+          <Leg parts={far} pose={legTransforms(p.kneeFar, p.ankleFar, p.pedalFar, crankDeg + 180)} />
 
           {/* upper body traced from reference photograph */}
-          <g transform={`translate(0 ${bob})`}>
+          <g ref={rider} transform={`translate(0 ${bob})`}>
             {/* head under the helmet */}
             <path d="M652,108 C660,92 652,64 622,57 C596,52 574,76 578,108 Z" fill={INK} />
             <circle cx="474" cy="246" r="30" fill={INK} />
@@ -341,8 +407,7 @@ export function CyclistSilhouette({
             )}
 
             {/* near leg + crank */}
-            <Pedal at={p.pedalNear} />
-            <Leg knee={p.kneeNear} ankle={p.ankleNear} />
+            <Leg parts={near} pose={legTransforms(p.kneeNear, p.ankleNear, p.pedalNear, crankDeg)} />
 
             {/* near arm */}
             <HumanArm shoulder={SHOULDER} elbow={p.elbow} hand={p.hand} />

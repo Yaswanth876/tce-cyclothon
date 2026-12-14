@@ -1,7 +1,5 @@
-"use client";
-
-import { useCallback, useRef, useState } from "react";
 import { MapPin, Calendar } from "lucide-react";
+import { HeroMedia } from "./HeroMedia";
 import { RegisterButton } from "./RegisterButton";
 import { Spotlight } from "./ui/Spotlight";
 import StrokeText from "./ui/StrokeText";
@@ -9,15 +7,6 @@ import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
   const { event } = eventConfig;
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoVisible, setVideoVisible] = useState(false);
-  const startVideo = useCallback(() => {
-    const video = videoRef.current;
-    if (video?.paused) {
-      // Reveal the first frame even if the browser blocks playback.
-      void video.play().catch(() => setVideoVisible(true));
-    }
-  }, []);
 
   return (
     <section
@@ -25,23 +14,8 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80vh] md:min-h-[88vh] flex flex-col justify-center"
     >
-      <div
-        className={`pointer-events-none absolute inset-0 motion-safe:transition-opacity motion-safe:duration-[1200ms] motion-safe:ease-in-out ${
-          videoVisible ? "opacity-100" : "opacity-0"
-        }`}
-        aria-hidden="true"
-      >
-        <video
-          src="https://res.cloudinary.com/iogt2eaj/video/upload/v1797053202/hero_loop.mp4"
-          ref={videoRef}
-          onPlaying={() => setVideoVisible(true)}
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="h-full w-full object-cover object-[center_45%]"
-        />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <HeroMedia />
         <div
           className="absolute inset-0"
           style={{
@@ -54,10 +28,9 @@ export function HeroSection() {
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
-        <div data-motion-reveal="stagger" className="max-w-5xl">
+        <div className="max-w-5xl">
           <h1
             id="hero-heading"
-            aria-label="Pedal against Drugs"
             className="mb-6 text-center text-deep-green"
           >
             <StrokeText
@@ -71,7 +44,7 @@ export function HeroSection() {
               stagger={0.04}
               ease="power2.out"
               trigger="mount"
-              onInitialComplete={startVideo}
+              initialSize={{ width: 879.56, height: 140.61 }}
               fillMode="wipe"
               wipeFrom="left"
               fontSize={88}
@@ -80,7 +53,8 @@ export function HeroSection() {
               hoverRedraw={true}
             />
           </h1>
-
+        </div>
+        <div data-motion-reveal="stagger" className="max-w-5xl">
           <p
             className="mt-8 sm:mt-12 mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >

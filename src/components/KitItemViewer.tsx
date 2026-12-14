@@ -1,11 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import type { KitItem } from "@/data/eventConfig";
 import { Medal, FileCheck, type LucideIcon } from "lucide-react";
-import { CertificatePreview } from "./CertificatePreview";
-import { TceMedal3D } from "./TceMedal3D";
+
+const TceMedal3D = dynamic(
+  () => import("./TceMedal3D").then((mod) => mod.TceMedal3D),
+  { ssr: false }
+);
+const CertificatePreview = dynamic(
+  () => import("./CertificatePreview").then((mod) => mod.CertificatePreview),
+  { ssr: false }
+);
+
+const DISPOSE_DELAY_MS = 5000;
 
 const KIT_ICONS: Record<string, LucideIcon> = {
   medal: Medal,
@@ -29,23 +40,48 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
     if (!preview) return;
 
     if (!("IntersectionObserver" in window)) {
-      const fallbackFrame = requestAnimationFrame(() => {
-        setPreviewInRange(true);
-        setHasEnteredPreview(true);
-      });
+      // Keep the static medal and allow an explicitly selected certificate.
+      const fallbackFrame = requestAnimationFrame(() => setPreviewInRange(true));
       return () => cancelAnimationFrame(fallbackFrame);
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setPreviewInRange(entry.isIntersecting);
-        if (entry.isIntersecting) setHasEnteredPreview(true);
-      },
-      { rootMargin: "180px 0px" }
+    const desktop = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
     );
+    const { connection } = navigator as Navigator & {
+      connection?: EventTarget & { saveData?: boolean };
+    };
+    let inRange = false;
+    let disposeTimer: number | undefined;
 
+    function updateMedal() {
+      window.clearTimeout(disposeTimer);
+      if (!desktop.matches || connection?.saveData) {
+        setHasEnteredPreview(false);
+      } else if (inRange) {
+        setHasEnteredPreview(true);
+      } else {
+        // Pause immediately, but keep resources for quick scroll reversals.
+        disposeTimer = window.setTimeout(() => setHasEnteredPreview(false), DISPOSE_DELAY_MS);
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const next = entries[entries.length - 1].isIntersecting;
+      if (next === inRange) return;
+      inRange = next;
+      setPreviewInRange(inRange);
+      updateMedal();
+    }, { rootMargin: "300px" });
     observer.observe(preview);
-    return () => observer.disconnect();
+    desktop.addEventListener("change", updateMedal);
+    connection?.addEventListener("change", updateMedal);
+    return () => {
+      window.clearTimeout(disposeTimer);
+      observer.disconnect();
+      desktop.removeEventListener("change", updateMedal);
+      connection?.removeEventListener("change", updateMedal);
+    };
   }, []);
 
   return (
@@ -54,8 +90,16 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
       <div className="min-w-0">
         <div ref={previewRef} className="h-72 w-full md:h-96">
           {selected?.id === "medal" ? (
-            <div key="medal" className="kit-preview-enter w-full h-full relative z-10">
-              <TceMedal3D active={previewInRange} />
+            <div key="medal" className="kit-preview-enter relative z-10 h-full w-full has-[canvas]:[&>img]:hidden">
+              <Image
+                src={selected.imageUrl}
+                alt={selected.name}
+                width={576}
+                height={576}
+                sizes="(min-width: 768px) 384px, 288px"
+                className="absolute inset-0 mx-auto h-full w-auto max-w-full object-contain"
+              />
+              {hasEnteredPreview && <TceMedal3D active={previewInRange} />}
             </div>
           ) : selected?.id === "ecert" && previewInRange ? (
             <div key="ecert" className="kit-preview-enter w-full h-full relative z-10">

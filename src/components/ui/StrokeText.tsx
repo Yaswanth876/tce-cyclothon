@@ -23,6 +23,8 @@ interface Box {
 
 export interface StrokeTextProps {
   text?: string;
+  /** Padded SVG dimensions at the configured font size, to reserve space before hydration. */
+  initialSize?: Pick<Box, "width" | "height">;
   strokeColor?: string;
   fillColor?: string | null;
   strokeWidth?: number;
@@ -80,6 +82,7 @@ const getDashPattern = (
 
 const StrokeText = ({
   text = DEFAULT_TEXT,
+  initialSize,
   strokeColor = "#A78BFA",
   fillColor = "currentColor",
   strokeWidth = 1.4,
@@ -443,18 +446,43 @@ const StrokeText = ({
       style={
         {
           ...style,
+          ...(initialSize && {
+            position: "relative",
+            containerType: "inline-size",
+            maxWidth: initialSize.width,
+            marginInline: "auto",
+            aspectRatio: `${initialSize.width} / ${initialSize.height}`,
+          }),
           "--stroke-text-width": `${box ? box.width : 600}px`,
         } as CSSProperties
       }
-      role="img"
-      aria-label={String(text ?? "")}
+      role={initialSize ? undefined : "img"}
+      aria-label={initialSize ? undefined : String(text ?? "")}
     >
+      {initialSize && (
+        <span
+          className="absolute inset-0 grid place-items-center whitespace-nowrap"
+          style={{
+            fontFamily,
+            fontWeight,
+            fontSize: `${(fontSize / initialSize.width) * 100}cqw`,
+            letterSpacing: `${letterSpacing / fontSize}em`,
+            lineHeight: 1,
+            color: fillColor ?? "currentColor",
+          }}
+        >
+          {text}
+        </span>
+      )}
       <svg
         className="stroke-text__svg"
         viewBox={viewBox}
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
-        style={box ? undefined : { visibility: "hidden" }}
+        style={{
+          ...(initialSize && { position: "absolute", inset: 0, height: "100%" }),
+          visibility: box ? undefined : "hidden",
+        }}
       >
         <defs>
           {fillMode === "wipe" && wipeStart && (
