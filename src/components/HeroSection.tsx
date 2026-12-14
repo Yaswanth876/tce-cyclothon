@@ -1,3 +1,6 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
 import { MapPin, Calendar } from "lucide-react";
 import { RegisterButton } from "./RegisterButton";
 import { Spotlight } from "./ui/Spotlight";
@@ -6,6 +9,15 @@ import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
   const { event } = eventConfig;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+  const startVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (video?.paused) {
+      // Reveal the first frame even if the browser blocks playback.
+      void video.play().catch(() => setVideoVisible(true));
+    }
+  }, []);
 
   return (
     <section
@@ -14,18 +26,21 @@ export function HeroSection() {
       className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80vh] md:min-h-[88vh] flex flex-col justify-center"
     >
       <div
-        className="absolute inset-0"
+        className={`pointer-events-none absolute inset-0 motion-safe:transition-opacity motion-safe:duration-[1200ms] motion-safe:ease-in-out ${
+          videoVisible ? "opacity-100" : "opacity-0"
+        }`}
         aria-hidden="true"
       >
         <video
           src="https://res.cloudinary.com/iogt2eaj/video/upload/v1797053202/hero_loop.mp4"
-          autoPlay
+          ref={videoRef}
+          onPlaying={() => setVideoVisible(true)}
           loop
           muted
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none h-full w-full object-cover object-[center_45%]"
+          className="h-full w-full object-cover object-[center_45%]"
         />
         <div
           className="absolute inset-0"
@@ -56,6 +71,7 @@ export function HeroSection() {
               stagger={0.04}
               ease="power2.out"
               trigger="mount"
+              onInitialComplete={startVideo}
               fillMode="wipe"
               wipeFrom="left"
               fontSize={88}

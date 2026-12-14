@@ -42,6 +42,7 @@ export interface StrokeTextProps {
   dashLength?: number;
   marching?: boolean;
   hoverRedraw?: boolean;
+  onInitialComplete?: () => void;
   shadow?: boolean;
   shadowColor?: string | null;
   className?: string;
@@ -98,6 +99,7 @@ const StrokeText = ({
   dashLength = 10,
   marching = false,
   hoverRedraw = false,
+  onInitialComplete,
   shadow = false,
   shadowColor,
   className = "",
@@ -240,6 +242,7 @@ const StrokeText = ({
     ).matches;
     if (prefersReducedMotion) {
       setEnd();
+      onInitialComplete?.();
       return () => {
         gsap.killTweensOf(targets);
       };
@@ -316,6 +319,7 @@ const StrokeText = ({
       });
     } else {
       timeline = build();
+      if (onInitialComplete) timeline.eventCallback("onComplete", onInitialComplete);
       if (trigger === "scroll") {
         scrollTrigger = ScrollTrigger.create({
           trigger: root,
@@ -389,6 +393,7 @@ const StrokeText = ({
     dashPeriod,
     marching,
     hoverRedraw,
+    onInitialComplete,
     castShadow,
     lift,
     fontSize,
