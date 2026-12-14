@@ -1164,3 +1164,28 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
     transform: none !important;
   }
 }
+
+/* Skip off-screen layout/paint for below-the-fold sections until scrolled near. */
+#route,
+#kit,
+#gallery,
+section[aria-labelledby="history-heading"],
+#sponsors,
+#faq,
+#contact-maps {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+#gallery {
+  contain-intrinsic-size: auto 1100px;
+}
+
+#sponsors {
+  contain-intrinsic-size: auto 1000px;
+}
+
+#faq,
+#contact-maps {
+  contain-intrinsic-size: auto 700px;
+}
