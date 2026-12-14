@@ -1,5 +1,57 @@
 @import "tailwindcss";
 
+/* A pair of racing stripes passes through the lettering once per hover. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  #hero-heading:hover {
+    color: var(--brand-primary);
+  }
+
+  :is(main h2[id$="-heading"], footer h2) {
+    --finish: var(--brand-forest-green);
+    --stripe: var(--brand-primary);
+  }
+
+  :is(#gallery-heading, footer h2) {
+    --finish: var(--brand-soft-mint);
+    --stripe: var(--brand-energy-gold);
+  }
+
+  :is(main h2[id$="-heading"], footer h2):hover,
+  :is(main h2[id$="-heading"], footer h2):hover > span {
+    color: var(--finish);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #hero-heading {
+      transition: color var(--motion-standard) ease;
+    }
+
+    @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+      :is(main h2[id$="-heading"], footer h2):hover {
+        background-image: linear-gradient(
+          110deg,
+          var(--finish) 42%,
+          var(--stripe) 47%,
+          var(--finish) 47% 48%,
+          var(--stripe) 48% 50%,
+          var(--finish) 50% 51%,
+          var(--stripe) 51% 52%,
+          var(--finish) 57%
+        );
+        background-size: 260% 100%;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: headline-sprint 850ms cubic-bezier(0.3, 0, 0.2, 1);
+      }
+    }
+  }
+}
+
+@keyframes headline-sprint {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
 /* Brand primitives and semantic layout tokens */
 :root {
   --brand-primary: #279B48;
@@ -107,17 +159,19 @@
     .ui-card--interactive:hover {
       transform: translate3d(0, -3px, 0);
       border-color: color-mix(in srgb, var(--brand-forest-green) 38%, var(--brand-border));
-      box-shadow: 0 14px 34px color-mix(in srgb, var(--brand-deep-green) 13%, transparent);
+      box-shadow: 0 14px 34px color-mix(in srgb, var(--brand-deep-green) 13%, transparent),
+        0 3px 0 var(--brand-primary);
     }
 
     .ui-card--dark.ui-card--interactive:hover,
     .ui-card--glass.ui-card--interactive:hover {
       border-color: color-mix(in srgb, var(--brand-soft-mint) 48%, transparent);
+      box-shadow: 0 14px 32px #0003, 0 3px 0 var(--brand-energy-gold);
     }
 
     .ui-button:hover {
       translate: 0 -2px;
-      box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-deep-green) 14%, transparent);
+      box-shadow: 0 8px 20px #173d2829, 0 2px 0 #279b4880;
     }
   }
 
@@ -186,6 +240,9 @@
     text-decoration: none;
     cursor: pointer;
     transition:
+      background-color var(--motion-standard) ease,
+      border-color var(--motion-standard) ease,
+      box-shadow var(--motion-standard) ease,
       transform var(--motion-fast) var(--ease-out-expo),
       translate var(--motion-fast) var(--ease-out-expo),
       scale var(--motion-fast) var(--ease-spring);
@@ -235,7 +292,9 @@
       border-radius: inherit;
       background: var(--brand-soft-mint);
       opacity: 0;
-      transition: opacity var(--motion-fast) var(--ease-out-expo);
+      clip-path: inset(0 100% 0 0 round 999px);
+      transition: opacity var(--motion-fast) ease,
+        clip-path 420ms var(--ease-out-expo);
     }
 
     .ui-button--secondary:hover {
@@ -248,6 +307,7 @@
 
     .ui-button:is(.ui-button--secondary, .ui-button--quiet):hover::before {
       opacity: 1;
+      clip-path: inset(0 0 0 0 round 999px);
     }
   }
 
@@ -616,13 +676,96 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
   }
 }
 
-@keyframes micro-hover-feedback {
-  from {
-    filter: brightness(1);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Paint behind the label so the sweep never covers text or catches clicks. */
+  :is(.ui-button--primary, .ui-button--dark, .ui-filter-button, .ui-selectable-card, .ui-card--interactive:not(.ui-card--dark)) {
+    background-image: linear-gradient(110deg,
+      transparent 42%, #ffffff38 48%, transparent 48% 49%,
+      #ffffff4d 49% 50%, transparent 50% 51%, #ffffff24 51%, transparent 58%);
+    background-size: 280% 100%;
+    background-position: 100% 0;
   }
 
-  to {
-    filter: brightness(1.025);
+  :is(.ui-button--primary, .ui-button--dark, .ui-filter-button, .ui-selectable-card, .ui-card--interactive:not(.ui-card--dark)):hover:not(:disabled) {
+    background-position: 0 0;
+    transition-property: background-position, background-color, border-color, color, box-shadow, translate, transform, scale;
+    transition-duration: 680ms, 280ms, 280ms, 180ms, 280ms, 180ms, 280ms, 180ms;
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  .ui-link-label::after {
+    height: 2px;
+    background: linear-gradient(90deg, currentColor 82%, transparent 82% 86%, var(--brand-energy-gold) 86%);
+    transform-origin: right;
+    transition: transform 340ms var(--ease-out-expo);
+  }
+
+  a:is(:hover, :focus-visible) .ui-link-label::after {
+    transform-origin: left;
+  }
+
+  :is(.ui-tab-button, #contact-maps li a, button[id^="faq-question-"]) {
+    position: relative;
+  }
+
+  :is(.ui-tab-button, #contact-maps li a, button[id^="faq-question-"])::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--brand-primary) 0 75%, var(--brand-energy-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 380ms var(--ease-out-expo);
+  }
+
+  .ui-tab-button::after {
+    bottom: -2px;
+    transform-origin: center;
+  }
+
+  :is(.ui-tab-button, #contact-maps li a, button[id^="faq-question-"]):hover::after {
+    transform: scaleX(1);
+  }
+
+  button[id^="faq-question-"] > [aria-hidden],
+  [role="dialog"][aria-modal="true"] button {
+    border-radius: 50%;
+    transition: background-color var(--motion-fast), color var(--motion-fast),
+      scale var(--motion-standard) var(--ease-spring);
+  }
+
+  button[id^="faq-question-"]:hover > [aria-hidden],
+  [role="dialog"][aria-modal="true"] button:hover {
+    background-color: var(--brand-forest-green);
+    color: white;
+    scale: 1.08;
+  }
+
+  :is(.ui-search-field button, .ui-button--icon, .ui-selectable-card, #hero .group, #contact-maps a[href^="tel:"]):hover svg {
+    rotate: -10deg;
+  }
+
+  :is(.ui-search-field button, .ui-button--icon, .ui-selectable-card, #hero .group, #contact-maps a[href^="tel:"]) svg {
+    transition: rotate var(--motion-standard) var(--ease-spring), scale var(--motion-fast);
+  }
+
+  :is(header a.group, .gallery-slot-card, [data-motion-surface]) img {
+    transition: filter 400ms ease, scale 500ms var(--ease-out-expo);
+  }
+
+  :is(header a.group, .gallery-slot-card, [data-motion-surface]):hover img {
+    filter: saturate(1.18) contrast(1.05);
+  }
+
+  [data-motion-surface]:hover::after {
+    background: linear-gradient(120deg, #279b4814, transparent 50%, #f2b84b1a);
+  }
+
+  .aceternity-card-spotlight:hover::before {
+    background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
+      #f2b84b38, #ddf1e22e 28%, transparent 72%);
   }
 }
 
