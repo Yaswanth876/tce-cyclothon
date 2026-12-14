@@ -105,9 +105,10 @@
 
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-poppins);
-  --font-weight-thin: 300;
-  --font-weight-extralight: 300;
-  --font-weight-light: 300;
+  /* Preserve the regular face previously selected for unavailable light weights. */
+  --font-weight-thin: 400;
+  --font-weight-extralight: 400;
+  --font-weight-light: 400;
   --font-weight-normal: 400;
   --font-weight-medium: 400;
   --font-weight-semibold: 400;
@@ -563,13 +564,40 @@ body {
   }
 
   /* Keep content visible until the client observer can reveal it. */
-  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="fade"],
-  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="text"] {
+  html[data-motion-ready="true"] [data-motion-reveal="fade"],
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *,
+  html[data-motion-ready="true"] [data-motion-section] {
+    transition:
+      opacity 520ms var(--ease-out-expo),
+      transform 520ms var(--ease-out-expo);
+  }
+
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *:nth-child(2) {
+    transition-delay: 45ms;
+  }
+
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *:nth-child(3) {
+    transition-delay: 90ms;
+  }
+
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *:nth-child(4) {
+    transition-delay: 135ms;
+  }
+
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *:nth-child(5) {
+    transition-delay: 180ms;
+  }
+
+  html[data-motion-ready="true"] [data-motion-reveal="stagger"] > *:nth-child(n+6) {
+    transition-delay: 220ms;
+  }
+
+  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="fade"] {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
 
-  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="stagger"]>* {
+  html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-reveal="stagger"] > * {
     opacity: 0;
     transform: translate3d(0, 12px, 0);
   }
@@ -585,12 +613,12 @@ body {
 
   html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-section="left"] {
     opacity: 0;
-    transform: translate3d(-18px, 0, 0);
+    transform: translate3d(-14px, 0, 0);
   }
 
   html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-section="right"] {
     opacity: 0;
-    transform: translate3d(18px, 0, 0);
+    transform: translate3d(14px, 0, 0);
   }
 
   html[data-motion-ready="true"] [data-motion-queued="true"][data-motion-section="scale"] {
