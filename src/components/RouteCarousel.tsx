@@ -136,7 +136,11 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close route details"
-                className="inline-flex items-center justify-center ui-button ui-button--quiet ui-button--icon shrink-0 bg-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2"
+                className={cn(
+                  "inline-flex items-center justify-center ui-button ui-button--quiet ui-button--icon shrink-0 bg-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2",
+                  activeRoute.category === "10 KM" &&
+                    "before:bg-energy-gold/20 hover:bg-white hover:text-deep-green motion-reduce:hover:bg-transparent"
+                )}
               >
                 <X size={20} aria-hidden="true" />
               </button>
