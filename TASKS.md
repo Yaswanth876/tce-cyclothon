@@ -34,6 +34,6 @@ Each task: goal, approach, acceptance criteria. Log metrics in docs/PERFORMANCE.
 ## P3 — Content correctness
 | ID | Task | Acceptance criteria |
 |---|---|---|
-| P3-1 | One event date. `layout.tsx` says 7 Feb 2027; footer countdown and hero say 14 Feb 2027. Move to `eventConfig.ts` and import everywhere | Single source; confirm real date with organizers first |
-| P3-2 | History card says "20.2 KM Adults"; rest of site says 21 KM Men | Consistent distances |
+| P3-1 | Keep metadata, hero, history and countdown aligned with the configured event date | Single source; confirm real date with organizers first |
+| P3-2 | Use configured ride distances in the history card | Consistent distances |
 | P3-3 | Replace placeholder phone numbers and registration URL (`#contact-maps`) | Real data only |

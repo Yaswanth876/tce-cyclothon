@@ -2,7 +2,7 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // Central event configuration — all provisional data lives here.
 // When official TCE data is confirmed, flip isOfficialDetailsConfirmed
-// to true and update each // TODO: UPDATE WITH OFFICIAL TCE DATA field.
+// to true after replacing all marked placeholders.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export interface Checkpoint {
@@ -40,13 +40,16 @@ export interface Sponsor {
 
 export interface EventConfig {
   isOfficialDetailsConfirmed: boolean;
+  coordinatorGroups: { title: string; contacts: { role: string; phone: string }[] }[];
   event: {
     name: string;
     tagline: string;
     edition: string;
     sdgTarget: string;
-    date: string | null;
-    flagOffTime: string | null;
+    isoDate: string;
+    displayDate: string;
+    startTimestamp: number;
+    flagOffTime: string;
     registrationUrl: string;
     venue: string;
     city: string;
@@ -73,16 +76,49 @@ export interface EventConfig {
   };
 }
 
+// TODO: UPDATE WITH OFFICIAL TCE DATA
+const coordinatorGroups = [
+  {
+    title: "Event coordinators",
+    contacts: [
+      { role: "Chief Coordinator 1", phone: "+91 98421 00001" },
+      { role: "Chief Coordinator 2", phone: "+91 98421 00002" },
+    ],
+  },
+  {
+    title: "Student coordinators",
+    contacts: [
+      { role: "Student Coordinator 1", phone: "+91 98421 00003" },
+      { role: "Student Coordinator 2", phone: "+91 98421 00004" },
+    ],
+  },
+];
+
+const isoDate = "2027-02-14"; // TODO: UPDATE WITH OFFICIAL TCE DATA
+const flagOff = "06:00"; // TODO: UPDATE WITH OFFICIAL TCE DATA
+const startTimestamp = Date.parse(`${isoDate}T${flagOff}:00+05:30`);
+const start = new Date(startTimestamp);
+const timeZone = "Asia/Kolkata";
+
 export const eventConfig: EventConfig = {
   isOfficialDetailsConfirmed: false,
+  coordinatorGroups,
 
   event: {
     name: "TCE Cyclothon",
     tagline: "Pedal Against Drugs",
     edition: "",
     sdgTarget: "UN SDG 3 · Target 3.5",
-    date: null,                       // TODO: UPDATE WITH OFFICIAL TCE DATA
-    flagOffTime: "06:00 AM",          // TODO: UPDATE WITH OFFICIAL TCE DATA
+    isoDate,
+    get displayDate() {
+      return start.toLocaleDateString("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone,
+      }) + (eventConfig.isOfficialDetailsConfirmed ? "" : " (tentative)");
+    },
+    startTimestamp,
+    flagOffTime: start.toLocaleTimeString("en-US", {
+      hour: "2-digit", minute: "2-digit", hour12: true, timeZone,
+    }),
     registrationUrl: "#contact-maps", // TODO: UPDATE WITH OFFICIAL TCE DATA
     venue: "Thiagarajar College of Engineering, Thiruparankundram",
     city: "Madurai",

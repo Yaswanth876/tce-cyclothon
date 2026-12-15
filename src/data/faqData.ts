@@ -1,3 +1,5 @@
+import { eventConfig } from "./eventConfig";
+
 export const FAQ_CATEGORIES = [
   { id: "getting-started", label: "Ride Basics" },
   { id: "registration", label: "Registration" },
@@ -19,6 +21,7 @@ export interface FaqItem {
   category: FaqCategoryId;
   question: string;
   answer: string;
+  pending?: boolean;
 }
 
 export const FAQS: FaqItem[] = [
@@ -27,23 +30,25 @@ export const FAQS: FaqItem[] = [
     category: "getting-started",
     question: "What is TCE Cyclothon?",
     answer:
-      "TCE Cyclothon is a cycling event organized by Thiagarajar College of Engineering. Its 2027 theme, “Pedal No to Drug,” supports drug awareness under UN Sustainable Development Goal 3, Target 3.5. Organizers will confirm the remaining details.",
+      `TCE Cyclothon is a cycling event organized by Thiagarajar College of Engineering. Its ${eventConfig.event.isoDate.slice(0, 4)} theme, “Pedal No to Drug,” supports drug awareness under UN Sustainable Development Goal 3, Target 3.5.`,
   },
   {
     id: "who-can-participate",
     category: "getting-started",
     question: "Who can ride?",
     answer:
-      "Choose the 21 KM Men’s ride or the 10 KM Women & Kids ride. Age and consent rules will be shared with registration.",
+      `Choose the ${eventConfig.routes[0].category} Men’s ride or the ${eventConfig.routes[1].category} Women & Kids ride. Age and consent rules will be shared with registration.`,
   },
   {
     id: "cycling-experience",
+    pending: true,
     category: "getting-started",
     question: "Do I need cycling experience?",
     answer: "Experience requirements are not confirmed yet.",
   },
   {
     id: "how-to-register",
+    pending: true,
     category: "registration",
     question: "How do I register?",
     answer:
@@ -51,18 +56,21 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "registration-fee",
+    pending: true,
     category: "registration",
     question: "Is registration free?",
     answer: "The registration fee is not confirmed yet.",
   },
   {
     id: "modify-registration",
+    pending: true,
     category: "registration",
     question: "Can I change my registration?",
     answer: "Change options and deadlines are not confirmed yet.",
   },
   {
     id: "group-registration",
+    pending: true,
     category: "registration",
     question: "Can I register with a group?",
     answer: "Group registration details are not confirmed yet.",
@@ -71,17 +79,18 @@ export const FAQS: FaqItem[] = [
     id: "reporting-time",
     category: "event-day",
     question: "When should I arrive?",
-    answer: "Report by 5:30 AM IST. The flag-off is at 6:00 AM IST.",
+    answer: `Report by 5:30 AM IST. The flag-off is at ${eventConfig.event.flagOffTime} IST.`,
   },
   {
     id: "starting-point",
     category: "event-day",
     question: "Where does the ride start?",
     answer:
-      "Start at TCE Gate, Thiagarajar College of Engineering, Thiruparankundram. Organizers will confirm the finish arrangements.",
+      "Start at TCE Gate, Thiagarajar College of Engineering, Thiruparankundram.",
   },
   {
     id: "what-to-bring",
+    pending: true,
     category: "event-day",
     question: "What should I bring?",
     answer:
@@ -89,6 +98,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "refreshments",
+    pending: true,
     category: "event-day",
     question: "Will refreshments be provided?",
     answer: "Refreshment stops and available supplies are not confirmed yet.",
@@ -98,10 +108,11 @@ export const FAQS: FaqItem[] = [
     category: "routes-safety",
     question: "Which distances can I ride?",
     answer:
-      "Choose the 21 KM Men’s ride or the 10 KM Women & Kids ride. Both routes start and finish at the TCE campus.",
+      `Choose the ${eventConfig.routes[0].category} Men’s ride or the ${eventConfig.routes[1].category} Women & Kids ride. Both routes start and finish at the TCE campus.`,
   },
   {
     id: "helmet-policy",
+    pending: true,
     category: "routes-safety",
     question: "Do I need a helmet?",
     answer:
@@ -112,10 +123,11 @@ export const FAQS: FaqItem[] = [
     category: "routes-safety",
     question: "What safety precautions should participants follow?",
     answer:
-      "Wear a properly fitted helmet, follow traffic laws and marshal instructions, and ride within your ability. The full safety plan is pending.",
+      "Wear a properly fitted helmet, follow traffic laws and marshal instructions, and ride within your ability.",
   },
   {
     id: "rain-policy",
+    pending: true,
     category: "routes-safety",
     question: "What happens if it rains?",
     answer: "Weather, postponement and cancellation plans are not confirmed yet.",
@@ -136,6 +148,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "winner-selection",
+    pending: true,
     category: "awards",
     question: "How will winners be selected?",
     answer: "Award categories and selection criteria are not available yet.",

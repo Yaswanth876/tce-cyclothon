@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 const ART_SIZE = 2048;
-const TEXTURE_SIZE = 1024;
 
 export function TceMedal3D({ active = true }: { active?: boolean }) {
+  const [interacted, setInteracted] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(active);
   const rafIdRef = useRef<number | null>(null);
@@ -14,7 +15,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
 
   useEffect(() => {
     const box = containerRef.current;
-    if (!box) return;
+    if (!box || contextLost) return;
 
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -27,7 +28,15 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
       // KitItemViewer keeps the static medal visible without WebGL.
       return;
     }
-    const pixelRatioLimit = window.innerWidth < 640 ? 1.25 : 1.5;
+    const mobile = window.innerWidth < 640;
+    const textureSize = mobile ? 1024 : 2048;
+    const segments = mobile ? 64 : 128;
+    const pixelRatioLimit = mobile ? 1.25 : 1.5;
+    const onContextLost = () => {
+      // Unmount the canvas so KitItemViewer exposes its existing static image.
+      setContextLost(true);
+    };
+    ren.domElement.addEventListener("webglcontextlost", onContextLost);
     ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
     ren.outputColorSpace = THREE.SRGBColorSpace;
     ren.toneMapping = THREE.ACESFilmicToneMapping;
@@ -87,13 +96,13 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
 
     function art(side: "f" | "b", mode: "c" | "h") {
       const cv = document.createElement("canvas");
-      cv.width = cv.height = TEXTURE_SIZE;
+      cv.width = cv.height = textureSize;
       const ctx = cv.getContext("2d")!;
       // Keep the original artwork coordinates independent of texture resolution.
-      const scale = TEXTURE_SIZE / ART_SIZE;
+      const scale = textureSize / ART_SIZE;
       ctx.scale(scale, scale);
       const tex = new THREE.CanvasTexture(cv);
-      tex.anisotropy = 4;
+      tex.anisotropy = mobile ? 2 : 8;
       const H = mode === "h";
       const bg = H ? "#303030" : "#d3a01c";
       const fg = H ? "#ffffff" : "#f9d257";
@@ -213,7 +222,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
         metalness: 0.9,
         roughness: 0.3,
       });
-      const g = new THREE.CircleGeometry(R * 0.93, 128);
+      const g = new THREE.CircleGeometry(R * 0.93, segments);
       if (flip) g.rotateY(Math.PI);
       const mesh = new THREE.Mesh(g, m);
       mesh.position.z = z;
@@ -230,15 +239,15 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
       metalness: 1,
       roughness: 0.22,
     });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, T, 128), gold);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, T, segments), gold);
     body.rotation.x = Math.PI / 2;
     medal.add(body);
 
     [1, -1].forEach((s) => {
-      const t = new THREE.Mesh(new THREE.TorusGeometry(R * 0.955, 0.075, 24, 128), gold);
+      const t = new THREE.Mesh(new THREE.TorusGeometry(R * 0.955, 0.075, 24, segments), gold);
       t.position.z = s * (T / 2 + 0.004);
       medal.add(t);
-      const t2 = new THREE.Mesh(new THREE.TorusGeometry(R * 0.99, 0.04, 16, 128), gold);
+      const t2 = new THREE.Mesh(new THREE.TorusGeometry(R * 0.99, 0.04, 16, segments), gold);
       t2.position.z = s * (T / 2 - 0.01);
       medal.add(t2);
     });
@@ -283,6 +292,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     let py = 0;
 
     const onPointerDown = (e: PointerEvent) => {
+      setInteracted(true);
       drag = true;
       px = e.clientX;
       py = e.clientY;
@@ -365,15 +375,17 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
       });
       textures.forEach((texture) => texture.dispose());
       environment.dispose();
+      ren.domElement.removeEventListener("webglcontextlost", onContextLost);
       ren.dispose();
-      ren.forceContextLoss();
+      if (!ren.getContext().isContextLost()) ren.forceContextLoss();
       if (ren.domElement.parentNode === box) {
         box.removeChild(ren.domElement);
       }
     };
-  }, []);
+  }, [contextLost]);
 
   useEffect(() => {
+    if (contextLost) return;
     activeRef.current = active;
     if (!active && rafIdRef.current !== null) {
       cancelAnimationFrame(rafIdRef.current);
@@ -381,7 +393,9 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     } else if (active && rafIdRef.current === null) {
       rafIdRef.current = requestAnimationFrame(animateRef.current);
     }
-  }, [active]);
+  }, [active, contextLost]);
+
+  if (contextLost) return null;
 
   return (
     <div className="w-full h-full flex flex-col relative select-none">
@@ -389,6 +403,11 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
         ref={containerRef}
         className="relative min-h-0 flex-1 touch-pan-y sm:cursor-grab sm:active:cursor-grabbing"
       />
+      <span
+        className={`pointer-events-none absolute bottom-2 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-deep-green px-3 py-1.5 text-xs font-medium text-white motion-safe:transition-opacity motion-safe:duration-300 [.kit-preview-enter:has(canvas)_&]:block ${interacted ? "opacity-0" : ""}`}
+      >
+        Drag to rotate
+      </span>
     </div>
   );
 }

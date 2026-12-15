@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useDesktopEffects } from "@/lib/useDesktopEffects";
 import { cn } from "@/lib/cn";
 import type { KitItem } from "@/data/eventConfig";
 import { Medal, FileCheck, type LucideIcon } from "lucide-react";
@@ -29,6 +30,7 @@ interface KitItemViewerProps {
 
 export function KitItemViewer({ items }: KitItemViewerProps) {
   const [selectedId, setSelectedId] = useState(items[0]?.id ?? "");
+  const enabled = useDesktopEffects();
   const [previewInRange, setPreviewInRange] = useState(false);
   const [hasEnteredPreview, setHasEnteredPreview] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -45,18 +47,12 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
       return () => cancelAnimationFrame(fallbackFrame);
     }
 
-    const desktop = window.matchMedia(
-      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
-    );
-    const { connection } = navigator as Navigator & {
-      connection?: EventTarget & { saveData?: boolean };
-    };
-    let inRange = false;
+    let inRange: boolean | undefined;
     let disposeTimer: number | undefined;
 
     function updateMedal() {
       window.clearTimeout(disposeTimer);
-      if (!desktop.matches || connection?.saveData) {
+      if (!enabled) {
         setHasEnteredPreview(false);
       } else if (inRange) {
         setHasEnteredPreview(true);
@@ -74,15 +70,11 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
       updateMedal();
     }, { rootMargin: "300px" });
     observer.observe(preview);
-    desktop.addEventListener("change", updateMedal);
-    connection?.addEventListener("change", updateMedal);
     return () => {
       window.clearTimeout(disposeTimer);
       observer.disconnect();
-      desktop.removeEventListener("change", updateMedal);
-      connection?.removeEventListener("change", updateMedal);
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <div className="grid min-w-0 gap-8 items-start md:grid-cols-[minmax(0,1fr)_auto]">
@@ -99,7 +91,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
                 sizes="(min-width: 768px) 384px, 288px"
                 className="absolute inset-0 mx-auto h-full w-auto max-w-full object-contain"
               />
-              {hasEnteredPreview && <TceMedal3D active={previewInRange} />}
+              {enabled && hasEnteredPreview && <TceMedal3D active={previewInRange} />}
             </div>
           ) : selected?.id === "ecert" && previewInRange ? (
             <div key="ecert" className="kit-preview-enter w-full h-full relative z-10">
@@ -147,7 +139,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
               aria-selected={selectedId === item.id}
               onClick={() => setSelectedId(item.id)}
               className={cn(
-                "group ui-selectable-card shrink-0 w-20 h-20 md:w-24 md:h-24 flex flex-col gap-1 text-center",
+                "group ui-selectable-card shrink-0 w-24 h-24 flex flex-col gap-1 text-center",
                 "motion-safe:transition-all motion-safe:duration-200",
                 "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
                 selectedId === item.id
@@ -165,7 +157,7 @@ export function KitItemViewer({ items }: KitItemViewerProps) {
               />
               <span
                 className={cn(
-                  "text-[10px] font-semibold leading-tight px-1",
+                  "text-xs font-semibold leading-tight px-1",
                   selectedId === item.id ? "text-forest-green" : "text-muted"
                 )}
               >

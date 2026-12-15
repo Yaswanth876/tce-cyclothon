@@ -19,7 +19,7 @@ export function RouteShowcaseSection() {
           <div>
             <h2
               id="route-heading"
-              className="text-3xl sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight"
+              className="text-[clamp(1.625rem,8vw,1.875rem)] sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight"
             >
               Choose your{" "}
               <span className="text-primary">ride</span>

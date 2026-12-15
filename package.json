@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-placeholders.js",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify:mobile": "node scripts/verify-mobile-ux.js"
   },
   "dependencies": {
     "@formkit/auto-animate": "^0.10.2",

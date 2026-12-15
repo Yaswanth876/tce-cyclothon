@@ -37,7 +37,7 @@ export function MissionSection() {
           <div className="min-w-0">
             <h2
               id="mission-heading"
-              className="text-3xl sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight mb-5"
+              className="text-[clamp(1.625rem,8vw,1.875rem)] sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight mb-5"
             >
               Ride for a{" "}
               <span className="text-primary">drug-free Madurai</span>
@@ -63,25 +63,24 @@ export function MissionSection() {
                 Take a{" "}
                 <span className="text-soft-mint">stand against drugs</span>
               </h3>
-              <p className="text-white/60 text-sm leading-relaxed mb-6">
+              <p className="text-white/80 text-sm leading-relaxed mb-6">
                 Sign the pledge. Join the ride for a drug-free future.
               </p>
               <RegisterButton
-                label="Register now"
                 size="md"
                 className="w-full sm:w-auto"
               />
             </CardSpotlight>
 
             {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4">
               {MISSION_STATS.map((stat) => (
                 <div
                   key={stat.label}
                   data-motion-surface
-                  className="ui-card-inset min-w-0 p-3 text-center sm:p-5"
+                  className="ui-card-inset min-w-0 px-1 py-3 text-center sm:p-5"
                 >
-                  <p className="mb-1 text-2xl font-black leading-tight text-primary lg:text-3xl">
+                  <p className="mb-1 text-[clamp(1rem,5vw,1.5rem)] font-bold leading-tight text-forest-green lg:text-3xl">
                     {stat.target !== undefined ? (
                       <AnimatedCounter
                         target={stat.target}

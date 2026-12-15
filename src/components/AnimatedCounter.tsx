@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useDesktopEffects } from "@/lib/useDesktopEffects";
 import { cn } from "@/lib/cn";
 
 export interface AnimatedCounterProps {
@@ -27,26 +28,15 @@ export function AnimatedCounter({
   className,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState<number>(0);
+  const enabled = useDesktopEffects();
+  const formattedTarget = `${prefix}${target.toLocaleString("en-IN")}${suffix}`;
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if (!el || !enabled) return;
 
     let rafId: number | null = null;
     let hasStarted = false;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      rafId = requestAnimationFrame(() => setValue(target));
-      return () => {
-        if (rafId !== null) cancelAnimationFrame(rafId);
-      };
-    }
-
     const startAnimation = () => {
       if (hasStarted) return;
       hasStarted = true;
@@ -63,13 +53,11 @@ export function AnimatedCounter({
 
         if (current !== lastDisplayed) {
           lastDisplayed = current;
-          setValue(current);
+          el.textContent = `${prefix}${current.toLocaleString("en-IN")}${suffix}`;
         }
 
         if (progress < 1) {
           rafId = requestAnimationFrame(tick);
-        } else {
-          setValue(target);
         }
       };
 
@@ -91,15 +79,12 @@ export function AnimatedCounter({
     return () => {
       observer.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
+      el.textContent = formattedTarget;
     };
-  }, [target, duration]);
-
-  const formattedTarget = `${prefix}${target.toLocaleString("en-IN")}${suffix}`;
-  const formattedCurrent = `${prefix}${value.toLocaleString("en-IN")}${suffix}`;
+  }, [enabled, target, duration, formattedTarget, prefix, suffix]);
 
   return (
     <span
-      ref={ref}
       aria-label={formattedTarget}
       className={cn("inline-grid place-items-center", className)}
     >
@@ -112,9 +97,10 @@ export function AnimatedCounter({
       </span>
       <span
         aria-hidden="true"
+        ref={ref}
         className="col-start-1 row-start-1 tabular-nums"
       >
-        {formattedCurrent}
+        {formattedTarget}
       </span>
     </span>
   );

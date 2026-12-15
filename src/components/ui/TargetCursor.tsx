@@ -98,7 +98,9 @@ const TargetCursor = ({
     container,
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const finePointer = window.matchMedia(

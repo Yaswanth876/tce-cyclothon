@@ -17,7 +17,7 @@ export function RiderKitSection() {
             <div>
               <h2
                 id="kit-heading"
-                className="text-3xl sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight"
+                className="text-[clamp(1.625rem,8vw,1.875rem)] sm:text-4xl md:text-5xl font-light text-foreground leading-[1.1] tracking-tight"
               >
                 Your{" "}
                 <span className="text-primary">SDG 3 rider kit</span>
@@ -32,7 +32,7 @@ export function RiderKitSection() {
                 data-motion-surface
                 className="ui-card-inset px-6 py-4 text-center"
               >
-                <p className="text-3xl font-black text-primary tabular-nums">
+                <p className="text-3xl font-bold text-forest-green tabular-nums">
                   {riderKit.length}
                 </p>
                 <p className="text-xs text-muted font-light">Kit items</p>

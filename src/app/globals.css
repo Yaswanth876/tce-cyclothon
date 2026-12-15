@@ -110,11 +110,11 @@
   --font-weight-extralight: 400;
   --font-weight-light: 400;
   --font-weight-normal: 400;
-  --font-weight-medium: 400;
-  --font-weight-semibold: 400;
-  --font-weight-bold: 400;
-  --font-weight-extrabold: 400;
-  --font-weight-black: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
 }
 
 @layer components {
@@ -352,6 +352,7 @@
   }
 
   .ui-tab-button {
+    min-width: 2.75rem;
     display: inline-flex;
     min-height: 2.75rem;
     flex: 0 0 auto;
@@ -495,6 +496,17 @@ html {
   scroll-padding-top: 6rem;
 }
 
+@media (width < 48rem) {
+  html:has(#hero) {
+    --registration-bar-height: calc(3.75rem + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--registration-bar-height);
+  }
+
+  body:has(#hero) {
+    padding-bottom: var(--registration-bar-height);
+  }
+}
+
 html,
 body {
   overflow-x: clip;
@@ -547,6 +559,11 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+dialog.bg-deep-green:modal :focus-visible,
+dialog[aria-labelledby="photo-title"]:modal :focus-visible {
+  outline-color: var(--brand-white);
 }
 
 *:focus-visible {
@@ -820,21 +837,6 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
   animation: nav-menu-enter var(--motion-fast) ease-out;
 }
 
-.gallery-lightbox-image {
-  animation: gallery-image-enter var(--motion-standard) ease-out both;
-}
-
-@keyframes gallery-image-enter {
-  from {
-    opacity: 0.65;
-    scale: 0.99;
-  }
-
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
 
 .aceternity-spotlight {
   position: absolute;
@@ -1076,10 +1078,6 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 
   .aceternity-card-spotlight::before {
     transition: none;
-  }
-
-  .gallery-lightbox-image {
-    animation: none;
   }
 }
 

@@ -12,7 +12,7 @@ export function FaqSection() {
         <div>
           <h2
             id="faq-heading"
-            className="text-4xl font-light leading-[1.02] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="text-[clamp(1.75rem,9vw,2.25rem)] font-light leading-[1.02] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
             <span className="block">            Answers before</span>
             <span className="block text-muted">you ride.</span>

@@ -21,9 +21,23 @@
 ## Baseline log
 | Date | Change | Perf score (mobile) | LCP | TBT | CLS | First-load JS |
 |---|---|---|---|---|---|---|
-| | baseline | | | | | |
+| 2026-12-15 | Before mobile effect changes | 76 | 3.651 s | 533.5 ms | 0 | 769,520 B |
+| 2026-12-15 | Desktop-only effects and scroll updates | 99 | 1.224 s | 109.5 ms | 0 | 647,436 B |
 
-## Known cost centres (audit findings)
+### Mobile production measurements, 15 December 2026
+
+Each column uses the median of three fresh, incognito Chrome 159 launches against the local production homepage. Lighthouse 13.8.0 used the mobile preset at 412×823 with simulated throttling. First-load JS sums uncompressed script resource sizes in the network audit. Total initial transfer fell from 464,044 B to 416,312 B.
+
+| Build | Performance runs | LCP runs (ms) | TBT runs (ms) |
+|---|---|---|---|
+| Before | 76, 76, 66 | 3603, 3651, 4381 | 533.5, 515, 677.5 |
+| After | 100, 99, 99 | 1222, 1241, 1224 | 59, 109.5, 133.5 |
+
+The baseline already excluded GridScan and video on phones. All three final audits identified the plain “Pedal against Drugs” headline as LCP. Mobile requests excluded the shader, Three.js, animated headline, poster and video.
+
+A separate 390×844 Chrome test used 4× CPU slowdown and Slow 4G. A six-second scripted scroll covered the initially measured page range, which reached 89% after deferred sections expanded. React DevTools commit instrumentation recorded eight Navbar updates before and zero after. Animation frame callbacks averaged 32.0/s before and 59.6/s after, with 24 and zero intervals over 50 ms respectively. These single-run measurements sample callback timing on an emulated phone. Physical device frame rates can differ.
+
+## Historical cost centres (original audit findings)
 1. `ui/GridScan` — fixed full-screen WebGL2 shader with bloom passes, runs continuously behind the whole page.
 2. Hero video — `preload="auto"`, no poster, same file for all devices.
 3. `TceMedal3D` — three.js bundled eagerly; four 2048x2048 canvas textures; WebGL context created even when the section is off-screen.

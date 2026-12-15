@@ -1,9 +1,33 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { HeroMedia } from "./HeroMedia";
 import { Spotlight } from "./ui/Spotlight";
-import StrokeText from "./ui/StrokeText";
+import { useDesktopEffects } from "@/lib/useDesktopEffects";
+
+const headline = "Pedal against Drugs";
+
+function StaticHeadline() {
+  return (
+    <span
+      className="relative mx-auto block w-full max-w-[879.56px]"
+      style={{ containerType: "inline-size", aspectRatio: "879.56 / 140.61" }}
+    >
+      <span
+        className="absolute inset-0 grid place-items-center whitespace-nowrap leading-none"
+        style={{ fontSize: "10cqw", fontWeight: 700, letterSpacing: "-0.034em" }}
+      >
+        {headline}
+      </span>
+    </span>
+  );
+}
+
+const StrokeText = dynamic(() => import("./ui/StrokeText"), {
+  ssr: false,
+  loading: StaticHeadline,
+});
 
 interface HeroStageProps {
   children: ReactNode;
@@ -15,6 +39,7 @@ interface HeroStageProps {
  * once the headline animation completes.
  */
 export function HeroStage({ children }: HeroStageProps) {
+  const enabled = useDesktopEffects();
   const [headlineDone, setHeadlineDone] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
@@ -27,23 +52,25 @@ export function HeroStage({ children }: HeroStageProps) {
   }, []);
 
   useEffect(() => {
-    if (headlineDone) return;
+    if (!enabled || headlineDone) return;
     const fallback = window.setTimeout(() => {
       setHeadlineDone(true);
     }, 4500);
     return () => window.clearTimeout(fallback);
-  }, [headlineDone]);
+  }, [enabled, headlineDone]);
 
   return (
     <>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <HeroMedia
-          readyForVideo={headlineDone}
-          onVideoPlaying={handleVideoPlaying}
-        />
+        {enabled && (
+          <HeroMedia
+            readyForVideo={headlineDone}
+            onVideoPlaying={handleVideoPlaying}
+          />
+        )}
         <div
           className={`absolute inset-0 motion-safe:transition-opacity motion-safe:duration-[1200ms] motion-safe:ease-in-out ${
-            videoPlaying
+            !enabled || videoPlaying
               ? "opacity-100"
               : "opacity-100 motion-safe:lg:opacity-25"
           }`}
@@ -56,29 +83,36 @@ export function HeroStage({ children }: HeroStageProps) {
 
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-16 sm:px-10 md:px-12 lg:px-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 py-10 sm:px-10 sm:py-16 md:px-12 lg:px-16">
         <div className="max-w-5xl">
           <h1 id="hero-heading" className="mb-6 text-center text-deep-green">
-            <StrokeText
-              text="Pedal against Drugs"
-              strokeColor="var(--brand-forest-green)"
-              fillColor="currentColor"
-              strokeStyle="solid"
-              strokeWidth={1.8}
-              drawDuration={1.4}
-              fillDelay={0.15}
-              stagger={0.04}
-              ease="power2.out"
-              trigger="mount"
-              initialSize={{ width: 879.56, height: 140.61 }}
-              fillMode="wipe"
-              wipeFrom="left"
-              fontSize={88}
-              fontWeight={800}
-              letterSpacing={-3}
-              hoverRedraw={true}
-              onInitialComplete={handleHeadlineComplete}
-            />
+            <span className="block text-[clamp(2rem,10.6vw,4rem)] font-bold leading-[1.05] tracking-[-0.045em] sm:hidden">
+              Pedal against <span className="block">Drugs</span>
+            </span>
+            <span className="hidden sm:block">
+              {enabled ? (
+                <StrokeText
+                  text={headline}
+                  strokeColor="var(--brand-forest-green)"
+                  fillColor="currentColor"
+                  strokeStyle="solid"
+                  strokeWidth={1.8}
+                  drawDuration={1.4}
+                  fillDelay={0.15}
+                  stagger={0.04}
+                  ease="power2.out"
+                  trigger="mount"
+                  initialSize={{ width: 879.56, height: 140.61 }}
+                  fillMode="wipe"
+                  wipeFrom="left"
+                  fontSize={88}
+                  fontWeight={700}
+                  letterSpacing={-3}
+                  hoverRedraw={true}
+                  onInitialComplete={handleHeadlineComplete}
+                />
+              ) : <StaticHeadline />}
+            </span>
           </h1>
         </div>
         {children}

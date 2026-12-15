@@ -25,6 +25,7 @@ export default function HeroVideo({
     <video
       ref={ref}
       src="https://res.cloudinary.com/iogt2eaj/video/upload/v1797053202/hero_loop.mp4"
+      poster="/images/hero-poster.webp"
       preload="metadata"
       muted
       loop

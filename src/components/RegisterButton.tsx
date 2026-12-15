@@ -1,21 +1,18 @@
-"use client";
-
 import { cn } from "@/lib/cn";
-import { eventConfig } from "@/data/eventConfig";
+import { getRegistration } from "@/lib/registration";
 
 interface RegisterButtonProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   variant?: "solid" | "outline";
-  label?: string;
 }
 
 export function RegisterButton({
   className,
   size = "md",
   variant = "solid",
-  label = "Register now",
 }: RegisterButtonProps) {
+  const { label, href } = getRegistration();
   const sizeClasses = {
     sm: "ui-button--small",
     md: "",
@@ -29,7 +26,7 @@ export function RegisterButton({
 
   return (
     <a
-      href={eventConfig.event.registrationUrl}
+      href={href}
       className={cn(
         "inline-flex ui-button",
         sizeClasses[size],

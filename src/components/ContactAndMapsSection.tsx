@@ -1,31 +1,15 @@
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-
-const COORDINATOR_GROUPS = [
-  {
-    title: "Event coordinators",
-    contacts: [
-      { role: "Chief Coordinator 1", phone: "+91 98421 00001" },
-      { role: "Chief Coordinator 2", phone: "+91 98421 00002" },
-    ],
-  },
-  {
-    title: "Student coordinators",
-    contacts: [
-      { role: "Student Coordinator 1", phone: "+91 98421 00003" },
-      { role: "Student Coordinator 2", phone: "+91 98421 00004" },
-    ],
-  },
-];
+import { eventConfig } from "@/data/eventConfig";
 
 const ROUTE_MAPS = [
   {
     title: "Men’s ride",
-    subtitle: "21 KM route",
+    subtitle: `${eventConfig.routes[0].category} route`,
     href: "https://maps.app.goo.gl/X8roxug88GTawFa3A?g_st=aw",
   },
   {
     title: "Women & Kids’ ride",
-    subtitle: "10 KM route",
+    subtitle: `${eventConfig.routes[1].category} route`,
     href: "https://maps.app.goo.gl/sVsnaoS3GLaFJB68A?g_st=aw",
   },
 ];
@@ -45,7 +29,7 @@ export function ContactAndMapsSection() {
           <div className="max-w-xl">
             <h2
               id="contact-maps-heading"
-              className="text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[0.98] tracking-[-0.06em] text-foreground"
+              className="text-[clamp(1.875rem,9vw,2.8rem)] sm:text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[0.98] tracking-[-0.06em] text-foreground"
             >
               Contact the team
               <span className="mt-1 block text-muted">We&apos;re here to help.</span>
@@ -72,7 +56,7 @@ export function ContactAndMapsSection() {
           </div>
 
           <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
-            {COORDINATOR_GROUPS.map((group) => (
+            {eventConfig.coordinatorGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="mb-4 text-sm font-semibold text-muted">
                   {group.title}
@@ -80,23 +64,30 @@ export function ContactAndMapsSection() {
                 <ul className="border-t border-border">
                   {group.contacts.map((contact) => (
                     <li key={contact.role} className="border-b border-border">
-                      <a
-                        href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                        aria-label={`Call ${contact.role} at ${contact.phone}`}
-                        className="group flex min-h-[76px] items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
-                      >
-                        <span className="min-w-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
-                          <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-forest-green">
-                            {contact.role}
+                      {eventConfig.isOfficialDetailsConfirmed ? (
+                        <a
+                          href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                          aria-label={`Call ${contact.role} at ${contact.phone}`}
+                          className="group flex min-h-[76px] items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
+                        >
+                          <span className="min-w-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
+                            <span className="block text-sm font-semibold text-foreground transition-colors group-hover:text-forest-green">
+                              {contact.role}
+                            </span>
+                            <span className="mt-1 block text-sm text-muted">
+                              {contact.phone}
+                            </span>
                           </span>
-                          <span className="mt-1 block text-sm text-muted">
-                            {contact.phone}
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-forest-green transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none">
+                            <Phone size={15} aria-hidden="true" />
                           </span>
-                        </span>
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-forest-green transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-forest-green group-hover:text-white motion-reduce:transition-none">
-                          <Phone size={15} aria-hidden="true" />
-                        </span>
-                      </a>
+                        </a>
+                      ) : (
+                        <div className="py-4 text-sm">
+                          <p className="font-semibold">{contact.role}</p>
+                          <p className="mt-1 text-muted">{contact.phone} · Coming soon</p>
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>

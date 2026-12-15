@@ -12,7 +12,7 @@ interface TimeLeft {
 
 interface FooterCountdownProps {
   targetTimestamp: number;
-  eventDateLabel?: string;
+  eventDateLabel: string;
   className?: string;
 }
 
@@ -44,7 +44,7 @@ function pad(value: number) {
 
 export function FooterCountdown({
   targetTimestamp,
-  eventDateLabel = "14 Feb 2027 · 06:00 AM IST",
+  eventDateLabel,
   className = "",
 }: FooterCountdownProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
@@ -92,15 +92,15 @@ export function FooterCountdown({
               ? `Time remaining until the Cyclothon starts: ${displayTime.days} days, ${displayTime.hours} hours, ${displayTime.minutes} minutes, ${displayTime.seconds} seconds`
               : `Countdown to the Cyclothon on ${eventDateLabel}`
         }
-        className="inline-flex max-w-full flex-nowrap items-start justify-center gap-x-2.5 sm:gap-x-4 md:gap-x-5"
+        className="inline-flex max-w-full flex-nowrap items-start justify-center gap-x-1.5 sm:gap-x-4 md:gap-x-5"
       >
         {units.map(({ value, label }, index) => (
           <Fragment key={label}>
             <div className="flex flex-col items-center">
-              <span key={value} className="countdown-value whitespace-nowrap text-[clamp(1.5rem,6.5vw,3.5rem)] font-light leading-none tracking-[-0.02em] text-white tabular-nums">
+              <span key={value} className="countdown-value whitespace-nowrap text-[clamp(1.5rem,6.5vw,3.5rem)] font-semibold leading-none tracking-[-0.02em] text-white tabular-nums">
                 {pad(value)}
               </span>
-              <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-white/55 sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="mt-2 text-xs font-medium uppercase tracking-[0.08em] text-white/80 sm:tracking-[0.18em]">
                 {label}
               </span>
             </div>

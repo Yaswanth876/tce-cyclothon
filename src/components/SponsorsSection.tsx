@@ -1,39 +1,13 @@
 import Image from "next/image";
-import {
-  Building2,
-  Handshake,
-  Star,
-  type LucideIcon,
-} from "lucide-react";
+import { Building2 } from "lucide-react";
 import { eventConfig } from "@/data/eventConfig";
-
-function SponsorLogoPlaceholder({
-  label,
-  Icon,
-}: {
-  label: string;
-  Icon: LucideIcon;
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={`${label} logo placeholder`}
-      className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-forest-green/30 bg-primary-tint text-forest-green transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105 group-hover:border-forest-green/60 motion-reduce:transition-none"
-    >
-      <Icon
-        size={20}
-        aria-hidden="true"
-        className="transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-      />
-      <span aria-hidden="true" className="text-[9px] font-semibold uppercase tracking-wide">
-        Logo
-      </span>
-    </div>
-  );
-}
 
 export function SponsorsSection() {
   const { sponsors } = eventConfig;
+  const tiers = [
+    { id: "title-sponsors", title: "Title sponsors", members: sponsors.titleSponsors },
+    { id: "event-partners", title: "Event partners", members: sponsors.eventPartners },
+  ];
 
   return (
     <section
@@ -45,7 +19,7 @@ export function SponsorsSection() {
         <header data-motion-reveal="stagger" className="mb-12 max-w-3xl">
           <h2
             id="sponsors-heading"
-            className="text-3xl font-light leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl"
+            className="text-[clamp(1.625rem,8vw,1.875rem)] font-light leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl"
           >
             Meet our <span className="text-primary">partners</span>
           </h2>
@@ -100,75 +74,31 @@ export function SponsorsSection() {
         </section>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
-          <section aria-labelledby="title-sponsors-heading">
-            <div className="mb-5">
-              <h3
-                id="title-sponsors-heading"
-                className="text-xl font-semibold text-deep-green"
-              >
-                Title sponsors
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                Sponsor details coming soon
-              </p>
-            </div>
-            <ul
-              data-motion-reveal="stagger"
-              className="grid gap-4 sm:grid-cols-2"
-            >
-              {sponsors.titleSponsors.map((sponsor, index) => (
-                <li key={`${sponsor.tier}-${index}`}>
-                  <article
-                    data-motion-surface
-                    className="group ui-card flex min-h-36 items-center gap-5 border-t-2 border-t-energy-gold p-6"
-                  >
-                    <SponsorLogoPlaceholder
-                      label={sponsor.name}
-                      Icon={Star}
-                    />
-                    <h4 className="text-base font-semibold text-foreground transition-colors group-hover:text-deep-green">
-                      {sponsor.name}
-                    </h4>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {tiers.map(({ id, title, members }) => {
+            const visible = members.filter(({ logoUrl }) => logoUrl && !logoUrl.includes("placeholder"));
+            if (!visible.length) return null;
 
-          <section aria-labelledby="event-partners-heading">
-            <div className="mb-5">
-              <h3
-                id="event-partners-heading"
-                className="text-xl font-semibold text-deep-green"
-              >
-                Event partners
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                Sponsor details coming soon
-              </p>
-            </div>
-            <ul
-              data-motion-reveal="stagger"
-              className="grid grid-cols-2 gap-3"
-            >
-              {sponsors.eventPartners.map((partner, index) => (
-                <li key={`${partner.tier}-${index}`}>
-                  <article
-                    data-motion-surface
-                    className="group ui-card flex min-h-36 items-center gap-3 p-5"
-                  >
-                    <SponsorLogoPlaceholder
-                      label={partner.name}
-                      Icon={Handshake}
-                    />
-                    <h4 className="text-sm font-semibold text-foreground transition-colors group-hover:text-deep-green">
-                      {partner.name}
-                    </h4>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </section>
+            return (
+              <section key={id} aria-labelledby={id}>
+                <h3 id={id} className="mb-5 text-xl font-semibold text-deep-green">
+                  {title}
+                </h3>
+                <ul data-motion-reveal="stagger" className="grid gap-4 sm:grid-cols-2">
+                  {visible.map(({ name, logoUrl, tier }) => (
+                    <li key={logoUrl}>
+                      <article
+                        data-motion-surface
+                        className={`ui-card flex min-h-36 items-center gap-3 p-5 ${tier === "title" ? "border-t-2 border-t-energy-gold" : ""}`}
+                      >
+                        <Image src={logoUrl} alt="" width={64} height={64} className="size-16 object-contain" />
+                        <h4 className="text-sm font-semibold text-foreground">{name}</h4>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
 
       </div>

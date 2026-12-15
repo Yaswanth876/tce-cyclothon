@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 const HeroVideo = dynamic(() => import("./HeroVideo"), { ssr: false });
 
-type DataConnection = EventTarget & { saveData?: boolean };
-
 export function HeroMedia({
   readyForVideo = true,
   onVideoPlaying,
@@ -18,21 +16,15 @@ export function HeroMedia({
   const [video, setVideo] = useState<"off" | "playing" | "paused">("off");
 
   useEffect(() => {
-    if (!container.current) return;
+    const hero = container.current?.closest("#hero");
+    if (!hero) return;
 
-    const desktop = window.matchMedia(
-      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
-    );
-    const { connection } = navigator as Navigator & {
-      connection?: DataConnection;
-    };
-    const eligible = () => desktop.matches && !connection?.saveData;
     let visible = false;
     let cancelPending: (() => void) | undefined;
 
     function update() {
       cancelPending?.();
-      if (!eligible() || !readyForVideo) {
+      if (!readyForVideo) {
         setVideo("off");
         return;
       }
@@ -60,19 +52,15 @@ export function HeroMedia({
       visible = entries[entries.length - 1].isIntersecting;
       update();
     });
-    observer.observe(container.current);
+    observer.observe(hero);
     update();
     window.addEventListener("load", update);
     document.addEventListener("visibilitychange", update);
-    desktop.addEventListener("change", update);
-    connection?.addEventListener("change", update);
     return () => {
       cancelPending?.();
       observer.disconnect();
       window.removeEventListener("load", update);
       document.removeEventListener("visibilitychange", update);
-      desktop.removeEventListener("change", update);
-      connection?.removeEventListener("change", update);
     };
   }, [readyForVideo]);
 

@@ -10,7 +10,7 @@ export function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80vh] md:min-h-[88vh] flex flex-col justify-center"
+      className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80svh] md:min-h-[88svh] flex flex-col justify-center"
     >
       <HeroStage>
         <div data-motion-reveal="stagger" className="max-w-5xl">
@@ -28,7 +28,7 @@ export function HeroSection() {
                 size={16}
                 className="shrink-0 text-forest-green transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
               />
-              {event.date ?? "14 Feb 2027"}
+              <time dateTime={event.isoDate}>{event.displayDate}</time>
             </span>
             <span className="group flex items-center gap-2">
               <MapPin
@@ -37,14 +37,14 @@ export function HeroSection() {
               />
               {event.city}, {event.state}
             </span>
-            <span>Flag-off: {event.flagOffTime ?? "TBD"}</span>
+            <span>Flag-off: {event.flagOffTime}</span>
           </div>
 
-          <div className="flex flex-wrap gap-3 sm:gap-4">
-            <RegisterButton size="lg" label="Register now" />
+          <div className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap sm:gap-4">
+            <RegisterButton size="lg" className="w-full min-[480px]:w-auto" />
             <a
               href="#route"
-              className="group inline-flex ui-button ui-button--secondary ui-button--large"
+              className="group inline-flex w-full min-[480px]:w-auto ui-button ui-button--secondary ui-button--large"
             >
               <span>Explore routes</span>
               <span

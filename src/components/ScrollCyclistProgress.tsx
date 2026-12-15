@@ -7,6 +7,9 @@ import {
   type CyclistHandle,
 } from "@/components/preloader/CyclistSilhouette";
 
+const Rider = memo(CyclistSilhouette);
+const ANGLE_STEP = Math.PI / 60; // Three degrees.
+
 function getMaxScroll() {
   const height = Math.max(
     document.documentElement.scrollHeight,
@@ -22,6 +25,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
   const facingRef = useRef<HTMLDivElement>(null);
   const riderRef = useRef<CyclistHandle>(null);
   const progressRef = useRef(0);
+  const endTarget = useRef<number | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -30,12 +34,14 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
     const facing = facingRef.current;
     if (!track || !fill || !bike || !facing) return;
 
+    const header = track.closest("header");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId: number | null = null;
-    let lastTime = 0;
+    let lastWheel = -Infinity;
+    let lastWheelie = false;
+    let scrolled = false;
     let maxScroll = 0;
     let targetY = window.scrollY;
-    let currentY = targetY;
     let targetProgress = 0;
     let direction = 1;
     let previousPercent = -1;
@@ -46,11 +52,14 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
       const pct = Math.round(progress * 100);
       fill.style.transform = `scaleX(${progress})`;
       bike.style.transform = `translate3d(${progress * travel}px, 0, 0)`;
-      riderRef.current?.ride(
-        THETA0 + (currentY / 160) * Math.PI * 2,
-        (currentY / 55) * Math.PI * 2,
-        pct === 100 ? 18 : 0
-      );
+      // The wheel turns faster than the crank, so its angle bounds both changes.
+      const wheel = (targetY / 55) * Math.PI * 2;
+      const wheelie = pct === 100;
+      if (!motionQuery.matches && (Math.abs(wheel - lastWheel) >= ANGLE_STEP || wheelie !== lastWheelie)) {
+        riderRef.current?.ride(THETA0 + (targetY / 160) * Math.PI * 2, wheel, wheelie ? 18 : 0);
+        lastWheel = wheel;
+        lastWheelie = wheelie;
+      }
       if (pct !== previousPercent) {
         track.setAttribute("aria-valuenow", String(pct));
         track.setAttribute("aria-valuetext", `${pct}% through the page`);
@@ -58,26 +67,18 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
       }
     };
 
-    const tick = (now: number) => {
+    const tick = () => {
       rafId = null;
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-      const dp = targetProgress - progressRef.current;
-      const ds = targetY - currentY;
-      if (!motionQuery.matches && (Math.abs(dp) > 0.0001 || Math.abs(ds) > 0.05)) {
-        const alpha = 1 - Math.exp(-14 * dt);
-        progressRef.current += dp * alpha;
-        currentY += ds * alpha;
-        rafId = requestAnimationFrame(tick);
-      } else {
-        progressRef.current = targetProgress;
-        currentY = targetY;
-      }
+      progressRef.current = targetProgress;
       paint();
     };
 
     const syncFromScroll = () => {
       const y = window.scrollY;
+      if (scrolled !== (y > 12)) {
+        scrolled = y > 12;
+        header?.toggleAttribute("data-scrolled", scrolled);
+      }
       const delta = y - targetY;
       if (Math.abs(delta) > 1 && Math.sign(delta) !== direction) {
         direction = Math.sign(delta);
@@ -86,26 +87,29 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
       targetY = y;
       targetProgress = maxScroll > 0 ? Math.max(0, Math.min(1, y / maxScroll)) : 0;
       if (rafId === null) {
-        lastTime = performance.now();
         rafId = requestAnimationFrame(tick);
       }
     };
 
     const measure = () => {
-      const nextMax = getMaxScroll();
-      // Scroll anchoring can move the page by exactly the navbar's height change.
-      // Keep the rider facing the user's direction through that adjustment.
-      if (window.scrollY > 0 && window.scrollY - targetY === nextMax - maxScroll) {
-        targetY = window.scrollY;
-      }
-      maxScroll = nextMax;
+      maxScroll = getMaxScroll();
       travel = Math.max(0, track.clientWidth - bike.offsetWidth - 2 * bike.offsetLeft);
       syncFromScroll();
     };
 
+    // content-visibility can replace estimated section heights during a jump.
+    // Correct only a completed End jump, never an interrupted user scroll.
+    const finishJump = () => {
+      const target = endTarget.current;
+      endTarget.current = null;
+      if (target === null || Math.abs(window.scrollY - target) > 1) return;
+      const bottom = getMaxScroll();
+      if (bottom > target + 1) window.scrollTo({ top: bottom, behavior: "instant" });
+    };
+
     measure();
-    progressRef.current = targetProgress;
-    paint();
+    window.addEventListener("scrollend", finishJump);
+    // Only document scroll changes window.scrollY. Nested panels keep their own progress.
     window.addEventListener("scroll", syncFromScroll, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("pageshow", measure);
@@ -115,6 +119,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scrollend", finishJump);
       window.removeEventListener("scroll", syncFromScroll);
       window.removeEventListener("resize", measure);
       window.removeEventListener("pageshow", measure);
@@ -126,6 +131,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
   const scrollToProgress = (nextProgress: number) => {
     const maxScroll = getMaxScroll();
     const clamped = Math.max(0, Math.min(1, nextProgress));
+    endTarget.current = clamped === 1 ? maxScroll : null;
     window.scrollTo({
       top: clamped * maxScroll,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -192,7 +198,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
           }}
           className="relative motion-safe:transition-transform motion-safe:duration-150"
         >
-          <CyclistSilhouette
+          <Rider
             t={5}
             rideRef={riderRef}
             className="w-full block"
@@ -214,7 +220,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
         onClick={handleTrackClick}
         onKeyDown={handleTrackKeyDown}
         title="Scroll progress. Click or use arrow keys to navigate."
-        className="relative block h-3 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
+        className="relative block h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-green"
       >
         <div
           aria-hidden="true"

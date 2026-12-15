@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { useDesktopEffects } from "@/lib/useDesktopEffects";
 import { cn } from "@/lib/cn";
 import { GALLERY_PHOTOS, GalleryPhoto } from "@/data/galleryData";
 import { GalleryLightbox } from "./GalleryLightbox";
@@ -23,32 +24,25 @@ const LOAD_MORE_INCREMENT = 12;
 
 export function GalleryMasonry() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [opener, setOpener] = useState<HTMLButtonElement | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
   const [colCount, setColCount] = useState<number>(2);
-  const [scrollAnimationAllowed, setScrollAnimationAllowed] = useState(false);
+  const scrollAnimationAllowed = useDesktopEffects();
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
-    );
     const lgQuery = window.matchMedia("(min-width: 1024px)");
     const xlQuery = window.matchMedia("(min-width: 1280px)");
 
-    const updateAnimationPreference = () =>
-      setScrollAnimationAllowed(mediaQuery.matches);
     const updateColCount = () =>
       setColCount(xlQuery.matches ? 4 : lgQuery.matches ? 3 : 2);
 
-    updateAnimationPreference();
     updateColCount();
-    mediaQuery.addEventListener("change", updateAnimationPreference);
     lgQuery.addEventListener("change", updateColCount);
     xlQuery.addEventListener("change", updateColCount);
     return () => {
-      mediaQuery.removeEventListener("change", updateAnimationPreference);
       lgQuery.removeEventListener("change", updateColCount);
       xlQuery.removeEventListener("change", updateColCount);
     };
@@ -229,7 +223,7 @@ export function GalleryMasonry() {
           </p>
           <h2
             id="gallery-heading"
-            className="text-3xl font-light leading-tight tracking-tight text-white sm:text-4xl md:text-5xl"
+            className="text-[clamp(1.625rem,8vw,1.875rem)] font-light leading-tight tracking-tight text-white sm:text-4xl md:text-5xl"
           >
             TCE Cyclothon in photos
           </h2>
@@ -269,7 +263,7 @@ export function GalleryMasonry() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-white/70">
+        <div className="flex items-center gap-2 text-xs font-mono text-white/80">
           <Camera size={13} className="text-soft-mint" />
           <span>
             Showing {displayedPhotos.length} of {filteredPhotos.length} photos
@@ -300,7 +294,11 @@ export function GalleryMasonry() {
                   type="button"
                   aria-label={`Open ${photo.title} photo`}
                   data-cursor-label="View"
-                  onClick={() => setSelectedPhoto(photo)}
+                  aria-haspopup="dialog"
+                  onClick={(event) => {
+                    setOpener(event.currentTarget);
+                    setSelectedPhoto(photo);
+                  }}
                   className={cn(
                     "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
                     "select-none"
@@ -365,7 +363,7 @@ export function GalleryMasonry() {
           </div>
         ) : filteredPhotos.length > INITIAL_VISIBLE_COUNT ? (
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-white/70">
+            <span className="text-xs font-mono text-white/80">
               Showing all {filteredPhotos.length} photos
             </span>
             <button
@@ -383,22 +381,11 @@ export function GalleryMasonry() {
       {/* Fullscreen Lightbox Modal */}
       {selectedPhoto && (
         <GalleryLightbox
-          photo={selectedPhoto}
+          photos={filteredPhotos}
           currentIndex={selectedIndex}
-          totalCount={filteredPhotos.length}
+          opener={opener}
           onClose={() => setSelectedPhoto(null)}
-          onNavigate={(direction) => {
-            const currentIndex = filteredPhotos.findIndex(
-              (p) => p.id === selectedPhoto.id
-            );
-            if (currentIndex === -1) return;
-            const nextIndex =
-              direction === "next"
-                ? (currentIndex + 1) % filteredPhotos.length
-                : (currentIndex - 1 + filteredPhotos.length) %
-                  filteredPhotos.length;
-            setSelectedPhoto(filteredPhotos[nextIndex]);
-          }}
+          onNavigate={setSelectedPhoto}
         />
       )}
       </div>

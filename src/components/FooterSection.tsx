@@ -2,8 +2,7 @@
 import { eventConfig } from "@/data/eventConfig";
 import { ArrowUpRight } from "lucide-react";
 import { FooterCountdown } from "./FooterCountdown";
-
-const EVENT_START_TIMESTAMP = new Date("2027-02-14T06:00:00+05:30").getTime();
+import { getRegistration } from "@/lib/registration";
 
 const FOOTER_LINKS = [
   { label: "Mission", href: "#mission" },
@@ -15,6 +14,7 @@ const FOOTER_LINKS = [
 
 export function FooterSection() {
   const { event } = eventConfig;
+  const { label, href } = getRegistration();
 
   return (
     <footer className="bg-background px-3 pb-3 sm:px-4 sm:pb-4">
@@ -32,15 +32,16 @@ export function FooterSection() {
           </h2>
 
           <FooterCountdown
-            targetTimestamp={EVENT_START_TIMESTAMP}
+            targetTimestamp={event.startTimestamp}
+            eventDateLabel={`${event.displayDate} · ${event.flagOffTime} IST`}
             className="min-w-0 justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end"
           />
 
           <a
-            href={event.registrationUrl}
-            className="group inline-flex ui-button ui-button--secondary ui-button--small w-fit min-h-10 px-4 text-xs sm:min-h-11 sm:px-5 sm:text-sm lg:col-start-1 lg:justify-self-start"
+            href={href}
+            className="group inline-flex ui-button ui-button--secondary ui-button--small w-fit min-h-11 px-4 text-sm sm:px-5 lg:col-start-1 lg:justify-self-start"
           >
-            Register now
+            {label}
             <ArrowUpRight
               size={15}
               aria-hidden="true"
@@ -56,12 +57,12 @@ export function FooterSection() {
           className="mx-auto max-w-7xl px-2 py-2.5 sm:px-10 sm:py-5 md:px-16 lg:px-24"
         >
           <nav aria-label="Footer navigation">
-            <ul className="scrollbar-hide flex flex-nowrap items-center justify-between gap-x-1 overflow-x-auto whitespace-nowrap text-[11px] text-white/75 sm:justify-center sm:gap-x-4 sm:text-sm">
+            <ul className="scrollbar-hide flex flex-wrap items-center justify-center gap-x-1 overflow-x-auto whitespace-nowrap text-sm text-white/80 sm:gap-x-4">
               {FOOTER_LINKS.map(({ label, href }) => (
                 <li key={`${label}-${href}`} className="shrink-0">
                   <a
                     href={href}
-                    className="inline-flex min-h-11 items-center px-1.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-mint sm:px-2 motion-reduce:transition-none"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-mint sm:px-2 motion-reduce:transition-none"
                   >
                     <span className="ui-link-label">{label}</span>
                   </a>

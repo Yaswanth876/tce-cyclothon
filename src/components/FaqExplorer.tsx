@@ -4,7 +4,13 @@ import { useState } from "react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { Search, X } from "lucide-react";
 import { FAQ_CATEGORIES, FAQS, type FaqFilterId } from "@/data/faqData";
+import { eventConfig } from "@/data/eventConfig";
 import { FaqAccordion } from "./FaqAccordion";
+
+const availableFaqs = FAQS.filter((faq) => eventConfig.isOfficialDetailsConfirmed || !faq.pending);
+const categories = FAQ_CATEGORIES.filter(({ id }) =>
+  id === "all" || availableFaqs.some((faq) => faq.category === id)
+);
 
 export function FaqExplorer() {
   const [activeCategory, setActiveCategory] =
@@ -16,7 +22,7 @@ export function FaqExplorer() {
   });
   const normalizedQuery = query.trim().toLowerCase();
 
-  const filteredFaqs = FAQS.filter((faq) => {
+  const filteredFaqs = availableFaqs.filter((faq) => {
     const matchesCategory =
       activeCategory === "all" || faq.category === activeCategory;
     const searchableText = `${faq.question} ${faq.answer}`.toLowerCase();
@@ -52,7 +58,7 @@ export function FaqExplorer() {
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear FAQ search"
-            className="panel-switch-enter absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green"
+            className="panel-switch-enter absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green"
           >
             <X size={16} aria-hidden="true" />
           </button>
@@ -65,7 +71,7 @@ export function FaqExplorer() {
           aria-label="Filter questions by category"
           className="flex flex-wrap gap-x-3 gap-y-1 border-b border-border pb-1 sm:flex-nowrap sm:gap-x-4"
         >
-          {FAQ_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isSelected = activeCategory === category.id;
             return (
               <button
@@ -86,6 +92,10 @@ export function FaqExplorer() {
         {filteredFaqs.length}{" "}
         {filteredFaqs.length === 1 ? "question" : "questions"} found
       </p>
+
+      {availableFaqs.length < FAQS.length && (
+        <p className="mb-4 text-sm text-muted">Details coming soon</p>
+      )}
 
       <div ref={resultsParent}>
         {filteredFaqs.length > 0 ? (

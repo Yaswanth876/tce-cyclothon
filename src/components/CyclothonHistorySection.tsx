@@ -1,5 +1,7 @@
+import { eventConfig } from "@/data/eventConfig";
 import { CyclistSilhouette } from "@/components/preloader/CyclistSilhouette";
 
+const { event, routes } = eventConfig;
 const EDITIONS = [
   {
     period: "March 2020",
@@ -18,12 +20,12 @@ const EDITIONS = [
     impact: "450+ riders · 21 KM circuit",
   },
   {
-    period: "February 2027",
-    dateTime: "2027-02",
+    period: event.displayDate,
+    dateTime: event.isoDate,
     title: "Pedal Against Drugs",
     description:
-    "The 2027 ride promotes drug awareness across Madurai. Riders receive a finisher medal and E-Certificate.",
-    impact: "20.2 KM Adults · Mini Ride · SDG 3.5",
+      `The ${event.isoDate.slice(0, 4)} ride promotes drug awareness across Madurai. Riders receive a finisher medal and E-Certificate.`,
+    impact: `${routes.map(({ category, label }) => `${category} ${label}`).join(" · ")} · SDG 3.5`,
   },
 ];
 
@@ -40,7 +42,7 @@ export function CyclothonHistorySection() {
           </p>
           <h2
             id="history-heading"
-            className="text-3xl font-light leading-tight tracking-tight text-foreground sm:text-4xl"
+            className="text-[clamp(1.625rem,8vw,1.875rem)] font-light leading-tight tracking-tight text-foreground sm:text-4xl"
           >
             TCE Cyclothon through the years
           </h2>

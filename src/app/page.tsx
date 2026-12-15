@@ -1,3 +1,4 @@
+import { MobileRegistrationBar } from "@/components/MobileRegistrationBar";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { MissionSection } from "@/components/MissionSection";
@@ -9,14 +10,12 @@ import { SponsorsSection } from "@/components/SponsorsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
-import { MotionEnhancements } from "@/components/MotionEnhancements";
-import LazyGridScan from "@/components/ui/LazyGridScan";
+import BackgroundScene from "@/components/ui/BackgroundScene";
 
 export default function Home() {
   return (
     <>
-      <MotionEnhancements />
-      <LazyGridScan />
+      <BackgroundScene />
       <Navbar />
       <main className="relative z-10">
         <HeroSection />
@@ -30,6 +29,7 @@ export default function Home() {
         <ContactAndMapsSection />
       </main>
       <FooterSection />
+      <MobileRegistrationBar />
     </>
   );
 }
