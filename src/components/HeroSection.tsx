@@ -1,10 +1,19 @@
 import { MapPin, Calendar } from "lucide-react";
+import { getImageProps } from "next/image";
 import { HeroStage } from "./HeroStage";
 import { RegisterButton } from "./RegisterButton";
 import { eventConfig } from "@/data/eventConfig";
 
 export function HeroSection() {
   const { event } = eventConfig;
+  const { props: campus } = getImageProps({
+    src: "/images/tce.webp",
+    alt: "",
+    width: 1280,
+    height: 499,
+    sizes: "(min-width: 640px) max(100vw, min(98svh, 1150px)), max(100vw, min(67svh, 658px))",
+    loading: "eager",
+  });
 
   return (
     <section
@@ -12,16 +21,29 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative mx-3 md:mx-4 mt-3 md:mt-4 rounded-3xl overflow-hidden min-h-[80svh] md:min-h-[88svh] flex flex-col justify-center"
     >
+      <picture className="hero-campus pointer-events-none absolute inset-x-0 top-0 z-[2]">
+        <source
+          media="(width < 1024px), (pointer: coarse), (hover: none)"
+          srcSet={campus.srcSet}
+          sizes={campus.sizes}
+        />
+        <img
+          src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+          alt=""
+          loading="eager"
+          className="size-full object-cover object-top"
+        />
+      </picture>
       <HeroStage>
         <div data-motion-reveal="stagger" className="max-w-5xl">
           <p
-            className="mt-8 sm:mt-12 mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mt-5 sm:mt-12 mb-4 sm:mb-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {event.venue}
           </p>
 
           <div
-            className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-charcoal sm:text-base"
+            className="mb-6 sm:mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-charcoal sm:text-base"
           >
             <span className="group flex items-center gap-2">
               <Calendar

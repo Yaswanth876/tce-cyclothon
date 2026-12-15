@@ -11,11 +11,11 @@ const headline = "Pedal against Drugs";
 function StaticHeadline() {
   return (
     <span
-      className="relative mx-auto block w-full max-w-[879.56px]"
+      className="relative block w-full max-w-[879.56px]"
       style={{ containerType: "inline-size", aspectRatio: "879.56 / 140.61" }}
     >
       <span
-        className="absolute inset-0 grid place-items-center whitespace-nowrap leading-none"
+        className="absolute inset-0 flex items-center whitespace-nowrap leading-none"
         style={{ fontSize: "10cqw", fontWeight: 700, letterSpacing: "-0.034em" }}
       >
         {headline}
@@ -85,7 +85,7 @@ export function HeroStage({ children }: HeroStageProps) {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 py-10 sm:px-10 sm:py-16 md:px-12 lg:px-16">
         <div className="max-w-5xl">
-          <h1 id="hero-heading" className="mb-6 text-center text-deep-green">
+          <h1 id="hero-heading" className="mb-6 text-left text-deep-green">
             <span className="block text-[clamp(2rem,10.6vw,4rem)] font-bold leading-[1.05] tracking-[-0.045em] sm:hidden">
               Pedal against <span className="block">Drugs</span>
             </span>

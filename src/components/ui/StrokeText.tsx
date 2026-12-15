@@ -450,7 +450,6 @@ const StrokeText = ({
             position: "relative",
             containerType: "inline-size",
             maxWidth: initialSize.width,
-            marginInline: "auto",
             aspectRatio: `${initialSize.width} / ${initialSize.height}`,
           }),
           "--stroke-text-width": `${box ? box.width : 600}px`,
@@ -461,7 +460,7 @@ const StrokeText = ({
     >
       {initialSize && (
         <span
-          className="pointer-events-none absolute inset-0 grid place-items-center whitespace-nowrap"
+          className="pointer-events-none absolute inset-0 flex items-center whitespace-nowrap"
           style={{
             fontFamily,
             fontWeight,
@@ -478,10 +477,17 @@ const StrokeText = ({
       <svg
         className="stroke-text__svg"
         viewBox={viewBox}
-        preserveAspectRatio="xMidYMid meet"
+        preserveAspectRatio="xMinYMid meet"
         aria-hidden="true"
         style={{
-          ...(initialSize && { position: "absolute", inset: 0, height: "100%" }),
+          ...(initialSize && {
+            position: "absolute",
+            top: 0,
+            left: 0,
+            height: "100%",
+            // Offset the viewBox padding so the first letter stays aligned.
+            transform: box ? `translateX(${(box.x / box.width) * 100}%)` : undefined,
+          }),
           visibility: box ? undefined : "hidden",
         }}
       >

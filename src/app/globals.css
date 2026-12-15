@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+@media (width < 1024px), (pointer: coarse), (hover: none) {
+  #hero {
+    --campus-height: clamp(9rem, 26svh, 16rem);
+    padding-top: calc(var(--campus-height) - 2rem);
+  }
+
+  .hero-campus {
+    height: var(--campus-height);
+    mask-image: linear-gradient(to bottom, black 58%, transparent);
+  }
+
+  @media (width >= 640px) {
+    #hero {
+      --campus-height: clamp(14rem, 38svh, 28rem);
+      padding-top: calc(var(--campus-height) - 4rem);
+    }
+  }
+}
+
 /* A pair of racing stripes passes through the lettering once per hover. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   #hero-heading:hover {
