@@ -210,12 +210,14 @@ export function GalleryMasonry() {
       aria-labelledby="gallery-heading"
       className="relative w-full border-t border-white/10 bg-deep-green py-section text-white"
     >
-      <TargetCursor
-        container={sectionRef}
-        spinDuration={2}
-        hideDefaultCursor
-        parallaxOn
-      />
+      {!selectedPhoto && (
+        <TargetCursor
+          container={sectionRef}
+          spinDuration={2}
+          hideDefaultCursor
+          parallaxOn
+        />
+      )}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header data-motion-reveal="stagger" className="mb-9 max-w-2xl">
           <p className="mb-3 text-sm font-semibold text-soft-mint">
@@ -263,8 +265,8 @@ export function GalleryMasonry() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-white/80">
-          <Camera size={13} className="text-soft-mint" />
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-mono text-white/85 sm:self-auto">
+          <Camera size={13} className="text-soft-mint" aria-hidden="true" />
           <span>
             Showing {displayedPhotos.length} of {filteredPhotos.length} photos
           </span>

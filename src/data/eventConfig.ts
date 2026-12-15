@@ -113,7 +113,7 @@ export const eventConfig: EventConfig = {
     get displayDate() {
       return start.toLocaleDateString("en-GB", {
         day: "numeric", month: "long", year: "numeric", timeZone,
-      }) + (eventConfig.isOfficialDetailsConfirmed ? "" : " (tentative)");
+      });
     },
     startTimestamp,
     flagOffTime: start.toLocaleTimeString("en-US", {

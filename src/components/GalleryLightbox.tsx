@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, type PointerEvent } from "react";
-import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryPhoto } from "@/data/galleryData";
 import { useModalDialog } from "@/lib/useModalDialog";
 
@@ -21,7 +21,8 @@ type Drag = {
   axis?: "x" | "y";
 };
 
-const control = "grid size-12 shrink-0 place-items-center rounded-full bg-deep-green/95 text-white hover:bg-forest-green focus-visible:outline-white";
+const controlButton =
+  "grid size-11 shrink-0 place-items-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95";
 
 export function GalleryLightbox({
   photos,
@@ -34,9 +35,33 @@ export function GalleryLightbox({
   const rail = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const animation = useRef<Animation | null>(null);
+  const closeTimer = useRef<number | null>(null);
+  const [isClosing, setIsClosing] = useState(false);
+
   const photo = photos[currentIndex];
   const adjacent = (offset: number) =>
     photos[(currentIndex + offset + photos.length) % photos.length];
+
+  const settleRef = useRef<(step: number, dismiss?: boolean) => void>(() => {});
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        settleRef.current(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        settleRef.current(1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (closeTimer.current !== null) {
+        window.clearTimeout(closeTimer.current);
+      }
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const element = rail.current;
@@ -48,14 +73,32 @@ export function GalleryLightbox({
     };
   }, [currentIndex]);
 
+  function requestClose() {
+    if (closeTimer.current !== null || isClosing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    setIsClosing(true);
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = null;
+      onClose();
+    }, 210);
+  }
+
   function settle(step: number, dismiss = false) {
+    if (isClosing) return;
+    if (dismiss) {
+      requestClose();
+      return;
+    }
+
     const element = rail.current;
     if (!element || animation.current) return;
     drag.current = null;
 
     const finish = () => {
-      if (dismiss) onClose();
-      else if (step) onNavigate(adjacent(step));
+      if (step) onNavigate(adjacent(step));
       else {
         element.style.transform = "";
         animation.current?.cancel();
@@ -68,17 +111,23 @@ export function GalleryLightbox({
       return;
     }
 
-    const end = dismiss ? "translateY(100vh)" : `translateX(${-step * 100}%)`;
     const slide = element.animate(
-      [{ transform: element.style.transform || "translateX(0)" }, { transform: end }],
+      [
+        { transform: element.style.transform || "translateX(0)" },
+        { transform: `translateX(${-step * 100}%)` },
+      ],
       { duration: 220, easing: "ease-out", fill: "forwards" }
     );
     animation.current = slide;
     slide.onfinish = finish;
   }
 
+  useEffect(() => {
+    settleRef.current = settle;
+  });
+
   function start(event: PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || event.button !== 0 || animation.current) return;
+    if (!event.isPrimary || event.button !== 0 || animation.current || isClosing) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -108,84 +157,92 @@ export function GalleryLightbox({
   return (
     <dialog
       ref={dialog}
-      aria-labelledby="photo-title"
-      aria-describedby="photo-caption"
+      data-closing={isClosing ? "true" : undefined}
+      aria-label={`${photo.title} (${currentIndex + 1} of ${photos.length})`}
+      onClick={(event) => {
+        if (event.target === dialog.current) requestClose();
+      }}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        requestClose();
       }}
       onKeyDown={(event) => {
         trapTab(event);
-        if (event.key === "ArrowLeft") settle(-1);
-        if (event.key === "ArrowRight") settle(1);
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-none bg-deep-green/95 p-0 text-white backdrop:bg-deep-green open:flex open:flex-col"
+      className="gallery-lightbox-dialog fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-none border-0 bg-transparent p-0 text-white open:flex open:items-center open:justify-center"
     >
-      <div className="flex shrink-0 items-center justify-between px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:px-6">
-        <span className="inline-flex items-center gap-2 text-sm font-medium tabular-nums">
-          <Camera size={16} aria-hidden="true" />
-          {currentIndex + 1} / {photos.length}
-        </span>
-        <button type="button" onClick={onClose} className={control} aria-label="Close photo preview">
-          <X size={28} aria-hidden="true" />
-        </button>
-      </div>
+      {/* Top-right Close Button */}
+      <button
+        type="button"
+        onClick={requestClose}
+        className={`${controlButton} fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-20 sm:top-6 sm:right-6`}
+        aria-label="Close photo preview"
+      >
+        <X size={22} aria-hidden="true" />
+      </button>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden">
-        <div
-          className="h-full touch-none select-none"
-          onPointerDown={start}
-          onPointerMove={move}
-          onPointerUp={release}
-          onPointerCancel={() => settle(0)}
-        >
-          {/* Eager neighbours share the same responsive sources when moved into view. */}
-          <div ref={rail} className="pointer-events-none relative h-full">
-            {[-1, 0, 1].map((offset) => {
-              const item = adjacent(offset);
-              return (
-                <div
-                  key={item.id}
-                  aria-hidden={offset !== 0}
-                  className="absolute inset-0"
-                  style={{ transform: `translateX(${offset * 100}%)` }}
-                >
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.subtitle}
-                    fill
-                    sizes="100vw"
-                    loading="eager"
-                    fetchPriority={offset ? "low" : "auto"}
-                    draggable={false}
-                    className="object-contain"
-                  />
-                </div>
-              );
-            })}
-          </div>
+      {/* Previous Button */}
+      <button
+        type="button"
+        onClick={() => settle(-1)}
+        className={`${controlButton} fixed top-1/2 left-3 z-20 -translate-y-1/2 sm:left-6`}
+        aria-label="Previous photo"
+      >
+        <ChevronLeft size={24} aria-hidden="true" />
+      </button>
+
+      {/* Next Button */}
+      <button
+        type="button"
+        onClick={() => settle(1)}
+        className={`${controlButton} fixed top-1/2 right-3 z-20 -translate-y-1/2 sm:right-6`}
+        aria-label="Next photo"
+      >
+        <ChevronRight size={24} aria-hidden="true" />
+      </button>
+
+      {/* Centered Image Only */}
+      <div
+        className="relative flex h-full w-full items-center justify-center touch-none select-none"
+        onPointerDown={start}
+        onPointerMove={move}
+        onPointerUp={release}
+        onPointerCancel={() => settle(0)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) requestClose();
+        }}
+      >
+        <div ref={rail} className="pointer-events-none relative flex h-full w-full items-center justify-center">
+          {[-1, 0, 1].map((offset) => {
+            const item = adjacent(offset);
+            return (
+              <div
+                key={item.id}
+                aria-hidden={offset !== 0}
+                className="absolute inset-0 flex items-center justify-center p-4 sm:p-12"
+                style={{ transform: `translateX(${offset * 100}%)` }}
+              >
+                <Image
+                  src={item.imageUrl}
+                  alt={item.subtitle}
+                  width={item.width}
+                  height={item.height}
+                  sizes="(max-width: 639px) 88vw, (max-width: 1180px) 82vw, 960px"
+                  quality={90}
+                  loading="eager"
+                  fetchPriority={offset ? "low" : "auto"}
+                  draggable={false}
+                  style={{
+                    aspectRatio: `${item.width} / ${item.height}`,
+                    width: `min(var(--lb-w, 88vw), calc(var(--lb-h, 76dvh) * ${item.width} / ${item.height}))`,
+                    height: "auto",
+                  }}
+                  className="pointer-events-auto rounded-2xl object-contain shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:rounded-3xl sm:[--lb-h:82dvh] sm:[--lb-w:min(82vw,960px)]"
+                />
+              </div>
+            );
+          })}
         </div>
-        <button
-          type="button"
-          onClick={() => settle(-1)}
-          className={`${control} absolute top-1/2 left-2 -translate-y-1/2 sm:left-6`}
-          aria-label="Previous photo"
-        >
-          <ChevronLeft size={30} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => settle(1)}
-          className={`${control} absolute top-1/2 right-2 -translate-y-1/2 sm:right-6`}
-          aria-label="Next photo"
-        >
-          <ChevronRight size={30} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div aria-live="polite" className="mt-3 max-h-[30dvh] shrink-0 overflow-y-auto overscroll-contain rounded-t-3xl bg-deep-green px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:text-center">
-        <h2 id="photo-title" className="text-base font-semibold">{photo.title}</h2>
-        <p id="photo-caption" className="mx-auto mt-1 max-w-2xl text-sm text-white/80">{photo.caption}</p>
       </div>
     </dialog>
   );

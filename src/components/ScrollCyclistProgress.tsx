@@ -45,13 +45,16 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
     let targetProgress = 0;
     let direction = 1;
     let previousPercent = -1;
-    let travel = 0;
+    let trackWidth = 0;
+    let bikeWidth = 0;
 
     const paint = () => {
       const progress = progressRef.current;
       const pct = Math.round(progress * 100);
       fill.style.transform = `scaleX(${progress})`;
-      bike.style.transform = `translate3d(${progress * travel}px, 0, 0)`;
+      // Follow the fill edge, keeping both wheels on screen at either end.
+      const x = Math.max(0, Math.min(progress * trackWidth - bikeWidth / 2, trackWidth - bikeWidth));
+      bike.style.transform = `translate3d(${x}px, 0, 0)`;
       // The wheel turns faster than the crank, so its angle bounds both changes.
       const wheel = (targetY / 55) * Math.PI * 2;
       const wheelie = pct === 100;
@@ -93,7 +96,8 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
 
     const measure = () => {
       maxScroll = getMaxScroll();
-      travel = Math.max(0, track.clientWidth - bike.offsetWidth - 2 * bike.offsetLeft);
+      trackWidth = track.clientWidth;
+      bikeWidth = bike.offsetWidth;
       syncFromScroll();
     };
 
@@ -183,12 +187,12 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
   return (
     <aside
       aria-label="Page scroll progress"
-      className="absolute bottom-0 left-0 right-0 z-40 select-none"
+      className="absolute inset-x-0 bottom-0 z-30 select-none [--track-height:3.5px]"
     >
       {/* Cyclist silhouette riding on top of the progress bar */}
       <div
         ref={bikeRef}
-        className="pointer-events-none absolute bottom-[3px] left-[6px] w-[26px] sm:left-[12px] sm:w-[32px] will-change-transform"
+        className="pointer-events-none absolute bottom-[var(--track-height)] left-0 w-6 will-change-transform sm:w-[30px]"
       >
         <div
           ref={facingRef}
@@ -198,10 +202,11 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
           }}
           className="relative motion-safe:transition-transform motion-safe:duration-150"
         >
+          {/* The axle midpoint is 46 units right of center in the 945-unit SVG. */}
           <Rider
             t={5}
             rideRef={riderRef}
-            className="w-full block"
+            className="block w-full -translate-x-[4.87%]"
           />
         </div>
       </div>
@@ -224,7 +229,7 @@ export const ScrollCyclistProgress = memo(function ScrollCyclistProgress() {
       >
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[3.5px] bg-deep-green/15"
+          className="absolute inset-x-0 bottom-0 h-[var(--track-height)] bg-deep-green/15"
         >
           <div
             ref={fillRef}

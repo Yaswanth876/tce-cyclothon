@@ -101,20 +101,25 @@ export function Navbar({
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    const previousRootOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    const onScrollBlock = (event: Event) => {
+      if (event.target instanceof Node && panel.contains(event.target)) {
+        if (panel.scrollHeight > panel.clientHeight) return;
+      }
+      event.preventDefault();
+    };
+
     button.focus({ preventScroll: true });
     desktop.addEventListener("change", close);
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onOutsideClick);
+    document.addEventListener("wheel", onScrollBlock, { passive: false });
+    document.addEventListener("touchmove", onScrollBlock, { passive: false });
     return () => {
-      document.documentElement.style.overflow = previousRootOverflow;
-      document.body.style.overflow = previousOverflow;
       desktop.removeEventListener("change", close);
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("click", onOutsideClick);
+      document.removeEventListener("wheel", onScrollBlock);
+      document.removeEventListener("touchmove", onScrollBlock);
       button.focus({ preventScroll: true });
     };
   }, [menuOpen]);
@@ -169,9 +174,10 @@ export function Navbar({
             className={cn(
               mobile
                 ? "flex min-h-12 w-full items-center rounded-xl px-3 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 motion-safe:hover:translate-x-1 hover:bg-primary-tint hover:text-forest-green focus-visible:outline-none focus-visible:bg-primary-tint motion-reduce:transition-none"
-                : "inline-flex min-h-11 min-w-11 items-center rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
-              mobile ? "text-foreground" : "text-foreground/70",
-              "aria-[current=location]:bg-forest-green aria-[current=location]:text-white aria-[current=location]:hover:bg-forest-green aria-[current=location]:hover:text-white"
+                : "flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-[background-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:bg-background hover:text-foreground motion-reduce:transition-none",
+              mobile
+                ? "text-foreground aria-[current=location]:bg-soft-mint aria-[current=location]:text-forest-green aria-[current=location]:hover:bg-soft-mint aria-[current=location]:hover:text-forest-green"
+                : "text-foreground/70 aria-[current=location]:bg-forest-green aria-[current=location]:text-white aria-[current=location]:hover:bg-forest-green aria-[current=location]:hover:text-white"
             )}
           >
             {label}
@@ -183,14 +189,15 @@ export function Navbar({
   return (
     <header
       ref={header}
-      className="sticky top-0 z-50 w-full border-b border-border bg-white transition-[background-color,box-shadow,border-color] duration-300 data-scrolled:shadow-card lg:data-scrolled:bg-white/95 lg:data-scrolled:backdrop-blur-md motion-reduce:transition-none"
+      className="sticky top-0 z-50 w-full bg-white transition-[background-color,box-shadow,border-color] duration-300 data-scrolled:shadow-card lg:data-scrolled:bg-white/95 lg:data-scrolled:backdrop-blur-md motion-reduce:transition-none"
     >
+      {/* Keep controls above the slider while letting taps in the gaps reach it. */}
       <div
-        className="mx-auto flex max-w-[1440px] items-center justify-between px-4 pt-1 pb-11 sm:px-8 lg:px-16 lg:pt-2"
+        className="pointer-events-none relative z-40 mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 pt-0.5 pb-[18px] sm:px-8 sm:pt-1 sm:pb-6 xl:grid-cols-[1fr_auto_1fr] [&>*]:pointer-events-auto"
       >
         <a
           href="#hero"
-          className="group flex min-h-11 shrink-0 items-center"
+          className="group flex min-h-11 items-center justify-self-start"
           aria-label="TCE Cyclothon home"
         >
           {DEFAULT_BRAND_LOGOS.map((logo, index) => (
@@ -204,7 +211,7 @@ export function Navbar({
               preload={index === 0}
               sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(
-                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.015] sm:h-12 sm:max-w-[340px] lg:h-14 motion-reduce:transition-none",
+                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.015] sm:h-11 sm:max-w-[340px] motion-reduce:transition-none",
                 logo.visibilityClass
               )}
             />
@@ -212,12 +219,12 @@ export function Navbar({
         </a>
 
         <nav aria-label="Main navigation" className="hidden xl:block">
-          <ul className="flex items-center gap-1" role="list">
+          <ul className="flex items-center gap-0.5" role="list">
             {renderLinks()}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-self-end gap-2">
           <a
             href={registerHref}
             className="group ui-button ui-button--primary hidden whitespace-nowrap md:inline-flex"
@@ -264,12 +271,12 @@ export function Navbar({
       >
         <nav aria-label="Mobile navigation">
           <ul
-            className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-4 sm:px-8"
+            className="mx-auto flex max-w-6xl flex-col gap-0.5 px-4 py-3 sm:px-8"
             role="list"
           >
             {renderLinks(true)}
           </ul>
-          <div className="mx-auto max-w-[1440px] px-4 pb-5 sm:px-8">
+          <div className="mx-auto max-w-6xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
             <a
               href={registerHref}
               onClick={(event) => handleMobileLinkClick(event, registerHref)}
