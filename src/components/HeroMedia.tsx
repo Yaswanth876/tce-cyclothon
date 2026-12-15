@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const HeroVideo = dynamic(() => import("./HeroVideo"), { ssr: false });
@@ -66,6 +67,14 @@ export function HeroMedia({
 
   return (
     <div ref={container} className="absolute inset-0">
+      <Image
+        src="/images/hero-poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="calc(100vw - 1.5rem)"
+        className="object-cover object-center lg:hidden"
+      />
       {video !== "off" && (
         <HeroVideo playing={video === "playing"} onPlaying={onVideoPlaying} />
       )}
