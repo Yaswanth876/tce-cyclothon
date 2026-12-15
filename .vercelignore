@@ -1,0 +1,7 @@
+/scripts/
+/photos/
+/gallery-test-shots/
+/mobile-test-shots/
+/skills-lock.json
+*.md
+!README.md
