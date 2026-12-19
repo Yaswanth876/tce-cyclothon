@@ -189,7 +189,7 @@ export function Navbar({
   return (
     <header
       ref={header}
-      className="sticky top-0 z-50 w-full bg-white transition-[background-color,box-shadow,border-color] duration-300 data-scrolled:shadow-card lg:data-scrolled:bg-white/95 lg:data-scrolled:backdrop-blur-md motion-reduce:transition-none"
+      className="sticky top-0 z-50 w-full bg-white transition-[background-color,border-color] duration-300 data-scrolled:shadow-card lg:data-scrolled:bg-white/95 lg:data-scrolled:backdrop-blur-md motion-reduce:transition-none"
     >
       {/* Keep controls above the slider while letting taps in the gaps reach it. */}
       <div

@@ -144,7 +144,6 @@
     box-shadow: var(--ui-shadow-card);
     transition:
       border-color var(--motion-standard) ease,
-      box-shadow var(--motion-standard) ease,
       transform var(--motion-standard) ease,
       scale var(--motion-fast) ease;
   }
@@ -170,7 +169,6 @@
   .ui-card--interactive {
     transition:
       border-color var(--motion-standard) var(--ease-out-expo),
-      box-shadow var(--motion-standard) var(--ease-out-expo),
       transform var(--motion-standard) var(--ease-out-expo),
       scale var(--motion-fast) var(--ease-spring);
   }
@@ -235,7 +233,6 @@
     transition:
       border-color var(--motion-fast) ease,
       background-color var(--motion-fast) ease,
-      box-shadow var(--motion-fast) ease,
       scale var(--motion-fast) ease;
   }
 
@@ -262,7 +259,6 @@
     transition:
       background-color var(--motion-standard) ease,
       border-color var(--motion-standard) ease,
-      box-shadow var(--motion-standard) ease,
       transform var(--motion-fast) var(--ease-out-expo),
       translate var(--motion-fast) var(--ease-out-expo),
       scale var(--motion-fast) var(--ease-spring);
@@ -525,10 +521,17 @@
 
   .gallery-lightbox-dialog::backdrop {
     background: rgba(9, 24, 15, 0.72);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     opacity: 1;
     transition: opacity 220ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-lightbox-dialog::backdrop {
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
   }
 
   .gallery-lightbox-dialog[data-closing="true"]::backdrop {
@@ -799,8 +802,8 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 
   :is(.ui-button--primary, .ui-button--dark, .ui-filter-button, .ui-selectable-card, .ui-card--interactive:not(.ui-card--dark)):hover:not(:disabled) {
     background-position: 0 0;
-    transition-property: background-position, background-color, border-color, color, box-shadow, translate, transform, scale;
-    transition-duration: 680ms, 280ms, 280ms, 180ms, 280ms, 180ms, 280ms, 180ms;
+    transition-property: background-position, background-color, border-color, color, translate, transform, scale;
+    transition-duration: 680ms, 280ms, 280ms, 180ms, 180ms, 280ms, 180ms;
     transition-timing-function: var(--ease-out-expo);
   }
 
@@ -918,7 +921,6 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 
 .ambient-glow-drift {
   animation: ambient-glow-drift 16s ease-in-out infinite alternate;
-  will-change: transform, opacity;
 }
 
 .panel-switch-enter {
@@ -1173,7 +1175,6 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 
 .gallery-slot-card {
   transform-origin: center center;
-  transition: box-shadow var(--motion-standard) ease;
 }
 
 .gallery-slot-card.slot-entering-down,
@@ -1238,9 +1239,14 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
 section[aria-labelledby="history-heading"],
 #sponsors,
 #faq,
-#contact-maps {
+#contact-maps,
+footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
+}
+
+footer {
+  contain-intrinsic-size: auto 420px;
 }
 
 #gallery {
