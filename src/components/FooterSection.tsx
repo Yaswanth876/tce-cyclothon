@@ -2,6 +2,7 @@
 import { eventConfig } from "@/data/eventConfig";
 import { ArrowUpRight } from "lucide-react";
 import { FooterCountdown } from "./FooterCountdown";
+import { FooterGrid } from "./FooterGrid";
 import { getRegistration } from "@/lib/registration";
 
 const FOOTER_LINKS = [
@@ -17,12 +18,13 @@ export function FooterSection() {
   const { label, href } = getRegistration();
 
   return (
-    <footer className="bg-background px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="ui-card ui-card--dark mx-auto w-full overflow-hidden text-white">
+    <footer className="relative z-10 px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="ui-card ui-card--dark relative mx-auto w-full overflow-hidden text-white">
+        <FooterGrid />
 
         <div
           data-motion-reveal="stagger"
-          className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center justify-items-center gap-x-4 gap-y-6 px-4 py-7 text-center sm:gap-x-8 sm:gap-y-8 sm:px-10 sm:py-10 md:gap-x-12 md:px-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-items-start lg:gap-x-16 lg:gap-y-9 lg:px-24 lg:text-left"
+          className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center justify-items-center gap-x-4 gap-y-6 px-4 py-7 text-center sm:gap-x-8 sm:gap-y-8 sm:px-10 sm:py-10 md:gap-x-12 md:px-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-items-start lg:gap-x-16 lg:gap-y-9 lg:px-24 lg:text-left"
         >
           <h2 className="min-w-0 text-[clamp(1.85rem,5vw,4rem)] font-light leading-[1.05] tracking-[-0.06em] lg:col-start-1">
             Pedal for purpose.
@@ -50,11 +52,11 @@ export function FooterSection() {
           </a>
         </div>
 
-        <div className="mx-4 border-t border-white/15 sm:mx-10 lg:mx-16" />
+        <div className="relative z-10 mx-4 border-t border-white/15 sm:mx-10 lg:mx-16" />
 
         <div
           data-motion-reveal="fade"
-          className="mx-auto max-w-7xl px-2 py-2.5 sm:px-10 sm:py-5 md:px-16 lg:px-24"
+          className="relative z-10 mx-auto max-w-7xl px-2 py-2.5 sm:px-10 sm:py-5 md:px-16 lg:px-24"
         >
           <nav aria-label="Footer navigation">
             <ul className="scrollbar-hide flex flex-wrap items-center justify-center gap-x-1 overflow-x-auto whitespace-nowrap text-sm text-white/80 sm:gap-x-4">
