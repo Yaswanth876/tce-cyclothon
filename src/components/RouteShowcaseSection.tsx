@@ -1,5 +1,9 @@
+import dynamic from "next/dynamic";
 import { eventConfig } from "@/data/eventConfig";
-import { RouteCarousel } from "./RouteCarousel";
+
+const RouteCarousel = dynamic(() =>
+  import("./RouteCarousel").then((mod) => mod.RouteCarousel)
+);
 
 export function RouteShowcaseSection() {
   const { routes } = eventConfig;

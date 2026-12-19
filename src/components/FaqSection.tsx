@@ -1,5 +1,9 @@
+import dynamic from "next/dynamic";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { FaqExplorer } from "./FaqExplorer";
+
+const FaqExplorer = dynamic(() =>
+  import("./FaqExplorer").then((mod) => mod.FaqExplorer)
+);
 
 export function FaqSection() {
   return (

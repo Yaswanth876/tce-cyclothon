@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 interface TimeLeft {
   days: number;
@@ -48,21 +48,67 @@ export function FooterCountdown({
   className = "",
 }: FooterCountdownProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
     let intervalId = 0;
+    let isVisible = false;
+
+    const stopTimer = () => {
+      if (intervalId) {
+        window.clearInterval(intervalId);
+        intervalId = 0;
+      }
+    };
 
     const updateCountdown = () => {
       const nextTimeLeft = getTimeLeft(targetTimestamp);
       setTimeLeft(nextTimeLeft);
-      if (nextTimeLeft.hasStarted && intervalId) {
-        window.clearInterval(intervalId);
+      if (nextTimeLeft.hasStarted) {
+        stopTimer();
+      }
+      return nextTimeLeft.hasStarted;
+    };
+
+    const syncTimer = () => {
+      if (isVisible && !document.hidden) {
+        const hasStarted = updateCountdown();
+        if (!hasStarted && !intervalId) {
+          intervalId = window.setInterval(updateCountdown, 1000);
+        }
+      } else {
+        stopTimer();
       }
     };
 
-    intervalId = window.setInterval(updateCountdown, 1000);
-    updateCountdown();
-    return () => window.clearInterval(intervalId);
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = Boolean(entry?.isIntersecting);
+              syncTimer();
+            },
+            { rootMargin: "200px" }
+          )
+        : null;
+
+    if (observer) {
+      observer.observe(el);
+    } else {
+      isVisible = true;
+      syncTimer();
+    }
+
+    document.addEventListener("visibilitychange", syncTimer);
+
+    return () => {
+      stopTimer();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncTimer);
+    };
   }, [targetTimestamp]);
 
   const displayTime: TimeLeft = timeLeft ?? {
@@ -81,7 +127,7 @@ export function FooterCountdown({
   ];
 
   return (
-    <div className={`flex flex-col items-center ${className}`.trim()}>
+    <div ref={containerRef} className={`flex flex-col items-center ${className}`.trim()}>
       <div
         role="timer"
         aria-live="off"

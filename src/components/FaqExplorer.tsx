@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { Search, X } from "lucide-react";
 import { FAQ_CATEGORIES, FAQS, type FaqFilterId } from "@/data/faqData";
 import { eventConfig } from "@/data/eventConfig";
@@ -16,10 +15,6 @@ export function FaqExplorer() {
   const [activeCategory, setActiveCategory] =
     useState<FaqFilterId>("getting-started");
   const [query, setQuery] = useState("");
-  const [resultsParent] = useAutoAnimate<HTMLDivElement>({
-    duration: 220,
-    easing: "ease-out",
-  });
   const normalizedQuery = query.trim().toLowerCase();
 
   const filteredFaqs = availableFaqs.filter((faq) => {
@@ -97,7 +92,7 @@ export function FaqExplorer() {
         <p className="mb-4 text-sm text-muted">Details coming soon</p>
       )}
 
-      <div ref={resultsParent}>
+      <div>
         {filteredFaqs.length > 0 ? (
           <FaqAccordion items={filteredFaqs} />
         ) : (

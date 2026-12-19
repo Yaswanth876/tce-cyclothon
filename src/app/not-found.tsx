@@ -1,5 +1,7 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import FuzzyText from "@/components/ui/FuzzyText";
+
+const FuzzyText = dynamic(() => import("@/components/ui/FuzzyText"));
 
 export default function NotFound() {
   return (

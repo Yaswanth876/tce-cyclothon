@@ -14,7 +14,6 @@
     "verify:mobile": "node scripts/verify-mobile-ux.js"
   },
   "dependencies": {
-    "@formkit/auto-animate": "^0.10.2",
     "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
