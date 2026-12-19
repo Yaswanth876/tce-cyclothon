@@ -1,9 +1,5 @@
-import dynamic from "next/dynamic";
 import { eventConfig } from "@/data/eventConfig";
-
-const KitItemViewer = dynamic(() =>
-  import("./KitItemViewer").then((mod) => mod.KitItemViewer)
-);
+import { KitItemViewer } from "./KitItemViewer";
 
 export function RiderKitSection() {
   const { riderKit } = eventConfig;
