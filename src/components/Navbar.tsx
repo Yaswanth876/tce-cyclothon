@@ -207,7 +207,6 @@ export function Navbar({
               alt={logo.alt}
               width={938}
               height={241}
-              unoptimized
               preload={index === 0}
               sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
               className={cn(

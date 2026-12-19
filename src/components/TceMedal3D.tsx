@@ -91,7 +91,7 @@ export function TceMedal3D({ active = true }: { active?: boolean }) {
     const FONT = '900 {S}px "Arial Black",Impact,"Helvetica Neue",Arial,sans-serif';
 
     const emblemImg = new Image();
-    emblemImg.src = "/images/tce-medal-emblem.png";
+    emblemImg.src = "/images/tce-medal-emblem.webp";
     const emblemLoadHandlers: Array<() => void> = [];
 
     function art(side: "f" | "b", mode: "c" | "h") {

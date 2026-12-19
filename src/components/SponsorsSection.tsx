@@ -57,7 +57,7 @@ export function SponsorsSection() {
                 alt="Thiagarajar College of Engineering and institutional marks"
                 width={938}
                 height={241}
-                unoptimized
+                loading="lazy"
                 sizes="(min-width: 1280px) 500px, (min-width: 640px) 45vw, 70vw"
                 className="h-auto w-full max-w-[500px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
               />
@@ -90,7 +90,7 @@ export function SponsorsSection() {
                         data-motion-surface
                         className={`ui-card flex min-h-36 items-center gap-3 p-5 ${tier === "title" ? "border-t-2 border-t-energy-gold" : ""}`}
                       >
-                        <Image src={logoUrl} alt="" width={64} height={64} className="size-16 object-contain" />
+                        <Image src={logoUrl} alt="" width={64} height={64} sizes="64px" loading="lazy" className="size-16 object-contain" />
                         <h4 className="text-sm font-semibold text-foreground">{name}</h4>
                       </article>
                     </li>

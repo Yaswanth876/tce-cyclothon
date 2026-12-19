@@ -275,7 +275,7 @@ export const eventConfig: EventConfig = {
       name: "Finisher Medal",
       description:
         "Custom die-cast medal with an anti-drug emblem and category ribbon.",
-      imageUrl: "/images/kit/medal.png",
+      imageUrl: "/images/kit/medal.webp",
       includedInCategories: ["Men · 21 KM", "Women & Kids · 10 KM"],
     },
     {
