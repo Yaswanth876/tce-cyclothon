@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { HeroMedia } from "./HeroMedia";
 import { Spotlight } from "./ui/Spotlight";
@@ -84,10 +85,19 @@ export function HeroStage({ children }: HeroStageProps) {
       <Spotlight className="right-[-5rem] top-[-7rem] z-[1] hidden size-80 sm:block sm:right-[5%] sm:top-[-8rem] sm:size-[34rem]" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 py-10 sm:px-10 sm:py-16 md:px-12 lg:px-16">
-        <div className="max-w-5xl">
-          <h1 id="hero-heading" className="mb-6 text-left text-deep-green">
-            <span className="block text-[clamp(2rem,10.6vw,4rem)] font-bold leading-[1.05] tracking-[-0.045em] sm:hidden">
-              Pedal against <span className="block">Drugs</span>
+        <div className="mb-6 flex w-full items-center gap-3 sm:gap-5 lg:gap-7">
+          <Image
+            src="/images/LOGO.png"
+            alt="TCE Cyclothon 2027 — Pedal Against Drugs"
+            width={1050}
+            height={488}
+            priority
+            sizes="(max-width: 639px) 96px, (max-width: 1023px) 176px, 224px"
+            className="h-auto w-24 shrink-0 object-contain sm:w-44 lg:w-56"
+          />
+          <h1 id="hero-heading" className="min-w-0 flex-1 text-left text-deep-green">
+            <span className="block whitespace-nowrap text-[clamp(1.05rem,5vw,1.75rem)] font-bold leading-none tracking-[-0.04em] sm:hidden">
+              Pedal against Drugs
             </span>
             <span className="hidden sm:block">
               {enabled ? (

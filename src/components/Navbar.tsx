@@ -193,7 +193,7 @@ export function Navbar({
     >
       {/* Keep controls above the slider while letting taps in the gaps reach it. */}
       <div
-        className="pointer-events-none relative z-40 mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 pt-0.5 pb-[18px] sm:px-8 sm:pt-1 sm:pb-6 xl:grid-cols-[1fr_auto_1fr] [&>*]:pointer-events-auto"
+        className="pointer-events-none relative z-40 mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 pt-3 pb-[18px] sm:px-8 sm:pt-4 sm:pb-6 xl:grid-cols-[1fr_auto_1fr] [&>*]:pointer-events-auto"
       >
         <a
           href="#hero"
