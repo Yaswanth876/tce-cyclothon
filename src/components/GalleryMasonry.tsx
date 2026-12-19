@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { memo, useCallback, useState, useMemo, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
   Camera,
@@ -10,8 +11,62 @@ import {
 import { useDesktopEffects } from "@/lib/useDesktopEffects";
 import { cn } from "@/lib/cn";
 import { GALLERY_PHOTOS, GalleryPhoto } from "@/data/galleryData";
-import { GalleryLightbox } from "./GalleryLightbox";
-import TargetCursor from "./ui/TargetCursor";
+
+const GalleryLightbox = dynamic(
+  () => import("./GalleryLightbox").then((mod) => mod.GalleryLightbox),
+  { ssr: false }
+);
+const TargetCursor = dynamic(() => import("./ui/TargetCursor"), { ssr: false });
+
+interface GalleryPhotoTileProps {
+  photo: GalleryPhoto;
+  colIdx: number;
+  onOpen: (photo: GalleryPhoto, opener: HTMLButtonElement) => void;
+}
+
+const GalleryPhotoTile = memo(function GalleryPhotoTile({
+  photo,
+  colIdx,
+  onOpen,
+}: GalleryPhotoTileProps) {
+  return (
+    <div
+      data-slot-wrapper="true"
+      data-col-idx={colIdx}
+      className="gallery-slot-wrapper relative"
+    >
+      <button
+        type="button"
+        aria-label={`Open ${photo.title} photo`}
+        data-cursor-label="View"
+        aria-haspopup="dialog"
+        onClick={(event) => onOpen(photo, event.currentTarget)}
+        className={cn(
+          "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
+          "select-none"
+        )}
+      >
+        <div className={cn("relative w-full min-h-[180px] overflow-hidden", photo.aspectRatio)}>
+          <Image
+            src={photo.imageUrl}
+            alt={photo.subtitle}
+            fill
+            sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
+            loading="lazy"
+            quality={65}
+            className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+            style={{ objectPosition: photo.objectPosition }}
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
+          />
+        </div>
+      </button>
+    </div>
+  );
+});
 
 const FILTER_OPTIONS = [
   { id: "all", label: "All photos" },
@@ -70,6 +125,14 @@ export function GalleryMasonry() {
 
   const hasMore = visibleCount < filteredPhotos.length;
   const remainingCount = Math.max(0, filteredPhotos.length - visibleCount);
+
+  const handleOpenPhoto = useCallback(
+    (photo: GalleryPhoto, trigger: HTMLButtonElement) => {
+      setOpener(trigger);
+      setSelectedPhoto(photo);
+    },
+    []
+  );
 
   // Lightbox index calculations
   const selectedIndex = useMemo(() => {
@@ -210,7 +273,7 @@ export function GalleryMasonry() {
       aria-labelledby="gallery-heading"
       className="relative w-full border-t border-white/10 bg-deep-green py-section text-white"
     >
-      {!selectedPhoto && (
+      {scrollAnimationAllowed && !selectedPhoto && (
         <TargetCursor
           container={sectionRef}
           spinDuration={2}
@@ -286,47 +349,12 @@ export function GalleryMasonry() {
         {photoColumns.map((column, colIdx) => (
           <div key={colIdx} className="flex flex-col gap-3 sm:gap-5">
             {column.map((photo) => (
-              <div
+              <GalleryPhotoTile
                 key={photo.id}
-                data-slot-wrapper="true"
-                data-col-idx={colIdx}
-                className="gallery-slot-wrapper relative"
-              >
-                <button
-                  type="button"
-                  aria-label={`Open ${photo.title} photo`}
-                  data-cursor-label="View"
-                  aria-haspopup="dialog"
-                  onClick={(event) => {
-                    setOpener(event.currentTarget);
-                    setSelectedPhoto(photo);
-                  }}
-                  className={cn(
-                    "cursor-target gallery-slot-card ui-card ui-card--dark ui-card--interactive group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-mint focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green",
-                    "select-none"
-                  )}
-                >
-                  {/* Image Frame with intrinsic varying aspect ratio */}
-                  <div className={cn("relative w-full min-h-[180px] overflow-hidden", photo.aspectRatio)}>
-                    <Image
-                      src={photo.imageUrl}
-                      alt={photo.subtitle}
-                      fill
-                      sizes="(max-width: 639px) calc((100vw - 2.75rem) / 2), (max-width: 1023px) calc((100vw - 4rem) / 2), (max-width: 1279px) calc((100vw - 6.5rem) / 3), 289px"
-                      loading="lazy"
-                      quality={65}
-                      className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
-                      style={{ objectPosition: photo.objectPosition }}
-                    />
-
-                    {/* Shining light sweep on hover */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
-                    />
-                  </div>
-                </button>
-              </div>
+                photo={photo}
+                colIdx={colIdx}
+                onOpen={handleOpenPhoto}
+              />
             ))}
           </div>
         ))}

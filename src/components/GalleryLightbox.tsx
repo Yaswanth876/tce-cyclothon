@@ -228,7 +228,7 @@ export function GalleryLightbox({
                   width={item.width}
                   height={item.height}
                   sizes="(max-width: 639px) 88vw, (max-width: 1180px) 82vw, 960px"
-                  quality={90}
+                  quality={75}
                   loading="eager"
                   fetchPriority={offset ? "low" : "auto"}
                   draggable={false}
