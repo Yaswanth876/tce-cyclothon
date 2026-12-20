@@ -4,7 +4,6 @@ import { memo, useCallback, useState, useMemo, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
-  Camera,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -326,13 +325,6 @@ export function GalleryMasonry() {
               </button>
             );
           })}
-        </div>
-
-        <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-mono text-white/85 sm:self-auto">
-          <Camera size={13} className="text-soft-mint" aria-hidden="true" />
-          <span>
-            Showing {displayedPhotos.length} of {filteredPhotos.length} photos
-          </span>
         </div>
       </div>
 

@@ -16,6 +16,9 @@ export interface NavLinkItem {
 export interface BrandLogoItem {
   src: string;
   alt: string;
+  width: number;
+  height: number;
+  sizes: string;
   visibilityClass?: string;
 }
 
@@ -37,6 +40,16 @@ export const DEFAULT_BRAND_LOGOS: BrandLogoItem[] = [
   {
     src: "/images/tce-logo.png",
     alt: "Thiagarajar College of Engineering",
+    width: 938,
+    height: 241,
+    sizes: "(max-width: 639px) 125px, 140px",
+  },
+  {
+    src: "/images/LOGO.png",
+    alt: "TCE Cyclothon 2027 — Pedal Against Drugs",
+    width: 1050,
+    height: 488,
+    sizes: "(max-width: 639px) 69px, 78px",
   },
 ];
 
@@ -197,23 +210,30 @@ export function Navbar({
       >
         <a
           href="#hero"
-          className="group flex min-h-11 items-center justify-self-start"
+          className="group flex min-h-11 items-center gap-2 justify-self-start sm:gap-2.5"
           aria-label="TCE Cyclothon home"
         >
           {DEFAULT_BRAND_LOGOS.map((logo, index) => (
-            <Image
-              key={logo.src}
-              src={logo.src}
-              alt={logo.alt}
-              width={938}
-              height={241}
-              preload={index === 0}
-              sizes="(max-width: 639px) min(314px, calc(100vw - 100px)), 340px"
-              className={cn(
-                "h-10 w-auto max-w-[calc(100vw-100px)] object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.015] sm:h-11 sm:max-w-[340px] motion-reduce:transition-none",
-                logo.visibilityClass
+            <span key={logo.src} className="flex items-center gap-2 sm:gap-2.5">
+              {index > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="h-6 w-px shrink-0 bg-border sm:h-7"
+                />
               )}
-            />
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                preload={index === 0}
+                sizes={logo.sizes}
+                className={cn(
+                  "h-8 w-auto object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.015] sm:h-9 motion-reduce:transition-none",
+                  logo.visibilityClass
+                )}
+              />
+            </span>
           ))}
         </a>
 
