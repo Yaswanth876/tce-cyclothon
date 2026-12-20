@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Bike, Plus, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Route } from "@/data/eventConfig";
@@ -30,7 +31,6 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
     <>
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
         {routes.map((route) => {
-          const RouteIcon = route.category === "21 KM" ? Bike : UsersRound;
           const cardTone =
             route.category === "21 KM" ? "bg-primary-tint" : "bg-energy-gold/20";
 
@@ -52,8 +52,15 @@ export function RouteCarousel({ routes }: RouteCarouselProps) {
                     aria-hidden="true"
                     className="absolute -right-10 -top-14 size-44 rounded-full border border-forest-green/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 motion-reduce:transition-none"
                   />
-                  <span className="relative flex size-12 items-center justify-center rounded-full bg-white/75 text-forest-green transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none">
-                    <RouteIcon size={22} strokeWidth={1.8} aria-hidden="true" />
+                  <span className="relative flex w-full items-center justify-center">
+                    <Image
+                      src="/images/LOGO.png"
+                      alt=""
+                      width={1050}
+                      height={488}
+                      sizes="(max-width: 639px) 176px, 224px"
+                      className="h-auto w-44 object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none sm:w-56"
+                    />
                   </span>
                   <span className="relative mt-8 flex w-full items-end justify-between gap-4">
                     <span>
