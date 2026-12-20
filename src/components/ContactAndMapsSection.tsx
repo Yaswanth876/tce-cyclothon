@@ -32,7 +32,7 @@ export function ContactAndMapsSection() {
               className="text-[clamp(1.875rem,9vw,2.8rem)] sm:text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[0.98] tracking-[-0.06em] text-foreground"
             >
               Contact the team
-              <span className="mt-1 block text-muted">We&apos;re here to help.</span>
+              <span className="mt-1 block text-primary">We&apos;re here to help.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
               Get help with event details and route information.

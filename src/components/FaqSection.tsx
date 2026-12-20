@@ -15,7 +15,7 @@ export function FaqSection() {
             className="text-[clamp(1.75rem,9vw,2.25rem)] font-light leading-[1.02] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
             <span className="block">            Answers before</span>
-            <span className="block text-muted">you ride.</span>
+            <span className="block text-primary">you ride.</span>
           </h2>
 
           <a

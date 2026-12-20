@@ -1232,6 +1232,42 @@ a:is(:hover, :focus-visible) .ui-link-label::after {
   }
 }
 
+@keyframes swipe-nudge-left {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateX(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes swipe-nudge-right {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-nudge-left {
+    animation: swipe-nudge-left 1.6s ease-in-out infinite;
+  }
+
+  .swipe-nudge-right {
+    animation: swipe-nudge-right 1.6s ease-in-out infinite;
+  }
+}
+
 /* Skip off-screen layout/paint for below-the-fold sections until scrolled near. */
 #route,
 #kit,

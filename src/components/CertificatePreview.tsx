@@ -100,7 +100,7 @@ export function CertificatePreview() {
         onClick={(event) => setOpener(event.currentTarget)}
         className="ui-button ui-button--primary inline-flex shrink-0 px-3"
       >
-        Tap to view full certificate
+        Tap to view
       </button>
       {opener && <FullCertificate opener={opener} close={() => setOpener(null)} />}
     </div>
