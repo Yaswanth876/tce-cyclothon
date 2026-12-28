@@ -66,6 +66,35 @@
   }
 }
 
+/* Scoped racing-stripe sweep for footer developer credit links. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .footer-credit-link {
+    --credit-finish: var(--brand-soft-mint);
+    --credit-stripe: var(--brand-energy-gold);
+  }
+
+  .footer-credit-link:hover {
+    color: var(--credit-finish);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+      .footer-credit-link:hover {
+        background-image: linear-gradient(
+          110deg,
+          var(--credit-finish) 34%,
+          var(--credit-stripe) 44% 52%,
+          var(--credit-finish) 62%
+        );
+        background-size: 260% 100%;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: headline-sprint 650ms cubic-bezier(0.3, 0, 0.2, 1);
+      }
+    }
+  }
+}
+
 @keyframes headline-sprint {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
