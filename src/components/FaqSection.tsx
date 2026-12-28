@@ -19,8 +19,7 @@ export function FaqSection() {
           </h2>
 
           <a
-            href="mailto:cyclothon@tce.edu"
-            aria-label="Email the TCE Cyclothon team"
+            href="#contact-maps"
             className="ui-card ui-card--tint ui-card--interactive group mt-9 flex min-h-24 w-full max-w-sm items-center gap-4 px-5 py-5"
           >
             <span
@@ -34,7 +33,7 @@ export function FaqSection() {
                 Contact the organizers
               </span>
               <span className="mt-1 block text-sm text-muted">
-                Email the team
+                View contact details
               </span>
             </span>
             <ArrowUpRight
