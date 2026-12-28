@@ -88,10 +88,6 @@ export function FaqExplorer() {
         {filteredFaqs.length === 1 ? "question" : "questions"} found
       </p>
 
-      {availableFaqs.length < FAQS.length && (
-        <p className="mb-4 text-sm text-muted">Details coming soon</p>
-      )}
-
       <div>
         {filteredFaqs.length > 0 ? (
           <FaqAccordion items={filteredFaqs} />
