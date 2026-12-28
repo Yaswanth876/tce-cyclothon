@@ -85,7 +85,7 @@ export function ContactAndMapsSection() {
                       ) : (
                         <div className="py-4 text-sm">
                           <p className="font-semibold">{contact.role}</p>
-                          <p className="mt-1 text-muted">{contact.phone} · Coming soon</p>
+                          <p className="mt-1 text-muted">{contact.phone}</p>
                         </div>
                       )}
                     </li>
