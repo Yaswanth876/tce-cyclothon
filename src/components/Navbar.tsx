@@ -31,7 +31,8 @@ export const DEFAULT_NAV_LINKS: NavLinkItem[] = [
   { label: "Route", href: "#route" },
   { label: "Rider Kit", href: "#kit" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Sponsors", href: "#sponsors" },
+  // Temporarily hidden until official sponsor details are confirmed.
+  // { label: "Sponsors", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact-maps" },
 ];
