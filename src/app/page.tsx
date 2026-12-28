@@ -6,7 +6,8 @@ import { RouteShowcaseSection } from "@/components/RouteShowcaseSection";
 import { RiderKitSection } from "@/components/RiderKitSection";
 import { GalleryMasonry } from "@/components/GalleryMasonry";
 import { CyclothonHistorySection } from "@/components/CyclothonHistorySection";
-import { SponsorsSection } from "@/components/SponsorsSection";
+// Temporarily hidden until official sponsor details are confirmed.
+// import { SponsorsSection } from "@/components/SponsorsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactAndMapsSection } from "@/components/ContactAndMapsSection";
 import { FooterSection } from "@/components/FooterSection";
@@ -24,7 +25,8 @@ export default function Home() {
         <RiderKitSection />
         <GalleryMasonry />
         <CyclothonHistorySection />
-        <SponsorsSection />
+        {/* Temporarily hidden until official sponsor details are confirmed. */}
+        {/* <SponsorsSection /> */}
         <FaqSection />
         <ContactAndMapsSection />
       </main>
